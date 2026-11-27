@@ -55,6 +55,7 @@ PhytoQ/
 ├── scripts/             # End-to-end acquisition, construction, alignment, QC, and validation
 ├── tests/               # Automated pytest suite for integrity, labels, splits, and causality
 ├── .gitignore
+├── LICENSE
 ├── requirements.txt
 └── README.md
 ```
@@ -100,3 +101,9 @@ python scripts/generate_visualizations.py
 python scripts/validate_dataset.py
 python -m pytest -v
 ```
+
+---
+
+## Repository Code License
+
+The repository code and documentation are licensed under the **MIT License** (see [`LICENSE`](LICENSE)). Third-party datasets retain their respective upstream licenses (principally **CC BY 4.0** and Swiss OGD) as documented in [`research/licenses/licenses_summary.md`](research/licenses/licenses_summary.md).

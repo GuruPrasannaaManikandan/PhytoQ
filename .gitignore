@@ -1,14 +1,21 @@
 # Python
 __pycache__/
-*.py[cod]
+*.py[codz]
 *$py.class
+*.so
+.Python
 .venv/
 venv/
 ENV/
 env/
 *.egg-info/
+*.egg
+.eggs/
+develop-eggs/
 dist/
 build/
+wheels/
+share/python-wheels/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
