@@ -1,0 +1,10 @@
+metric,value
+days_until_first_lesion_count,1593.0
+days_until_first_lesion_mean,4.8804
+days_until_first_lesion_std,3.5121
+days_until_first_lesion_min,0.0007
+days_until_first_lesion_median,3.9527
+days_until_first_lesion_p75,6.8185
+days_until_first_lesion_max,18.5581
+weather_alignment_valid_7d_14d_count,1628.0
+weather_alignment_success_pct,100.0

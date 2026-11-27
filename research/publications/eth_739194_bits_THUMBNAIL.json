@@ -1,0 +1,16 @@
+{
+  "_embedded": {
+    "bitstreams": []
+  },
+  "page": {
+    "number": 0,
+    "size": 200,
+    "totalPages": 0,
+    "totalElements": 0
+  },
+  "_links": {
+    "self": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/bundles/17780e6a-5987-4a38-a3e0-38107a20260a/bitstreams?size=200"
+    }
+  }
+}

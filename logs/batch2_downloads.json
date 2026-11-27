@@ -1,0 +1,202 @@
+[
+  {
+    "dataset": "Zenodo_14989522_AgriDataValue",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/agridatavalue_14989522/environmental_data.zip",
+    "bytes": 737836,
+    "sha256": "1755741c353dad03591d3a9b8b433ab1107fe6649f2d7dc7684a6326fddeecfc",
+    "status": "downloaded",
+    "url": "https://zenodo.org/records/14989522/files/environmental_data.zip?download=1"
+  },
+  {
+    "dataset": "Zenodo_22769969_WheatStripeRust",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/longitudinal/zenodo_22769969/README.md",
+    "bytes": 6713,
+    "sha256": "e166d68bf8df7fab3965632e9991e2784ba4c3aeb0c4c37546d974031201d1e0",
+    "status": "downloaded",
+    "url": "https://zenodo.org/records/22769969/files/README.md?download=1"
+  },
+  {
+    "dataset": "Zenodo_22769969_WheatStripeRust",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/longitudinal/zenodo_22769969/Plant_Phenomics_Data_and_Models.zip",
+    "bytes": 14835942,
+    "sha256": "94522e624be0a3ae090dc362bd8e20627a2d9a57f0278cb26359cb9155811842",
+    "status": "downloaded",
+    "url": "https://zenodo.org/records/22769969/files/Plant_Phenomics_Data_and_Models.zip?download=1"
+  },
+  {
+    "dataset": "Zenodo_20092399_HRZSI_Soil",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/zenodo_20092399/HRZSI_Dataset_and_Analysis.xlsx",
+    "bytes": 2632099,
+    "sha256": "97328e0b1d733dda03d5e5c9db0a0f728540c51bfc5bad75c5772dcc88ef86fc",
+    "status": "downloaded",
+    "url": "https://zenodo.org/records/20092399/files/HRZSI_Dataset_and_Analysis.xlsx?download=1"
+  },
+  {
+    "dataset": "Zenodo_17398551_SKILIKET_IoT",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/zenodo_17398551/SKILIKET_IoT_environmental_dataset.xlsx",
+    "bytes": 477962,
+    "sha256": "56aff91940b3d1ad9f58005768c06459499df4054c5004a2949a48fc45e1f298",
+    "status": "downloaded",
+    "url": "https://zenodo.org/records/17398551/files/SKILIKET_IoT_environmental_dataset.xlsx?download=1"
+  },
+  {
+    "dataset": "Mendeley_35wh56287y",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_35wh56287y_tomato_lorawan/indicators.csv",
+    "bytes": 4336,
+    "sha256": "1ece7aea2a87cb8c645762e9579c2032f43338f5eaaf2508ee5be7d3366997c1",
+    "status": "downloaded",
+    "url": "https://data.mendeley.com/public-files/datasets/35wh56287y/files/4260f00c-b8da-4849-8180-68ca97b67c0a/file_downloaded"
+  },
+  {
+    "dataset": "Mendeley_35wh56287y",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_35wh56287y_tomato_lorawan/README.TXT",
+    "bytes": 2147,
+    "sha256": "5de3dce8fcb0d2a6e7fdbee9249d83e163a0ab6221cc0259415fec158fb9f73c",
+    "status": "downloaded",
+    "url": "https://data.mendeley.com/public-files/datasets/35wh56287y/files/f8b8db97-2016-4d77-ab6b-49f2c0bac620/file_downloaded"
+  },
+  {
+    "dataset": "Mendeley_35wh56287y",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_35wh56287y_tomato_lorawan/stuard_environmental_data.csv",
+    "bytes": 1206822,
+    "sha256": "282c2e5366510416e7e9de8c1750cb67d6c773ce0d985aae54206f50a7743ead",
+    "status": "downloaded",
+    "url": "https://data.mendeley.com/public-files/datasets/35wh56287y/files/a7e4beec-ca68-459b-8574-dc1bf99214dd/file_downloaded"
+  },
+  {
+    "dataset": "Mendeley_35wh56287y",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_35wh56287y_tomato_lorawan/stuard_soil_data.csv",
+    "bytes": 3500782,
+    "sha256": "b6ec194a052863a17c57ad2303e93afe12ea101ffd8773865903e95f2186f9dc",
+    "status": "downloaded",
+    "url": "https://data.mendeley.com/public-files/datasets/35wh56287y/files/9cc5e9d8-a54a-488b-80db-35896156e56e/file_downloaded"
+  },
+  {
+    "dataset": "Mendeley_35wh56287y",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_35wh56287y_tomato_lorawan/stuard_water_meter_data.csv",
+    "bytes": 3038311,
+    "sha256": "aa128bd3d3fc9ca971326870555c9eadd8f76c054611a87b90bc7c45e591057c",
+    "status": "downloaded",
+    "url": "https://data.mendeley.com/public-files/datasets/35wh56287y/files/bd227cef-4611-47c6-9dcd-ca693be36594/file_downloaded"
+  },
+  {
+    "dataset": "Mendeley_2tvpsht4s4",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_2tvpsht4s4_greenhouse/greenhouse_dataset.csv",
+    "bytes": 4829005,
+    "sha256": "e64a904a981d323f67210138cfc078e98d1911e6d2bb42195bf76aa818c51aff",
+    "status": "downloaded",
+    "url": "https://data.mendeley.com/public-files/datasets/2tvpsht4s4/files/319851ec-c58b-4dbf-8f68-729d751d21cc/file_downloaded"
+  },
+  {
+    "dataset": "Mendeley_c837v6p8ph",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_c837v6p8ph_lecce/DATA_DICTIONARY.md",
+    "bytes": 16629,
+    "sha256": "23aaa907ac86d5132a5cfa195b9cfc5b6ffe92af32e4d5d6d70ae631babc2ab1",
+    "status": "downloaded",
+    "url": "https://data.mendeley.com/public-files/datasets/c837v6p8ph/files/7cc85f71-cf91-49ff-a5ff-9f54a141a8c4/file_downloaded"
+  },
+  {
+    "dataset": "Mendeley_c837v6p8ph",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_c837v6p8ph_lecce/dataset_zone_1_preprocessed.csv",
+    "bytes": 1760164,
+    "sha256": "e3c8ce709e89d1a7944bfbcfc0120a2f0166b4198cdf390efad659fd3acb9a89",
+    "status": "downloaded",
+    "url": "https://data.mendeley.com/public-files/datasets/c837v6p8ph/files/14665edd-9b6d-48be-84f3-b62de6e30c63/file_downloaded"
+  },
+  {
+    "dataset": "Mendeley_c837v6p8ph",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_c837v6p8ph_lecce/dataset_zone_2_preprocessed.csv",
+    "bytes": 2164170,
+    "sha256": "7436f9d1b03da0dd4a76cf2005e9ded38881d88d6b85c7f20cf7a3dc561ee5ac",
+    "status": "downloaded",
+    "url": "https://data.mendeley.com/public-files/datasets/c837v6p8ph/files/c23a239d-52ab-476f-9272-de7011d02efd/file_downloaded"
+  },
+  {
+    "dataset": "Mendeley_c837v6p8ph",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_c837v6p8ph_lecce/dataset_zone_3_preprocessed.csv",
+    "bytes": 223079,
+    "sha256": "cc8b6e1e1609f5c749e0e3d05a4b5b237fc4cc79f38e1035d564ea3aabe09424",
+    "status": "downloaded",
+    "url": "https://data.mendeley.com/public-files/datasets/c837v6p8ph/files/b566d446-ea13-4827-bdcc-61ce5b835814/file_downloaded"
+  },
+  {
+    "dataset": "Mendeley_c837v6p8ph",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_c837v6p8ph_lecce/dataset_zone_4_preprocessed.csv",
+    "bytes": 2333917,
+    "sha256": "166d58fbf442a0656621923c5c47c8495a4a19ad362be9daa0b83ccbfaa3ebfe",
+    "status": "downloaded",
+    "url": "https://data.mendeley.com/public-files/datasets/c837v6p8ph/files/8c5fb92b-be03-4dd3-8968-c6f8fffb4469/file_downloaded"
+  },
+  {
+    "dataset": "Mendeley_c837v6p8ph",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_c837v6p8ph_lecce/dataset_zone_5_preprocessed.csv",
+    "bytes": 2159346,
+    "sha256": "305260f0d48a121a1f145fba772a2546df950af0aa8c74c87f526ecc3dc91f4e",
+    "status": "downloaded",
+    "url": "https://data.mendeley.com/public-files/datasets/c837v6p8ph/files/9604d4a5-fb5b-49f6-8343-d4e3815a1ccc/file_downloaded"
+  },
+  {
+    "dataset": "Mendeley_c837v6p8ph",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_c837v6p8ph_lecce/README.md",
+    "bytes": 4225,
+    "sha256": "2f5bd0d26546983265046fea4dde8c7d01d797d113bf663355a3ee1ed8083a72",
+    "status": "downloaded",
+    "url": "https://data.mendeley.com/public-files/datasets/c837v6p8ph/files/94b633a5-ca44-4f5b-9a37-07f593e34041/file_downloaded"
+  },
+  {
+    "dataset": "Mendeley_c837v6p8ph",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/iot/mendeley_c837v6p8ph_lecce/README.md",
+    "bytes": 4225,
+    "sha256": "2f5bd0d26546983265046fea4dde8c7d01d797d113bf663355a3ee1ed8083a72",
+    "status": "cached",
+    "url": "https://data.mendeley.com/public-files/datasets/c837v6p8ph/files/428a6967-0afb-4176-bada-3e49740f461d/file_downloaded"
+  },
+  {
+    "dataset": "NASA_POWER",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/weather/nasa_power/nasa_power_eschikon_hourly_202305_202407.csv",
+    "bytes": 523520,
+    "sha256": "a94c4788add9d2af590fc70e9c3e42f66e5bf353cd51d7e4521a962ae520a14f",
+    "status": "downloaded",
+    "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,RH2M,PRECTOTCORR,WS2M,ALLSKY_SFC_SW_DWN,PS,T2MDEW&community=AG&longitude=8.682&latitude=47.449&start=20230501&end=20240715&format=CSV"
+  },
+  {
+    "dataset": "NASA_POWER",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/weather/nasa_power/nasa_power_eschikon_daily_202211_202407.csv",
+    "bytes": 30564,
+    "sha256": "e5b2f4e061e801fc2519e9660b16516ba76aa3a75d03e4da1c596b95cbbb3615",
+    "status": "downloaded",
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M,RH2M,PRECTOTCORR,WS2M,ALLSKY_SFC_SW_DWN,PS,T2MDEW&community=AG&longitude=8.682&latitude=47.449&start=20221101&end=20240715&format=CSV"
+  },
+  {
+    "dataset": "MeteoSwiss_OGD",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/weather/meteoswiss/ogd-smn_klo_d_historical.csv",
+    "bytes": 3837604,
+    "sha256": "858461a0c9ac82508dce2098aa2ba62a7dce8ae73e1b73c88a99b03ad9f1c2ba",
+    "status": "downloaded",
+    "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/klo/ogd-smn_klo_d_historical.csv"
+  },
+  {
+    "dataset": "MeteoSwiss_OGD",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/weather/meteoswiss/ogd-smn_klo_h_historical_2020-2029.csv",
+    "bytes": 7682391,
+    "sha256": "f909b81e4d78e8f6c998fd8d1a50e48599890c8835f187524445a2d9d2eea9c9",
+    "status": "downloaded",
+    "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/klo/ogd-smn_klo_h_historical_2020-2029.csv"
+  },
+  {
+    "dataset": "MeteoSwiss_OGD",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/weather/meteoswiss/ogd-smn_pfa_d_historical.csv",
+    "bytes": 2972848,
+    "sha256": "6b45c703bd4202897b63edc97d0ad95cf1d7eb247dd718e8a946ac0624be9299",
+    "status": "downloaded",
+    "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/pfa/ogd-smn_pfa_d_historical.csv"
+  },
+  {
+    "dataset": "MeteoSwiss_OGD",
+    "file": "Hybrid_Quantum_Plant_Disease/data/raw/weather/meteoswiss/ogd-smn_pfa_h_historical_2020-2029.csv",
+    "bytes": 3548390,
+    "sha256": "5d6655c5c25408c4672515da6cdd82c484760e327400a35abedd341cf4442afe",
+    "status": "downloaded",
+    "url": "https://data.geo.admin.ch/ch.meteoschweiz.ogd-smn/pfa/ogd-smn_pfa_h_historical_2020-2029.csv"
+  }
+]

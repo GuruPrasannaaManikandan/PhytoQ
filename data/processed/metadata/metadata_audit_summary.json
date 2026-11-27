@@ -1,0 +1,48 @@
+{
+  "eth_739194": {
+    "experimental_design_rows": 544,
+    "experimental_design_missing": {},
+    "heading_date_rows": 336,
+    "heading_date_missing": 19,
+    "leaf_observations_rows": 11768,
+    "unique_leaf_UID": 1029,
+    "unique_plot_UID_in_images": 95,
+    "unmatched_plots": 0,
+    "treatments": {
+      "0F0I": 68,
+      "0FI1": 584,
+      "F0I": 119,
+      "FI2": 258
+    },
+    "years": {
+      "2023": 385,
+      "2024": 644
+    },
+    "genotypes_imaged": 15
+  },
+  "zenodo_22769969": {
+    "longitudinal_csvs": []
+  },
+  "mendeley_8mcz3w2wxd_pomegranate": {
+    "weekly_xlsx_count": 14,
+    "total_image_weather_rows": 2907,
+    "corrupted_excel_date_entries": [
+      "week_13_(05_01_2025).xlsx:01 -> 84 days 09:01:05",
+      "week_13_(05_01_2025).xlsx:02 -> 84 days 09:01:05",
+      "week_13_(05_01_2025).xlsx:03 -> 84 days 09:01:05",
+      "week_13_(05_01_2025).xlsx:04 -> 84 days 09:01:05",
+      "week_13_(05_01_2025).xlsx:05 -> 84 days 09:01:05",
+      "week_13_(05_01_2025).xlsx:06 -> 84 days 09:01:05",
+      "week_13_(05_01_2025).xlsx:07 -> 84 days 09:01:05",
+      "week_13_(05_01_2025).xlsx:08 -> 84 days 09:01:05",
+      "week_13_(05_01_2025).xlsx:09 -> 84 days 09:01:05",
+      "week_13_(05_01_2025).xlsx:10 -> 84 days 09:01:05",
+      "week_14_(12_01_2025).xlsx:01 -> 84 days 09:01:12",
+      "week_14_(12_01_2025).xlsx:02 -> 84 days 09:01:12",
+      "week_14_(12_01_2025).xlsx:03 -> 84 days 09:01:12",
+      "week_14_(12_01_2025).xlsx:04 -> 84 days 09:01:12",
+      "week_14_(12_01_2025).xlsx:05 -> 84 days 09:01:12"
+    ],
+    "corrupted_excel_date_count": 20
+  }
+}

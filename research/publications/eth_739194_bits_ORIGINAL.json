@@ -1,0 +1,101 @@
+{
+  "_embedded": {
+    "bitstreams": [
+      {
+        "id": "bae52b10-c418-4629-9b68-3035e672d108",
+        "uuid": "bae52b10-c418-4629-9b68-3035e672d108",
+        "name": "Readme.txt",
+        "handle": null,
+        "metadata": {
+          "bitstream.copiedFrom": [
+            {
+              "value": "3ae2506b-a6c1-47f8-a9bb-c73e0a6de402",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ],
+          "bitstream.uploader": [
+            {
+              "value": "madeleine.fritschi@library.ethz.ch",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ],
+          "dc.source": [
+            {
+              "value": "Readme.txt",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ],
+          "dc.title": [
+            {
+              "value": "Readme.txt",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ],
+          "ethz.date.retentionend": [
+            {
+              "value": "10 years",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ]
+        },
+        "bundleName": "ORIGINAL",
+        "sizeBytes": 2635,
+        "checkSum": {
+          "checkSumAlgorithm": "MD5",
+          "value": "79fd6db6d5952b25e5c4c530594abbbe"
+        },
+        "sequenceId": 3,
+        "type": "bitstream",
+        "_links": {
+          "content": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/bae52b10-c418-4629-9b68-3035e672d108/content"
+          },
+          "bundle": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/bae52b10-c418-4629-9b68-3035e672d108/bundle"
+          },
+          "format": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/bae52b10-c418-4629-9b68-3035e672d108/format"
+          },
+          "thumbnail": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/bae52b10-c418-4629-9b68-3035e672d108/thumbnail"
+          },
+          "accessConditionsOptions": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/bae52b10-c418-4629-9b68-3035e672d108/accessConditionsOptions"
+          },
+          "accessConditions": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/bae52b10-c418-4629-9b68-3035e672d108/accessConditions"
+          },
+          "self": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/bae52b10-c418-4629-9b68-3035e672d108"
+          }
+        }
+      }
+    ]
+  },
+  "page": {
+    "number": 0,
+    "size": 200,
+    "totalPages": 1,
+    "totalElements": 1
+  },
+  "_links": {
+    "self": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/bundles/84ce2a00-5be1-43c6-b298-513cd61d9dc0/bitstreams?size=200"
+    }
+  }
+}

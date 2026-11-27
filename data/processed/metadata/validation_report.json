@@ -1,0 +1,44 @@
+{
+  "overall_passed": true,
+  "total_samples_validated": 1628,
+  "checks": {
+    "no_duplicate_samples": {
+      "passed": true,
+      "duplicate_count": 0
+    },
+    "all_files_exist": {
+      "passed": true,
+      "missing_images": 0,
+      "missing_masks": 0,
+      "missing_weather_7d": 0,
+      "missing_weather_14d": 0
+    },
+    "image_mask_integrity_and_dimensions": {
+      "passed": true,
+      "corrupt_images": 0,
+      "dim_or_mode_mismatches": 0
+    },
+    "origin_precedes_first_lesion": {
+      "passed": true,
+      "t0_ge_first_lesion": 0,
+      "nonzero_n_lesion_at_t0": 0
+    },
+    "weather_causality_and_completeness": {
+      "passed": true,
+      "future_weather_violations": 0,
+      "bad_row_counts": 0,
+      "eth_missing_violations": 0
+    },
+    "labels_and_censoring_valid": {
+      "passed": true,
+      "label_errors": 0,
+      "censored_labeled_as_negative": 0
+    },
+    "split_plot_and_leaf_isolation": {
+      "passed": true,
+      "plot_overlap": 0,
+      "leaf_overlap": 0,
+      "split_row_sum_matches_samples": true
+    }
+  }
+}

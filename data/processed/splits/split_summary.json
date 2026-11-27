@@ -1,0 +1,78 @@
+{
+  "primary_plot_grouped": {
+    "train": {
+      "samples": 1142,
+      "sample_pct": 70.15,
+      "plots": 44,
+      "leaves": 180,
+      "years": {
+        "2023": 650,
+        "2024": 492
+      },
+      "H3_pos": 423,
+      "H3_neg": 709,
+      "H3_cens": 10,
+      "H5_pos": 701,
+      "H5_neg": 426,
+      "H5_cens": 15,
+      "H7_pos": 853,
+      "H7_neg": 271,
+      "H7_cens": 18
+    },
+    "validation": {
+      "samples": 244,
+      "sample_pct": 14.99,
+      "plots": 10,
+      "leaves": 39,
+      "years": {
+        "2023": 139,
+        "2024": 105
+      },
+      "H3_pos": 84,
+      "H3_neg": 160,
+      "H3_cens": 0,
+      "H5_pos": 151,
+      "H5_neg": 93,
+      "H5_cens": 0,
+      "H7_pos": 188,
+      "H7_neg": 56,
+      "H7_cens": 0
+    },
+    "test": {
+      "samples": 242,
+      "sample_pct": 14.86,
+      "plots": 18,
+      "leaves": 41,
+      "years": {
+        "2023": 147,
+        "2024": 95
+      },
+      "H3_pos": 89,
+      "H3_neg": 149,
+      "H3_cens": 4,
+      "H5_pos": 146,
+      "H5_neg": 90,
+      "H5_cens": 6,
+      "H7_pos": 183,
+      "H7_neg": 51,
+      "H7_cens": 8
+    }
+  },
+  "year_generalization": {
+    "train_2023": {
+      "samples": 936,
+      "plots": 28,
+      "leaves": 133,
+      "H3_pos": 300,
+      "H3_neg": 629
+    },
+    "test_2024": {
+      "samples": 692,
+      "plots": 44,
+      "leaves": 127,
+      "H3_pos": 296,
+      "H3_neg": 389
+    },
+    "plot_overlap_2023_vs_2024": 0
+  }
+}

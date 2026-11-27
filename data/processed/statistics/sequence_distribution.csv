@@ -1,0 +1,20 @@
+group_by,group_value,n_sequences,n_plots,n_pre_lesion_samples,mean_n_obs,mean_n_pre_lesion,mean_duration_days
+year,2023,133,28,936,14.58,7.04,15.15
+year,2024,127,44,692,10.9,5.45,14.83
+trt,0F0I,7,4,45,12.0,6.43,13.57
+trt,0FI1,215,44,1383,13.03,6.43,15.32
+trt,F0I,12,7,77,13.67,6.42,15.92
+trt,FI2,26,17,123,10.54,4.73,12.23
+genotype_name,ARINA,44,9,305,13.09,6.93,14.71
+genotype_name,AUBUSSON,14,5,80,13.86,5.71,16.49
+genotype_name,BORNEO,36,10,201,13.11,5.58,15.57
+genotype_name,BRANDO,22,7,151,12.73,6.86,13.49
+genotype_name,CH CLARO,4,2,24,14.25,6.0,16.12
+genotype_name,DIAVEL,40,8,250,12.88,6.25,14.34
+genotype_name,FORNO,34,7,219,13.09,6.44,16.2
+genotype_name,GULLIVER,27,6,170,11.96,6.3,15.73
+genotype_name,KOBRA PLUS,3,2,11,10.33,3.67,9.87
+genotype_name,OCTET,2,1,12,7.0,6.0,7.8
+genotype_name,POTENZIAL,6,4,37,12.67,6.17,14.52
+genotype_name,RAISON,16,7,81,10.75,5.06,14.51
+genotype_name,TAIFUN,12,4,87,14.0,7.25,15.36

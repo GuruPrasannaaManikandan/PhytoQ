@@ -1,0 +1,497 @@
+{
+  "id": "71c5b6be-74ff-4ef3-bf05-35bd92a628b4",
+  "uuid": "71c5b6be-74ff-4ef3-bf05-35bd92a628b4",
+  "name": "High-Resolution Leaf Image Sequences with Geometric Alignment for Dynamic Trait Extraction",
+  "handle": "20.500.11850/739194",
+  "metadata": {
+    "dc.contributor.author": [
+      {
+        "value": "Anderegg, Jonas",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "dc.date.accessioned": [
+      {
+        "value": "2025-12-08T11:22:13Z",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "dc.date.available": [
+      {
+        "value": "2025-06-05T13:30:16Z",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      },
+      {
+        "value": "2025-06-06T11:10:43Z",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 1
+      },
+      {
+        "value": "2025-08-04T12:11:34Z",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 2
+      },
+      {
+        "value": "2025-12-08T11:17:08Z",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 3
+      },
+      {
+        "value": "2025-12-08T11:22:13Z",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 4
+      }
+    ],
+    "dc.date.issued": [
+      {
+        "value": "2025-12-08",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "dc.format": [
+      {
+        "value": "application/zip",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      },
+      {
+        "value": "image/jpeg",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 1
+      },
+      {
+        "value": "text/plain",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 2
+      },
+      {
+        "value": "application/octet-stream",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 3
+      },
+      {
+        "value": "text/csv",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 4
+      },
+      {
+        "value": "application/octet-stream",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 5
+      }
+    ],
+    "dc.identifier.doi": [
+      {
+        "value": "https://doi.org/10.3929/ethz-b-000739194",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "dc.identifier.uri": [
+      {
+        "value": "http://hdl.handle.net/20.500.11850/739194",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "dc.language.iso": [
+      {
+        "value": "en",
+        "language": "en_US",
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "dc.publisher": [
+      {
+        "value": "ETH Zurich",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "dc.rights.license": [
+      {
+        "value": "Creative Commons Attribution 4.0 International",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "dc.rights.uri": [
+      {
+        "value": "http://creativecommons.org/licenses/by/4.0/",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "dc.subject": [
+      {
+        "value": "Crop Disease",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      },
+      {
+        "value": "Field phenotyping",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 1
+      },
+      {
+        "value": "Computer vision",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 2
+      },
+      {
+        "value": "Deep learning",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 3
+      }
+    ],
+    "dc.title": [
+      {
+        "value": "High-Resolution Leaf Image Sequences with Geometric Alignment for Dynamic Trait Extraction",
+        "language": "en_US",
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "dc.type": [
+      {
+        "value": "Dataset",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "dspace.entity.type": [
+      {
+        "value": "ResearchData",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.availability": [
+      {
+        "value": "Open access",
+        "language": "en_US",
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.code.ddc": [
+      {
+        "value": "DDC - DDC::5 - Science::570 - Life sciences",
+        "language": "en_US",
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.date.collected": [
+      {
+        "value": "2023-05-25/2024-06-28",
+        "language": "en_US",
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.date.deposited": [
+      {
+        "value": "2025-06-05T13:30:17Z",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.date.retentionend": [
+      {
+        "value": "10 years",
+        "language": "en_US",
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.date.retentionendDate": [
+      {
+        "value": "2035-06-06T11:10:43Z",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.edit.status": [
+      {
+        "value": "QS6",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.eth": [
+      {
+        "value": "yes",
+        "language": "en_US",
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.geolocation.placename": [
+      {
+        "value": "Lindau-Eschikon",
+        "language": null,
+        "authority": "4df541de-b1c9-4b43-8c43-33eeeb39e799",
+        "confidence": 0,
+        "place": 0
+      }
+    ],
+    "ethz.geolocation.pointlat": [
+      {
+        "value": "47.449",
+        "language": null,
+        "authority": "4df541de-b1c9-4b43-8c43-33eeeb39e799",
+        "confidence": 0,
+        "place": 0
+      }
+    ],
+    "ethz.geolocation.pointlong": [
+      {
+        "value": "8.682",
+        "language": null,
+        "authority": "4df541de-b1c9-4b43-8c43-33eeeb39e799",
+        "confidence": 0,
+        "place": 0
+      }
+    ],
+    "ethz.leitzahl": [
+      {
+        "value": "ETH Z\u00fcrich::00002 - ETH Z\u00fcrich::00012 - Lehre und Forschung::00007 - Departemente::02350 - Dep. Umweltsystemwissenschaften / Dep. of Environmental Systems Science::02720 - Institut f\u00fcr Integrative Biologie / Institute of Integrative Biology::03516 - McDonald, Bruce (emeritus) / McDonald, Bruce (emeritus)",
+        "language": null,
+        "authority": "03516",
+        "confidence": 600,
+        "place": 0
+      }
+    ],
+    "ethz.leitzahl.certified": [
+      {
+        "value": "ETH Z\u00fcrich::00002 - ETH Z\u00fcrich::00012 - Lehre und Forschung::00007 - Departemente::02350 - Dep. Umweltsystemwissenschaften / Dep. of Environmental Systems Science::02720 - Institut f\u00fcr Integrative Biologie / Institute of Integrative Biology::03516 - McDonald, Bruce (emeritus) / McDonald, Bruce (emeritus)",
+        "language": "en_US",
+        "authority": "03516",
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.libdrive.url": [
+      {
+        "value": "https://libdrive.ethz.ch/index.php/s/Agn94FpGxtKyLkd",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.publication.place": [
+      {
+        "value": "Zurich",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.rosetta.exportRequired": [
+      {
+        "value": "true",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.rosetta.installDate": [
+      {
+        "value": "2025-12-08T11:22:55Z",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.rosetta.lastUpdated": [
+      {
+        "value": "2025-12-08T11:22:55Z",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.rosetta.versionExported": [
+      {
+        "value": "true",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.size": [
+      {
+        "value": "377.9 GB",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "ethz.source": [
+      {
+        "value": "FORM",
+        "language": null,
+        "authority": null,
+        "confidence": -1,
+        "place": 0
+      }
+    ],
+    "relation.isPubSupplementedByRD": [
+      {
+        "value": "0a69c13b-628d-43f8-8e93-f69351c7df99",
+        "language": null,
+        "authority": "virtual::380207",
+        "confidence": -1,
+        "place": 0
+      },
+      {
+        "value": "55d248d9-f4a4-47ee-9774-7759f8dacbfc",
+        "language": null,
+        "authority": "virtual::380208",
+        "confidence": -1,
+        "place": 1
+      }
+    ],
+    "relation.isPubSupplementedByRD.latestForDiscovery": [
+      {
+        "value": "0a69c13b-628d-43f8-8e93-f69351c7df99",
+        "language": null,
+        "authority": "virtual::380207",
+        "confidence": -1,
+        "place": -1
+      }
+    ]
+  },
+  "inArchive": true,
+  "discoverable": true,
+  "withdrawn": false,
+  "lastModified": "2025-12-09T07:28:13.043+00:00",
+  "entityType": "ResearchData",
+  "type": "item",
+  "_links": {
+    "accessStatus": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/accessStatus"
+    },
+    "bundles": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/bundles"
+    },
+    "identifiers": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/identifiers"
+    },
+    "mappedCollections": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/mappedCollections"
+    },
+    "owningCollection": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/owningCollection"
+    },
+    "relationships": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/relationships"
+    },
+    "version": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/version"
+    },
+    "templateItemOf": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/templateItemOf"
+    },
+    "thumbnail": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/thumbnail"
+    },
+    "leitzahl": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/leitzahl"
+    },
+    "entityLinkingCandidates": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/entityLinkingCandidates"
+    },
+    "coins": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/coins"
+    },
+    "citations": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/citations"
+    },
+    "accessConditionsOptions": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/accessConditionsOptions"
+    },
+    "accessConditions": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4/accessConditions"
+    },
+    "self": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/items/71c5b6be-74ff-4ef3-bf05-35bd92a628b4"
+    }
+  }
+}

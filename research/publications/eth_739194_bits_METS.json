@@ -1,0 +1,65 @@
+{
+  "_embedded": {
+    "bitstreams": [
+      {
+        "id": "3e4562d2-72ba-4777-a50f-6d0fd6b2b2d0",
+        "uuid": "3e4562d2-72ba-4777-a50f-6d0fd6b2b2d0",
+        "name": "mets.xml",
+        "handle": null,
+        "metadata": {
+          "dc.title": [
+            {
+              "value": "mets.xml",
+              "language": null,
+              "authority": null,
+              "confidence": -1,
+              "place": 0
+            }
+          ]
+        },
+        "bundleName": "METS",
+        "sizeBytes": 12399,
+        "checkSum": {
+          "checkSumAlgorithm": "MD5",
+          "value": "38e323560797f2697694420c96f327c2"
+        },
+        "sequenceId": 4,
+        "type": "bitstream",
+        "_links": {
+          "content": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/3e4562d2-72ba-4777-a50f-6d0fd6b2b2d0/content"
+          },
+          "bundle": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/3e4562d2-72ba-4777-a50f-6d0fd6b2b2d0/bundle"
+          },
+          "format": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/3e4562d2-72ba-4777-a50f-6d0fd6b2b2d0/format"
+          },
+          "thumbnail": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/3e4562d2-72ba-4777-a50f-6d0fd6b2b2d0/thumbnail"
+          },
+          "accessConditionsOptions": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/3e4562d2-72ba-4777-a50f-6d0fd6b2b2d0/accessConditionsOptions"
+          },
+          "accessConditions": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/3e4562d2-72ba-4777-a50f-6d0fd6b2b2d0/accessConditions"
+          },
+          "self": {
+            "href": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/3e4562d2-72ba-4777-a50f-6d0fd6b2b2d0"
+          }
+        }
+      }
+    ]
+  },
+  "page": {
+    "number": 0,
+    "size": 200,
+    "totalPages": 1,
+    "totalElements": 1
+  },
+  "_links": {
+    "self": {
+      "href": "https://www.research-collection.ethz.ch/server/api/core/bundles/fd1060fe-1167-4a39-8fb2-ce7efd5a5f39/bitstreams?size=200"
+    }
+  }
+}

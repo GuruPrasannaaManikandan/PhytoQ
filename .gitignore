@@ -1,0 +1,88 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Secrets & environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+secrets.*
+
+# Raw and extracted datasets
+/data/raw/
+/data/extracted/
+/data/interim/
+
+# Large processed data (preserve /data/processed/metadata/, /splits/, /statistics/)
+/data/processed/rgb/
+/data/processed/images/
+/data/processed/weather/
+/data/processed/sensors/
+/data/processed/masks/
+
+# Dataset archives
+*.zip
+*.7z
+*.tar
+*.gz
+*.rds
+*.RDS
+*.MPO
+
+# Model checkpoints & exported binaries
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.bin
+*.h5
+*.hdf5
+*.joblib
+*.pkl
+*.pickle
+*.tflite
+*.pb
+checkpoints/
+
+# Temporary, IDE & OS files (Windows / macOS / Linux)
+*.part
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Experiment outputs & raw execution logs
+runs/
+wandb/
+lightning_logs/
+mlruns/
+outputs/
+*.log
+
+# External cloned repositories (documented in research/source_links/source_registry.md)
+/research/source_links/sympathique-wheat/

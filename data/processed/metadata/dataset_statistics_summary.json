@@ -1,0 +1,57 @@
+{
+  "eth_739194_longitudinal": {
+    "leaf_observations_total": 11768,
+    "lesion_observations_total": 209892,
+    "unique_lesions_tracked": 60207,
+    "unique_sequences_leaf_UID": 1029,
+    "unique_plots_plot_UID": 95,
+    "sequences_by_year": {
+      "2024": 644,
+      "2023": 385
+    },
+    "sequences_by_treatment": {
+      "0FI1": 584,
+      "FI2": 258,
+      "F0I": 119,
+      "0F0I": 68
+    },
+    "obs_per_sequence": {
+      "mean": 11.44,
+      "std": 3.35,
+      "median": 11.0,
+      "min": 1,
+      "max": 18
+    },
+    "sequence_duration_days": {
+      "mean": 13.68,
+      "std": 3.63,
+      "median": 13.98,
+      "min": 0.0,
+      "max": 19.88
+    },
+    "inter_frame_interval_hours": {
+      "mean": 31.45,
+      "std": 26.24,
+      "median": 23.93,
+      "p95": 72.55
+    },
+    "pre_symptomatic_indicators": {
+      "starts_zero_lesion": 461,
+      "starts_zero_all_sym_lesion_rust_pycn": 461,
+      "starts_zero_lesion_and_develops_lesion": 456,
+      "starts_zero_all_and_develops_any_sym": 459,
+      "pre_lesion_ge_3_frames_and_develops": 317,
+      "pre_lesion_ge_5_frames_and_develops": 183,
+      "pre_sym_all_ge_3_frames_and_develops": 61,
+      "remains_zero_lesion_throughout": 5,
+      "remains_zero_all_sym_throughout": 2,
+      "remains_placl_lt_1pct_throughout": 103
+    },
+    "weather_lookback_coverage": {
+      "onsite_weather_min": "2022-11-08 15:00:00",
+      "onsite_weather_max": "2024-07-19 14:00:00",
+      "sequences_with_full_7d_pre_history": 1029,
+      "sequences_with_full_14d_pre_history": 1029
+    }
+  }
+}

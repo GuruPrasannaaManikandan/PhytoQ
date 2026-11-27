@@ -1,0 +1,13 @@
+split,horizon,positive,negative,censored,total_valid,positive_rate_pct
+ALL,H3,596,1018,14,1614,36.93
+ALL,H5,998,609,21,1607,62.1
+ALL,H7,1224,378,26,1602,76.4
+train,H3,423,709,10,1132,37.37
+train,H5,701,426,15,1127,62.2
+train,H7,853,271,18,1124,75.89
+validation,H3,84,160,0,244,34.43
+validation,H5,151,93,0,244,61.89
+validation,H7,188,56,0,244,77.05
+test,H3,89,149,4,238,37.39
+test,H5,146,90,6,236,61.86
+test,H7,183,51,8,234,78.21
