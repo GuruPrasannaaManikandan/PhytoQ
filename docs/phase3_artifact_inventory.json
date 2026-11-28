@@ -1,0 +1,956 @@
+[
+  {
+    "filename": "dataset_statistics_summary.json",
+    "relative_path": "data/processed/metadata/dataset_statistics_summary.json",
+    "format": "json",
+    "size_bytes": 1613,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "eth_739194_leaf_observations_normalized.csv",
+    "relative_path": "data/processed/metadata/eth_739194_leaf_observations_normalized.csv",
+    "format": "csv",
+    "size_bytes": 5482871,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "eth_739194_plots_normalized.csv",
+    "relative_path": "data/processed/metadata/eth_739194_plots_normalized.csv",
+    "format": "csv",
+    "size_bytes": 58618,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "eth_739194_sequence_summary.csv",
+    "relative_path": "data/processed/metadata/eth_739194_sequence_summary.csv",
+    "format": "csv",
+    "size_bytes": 202411,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "excluded_observations.csv",
+    "relative_path": "data/processed/metadata/excluded_observations.csv",
+    "format": "csv",
+    "size_bytes": 143184,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "exclusions.csv",
+    "relative_path": "data/processed/metadata/exclusions.csv",
+    "format": "csv",
+    "size_bytes": 59733,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "metadata_audit_summary.json",
+    "relative_path": "data/processed/metadata/metadata_audit_summary.json",
+    "format": "json",
+    "size_bytes": 1642,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "samples.csv",
+    "relative_path": "data/processed/metadata/samples.csv",
+    "format": "csv",
+    "size_bytes": 1455863,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "samples_base.csv",
+    "relative_path": "data/processed/metadata/samples_base.csv",
+    "format": "csv",
+    "size_bytes": 801403,
+    "stage": "intermediate",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "samples_images.csv",
+    "relative_path": "data/processed/metadata/samples_images.csv",
+    "format": "csv",
+    "size_bytes": 1454757,
+    "stage": "intermediate",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "samples_labeled.csv",
+    "relative_path": "data/processed/metadata/samples_labeled.csv",
+    "format": "csv",
+    "size_bytes": 1182458,
+    "stage": "intermediate",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "samples_weather.csv",
+    "relative_path": "data/processed/metadata/samples_weather.csv",
+    "format": "csv",
+    "size_bytes": 1028004,
+    "stage": "intermediate",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "sequence_metadata.csv",
+    "relative_path": "data/processed/metadata/sequence_metadata.csv",
+    "format": "csv",
+    "size_bytes": 264256,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "validation_report.json",
+    "relative_path": "data/processed/metadata/validation_report.json",
+    "format": "json",
+    "size_bytes": 1110,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "weather_alignment.csv",
+    "relative_path": "data/processed/metadata/weather_alignment.csv",
+    "format": "csv",
+    "size_bytes": 293489,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "split_summary.json",
+    "relative_path": "data/processed/splits/split_summary.json",
+    "format": "json",
+    "size_bytes": 1525,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "test.csv",
+    "relative_path": "data/processed/splits/test.csv",
+    "format": "csv",
+    "size_bytes": 217693,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "train.csv",
+    "relative_path": "data/processed/splits/train.csv",
+    "format": "csv",
+    "size_bytes": 1019886,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "validation.csv",
+    "relative_path": "data/processed/splits/validation.csv",
+    "format": "csv",
+    "size_bytes": 219516,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "class_distribution.csv",
+    "relative_path": "data/processed/statistics/class_distribution.csv",
+    "format": "csv",
+    "size_bytes": 443,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "class_distributions.png",
+    "relative_path": "data/processed/statistics/figures/class_distributions.png",
+    "format": "png",
+    "size_bytes": 55847,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "days_until_lesion_dist.png",
+    "relative_path": "data/processed/statistics/figures/days_until_lesion_dist.png",
+    "format": "png",
+    "size_bytes": 50308,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "disease_emergence_timeline.png",
+    "relative_path": "data/processed/statistics/figures/disease_emergence_timeline.png",
+    "format": "png",
+    "size_bytes": 106085,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "sample_14d_weather_sequences.png",
+    "relative_path": "data/processed/statistics/figures/sample_14d_weather_sequences.png",
+    "format": "png",
+    "size_bytes": 257669,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "sample_rgb_masks_qc.png",
+    "relative_path": "data/processed/statistics/figures/sample_rgb_masks_qc.png",
+    "format": "png",
+    "size_bytes": 846878,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "sequence_length_dist.png",
+    "relative_path": "data/processed/statistics/figures/sequence_length_dist.png",
+    "format": "png",
+    "size_bytes": 45358,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "weather_distributions.png",
+    "relative_path": "data/processed/statistics/figures/weather_distributions.png",
+    "format": "png",
+    "size_bytes": 82289,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "horizon_statistics.csv",
+    "relative_path": "data/processed/statistics/horizon_statistics.csv",
+    "format": "csv",
+    "size_bytes": 355,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "sequence_distribution.csv",
+    "relative_path": "data/processed/statistics/sequence_distribution.csv",
+    "format": "csv",
+    "size_bytes": 944,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "weather_statistics.csv",
+    "relative_path": "data/processed/statistics/weather_statistics.csv",
+    "format": "csv",
+    "size_bytes": 700,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "data_quality_report.md",
+    "relative_path": "reports/data_quality_report.md",
+    "format": "md",
+    "size_bytes": 8891,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "dataset_compatibility_matrix.csv",
+    "relative_path": "reports/dataset_compatibility_matrix.csv",
+    "format": "csv",
+    "size_bytes": 12533,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "dataset_discovery_report.md",
+    "relative_path": "reports/dataset_discovery_report.md",
+    "format": "md",
+    "size_bytes": 8734,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "dataset_quality_report.md",
+    "relative_path": "reports/dataset_quality_report.md",
+    "format": "md",
+    "size_bytes": 4072,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "dataset_schema.md",
+    "relative_path": "reports/dataset_schema.md",
+    "format": "md",
+    "size_bytes": 5261,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "dataset_statistics.md",
+    "relative_path": "reports/dataset_statistics.md",
+    "format": "md",
+    "size_bytes": 10089,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "download_log.md",
+    "relative_path": "reports/download_log.md",
+    "format": "md",
+    "size_bytes": 70119,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "exclusion_report.csv",
+    "relative_path": "reports/exclusion_report.csv",
+    "format": "csv",
+    "size_bytes": 59733,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "label_generation_report.md",
+    "relative_path": "reports/label_generation_report.md",
+    "format": "md",
+    "size_bytes": 3416,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "phase2_dataset_construction_report.md",
+    "relative_path": "reports/phase2_dataset_construction_report.md",
+    "format": "md",
+    "size_bytes": 6752,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "research_gap_implications.md",
+    "relative_path": "reports/research_gap_implications.md",
+    "format": "md",
+    "size_bytes": 9531,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "split_integrity_report.md",
+    "relative_path": "reports/split_integrity_report.md",
+    "format": "md",
+    "size_bytes": 2820,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "temporal_alignment_report.md",
+    "relative_path": "reports/temporal_alignment_report.md",
+    "format": "md",
+    "size_bytes": 3573,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "dataset_inventory.md",
+    "relative_path": "research/dataset_inventory/dataset_inventory.md",
+    "format": "md",
+    "size_bytes": 13875,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "licenses_summary.md",
+    "relative_path": "research/licenses/licenses_summary.md",
+    "format": "md",
+    "size_bytes": 5006,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "eth_739194_bits_LICENSE.json",
+    "relative_path": "research/publications/eth_739194_bits_LICENSE.json",
+    "format": "json",
+    "size_bytes": 2857,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "eth_739194_bits_METS.json",
+    "relative_path": "research/publications/eth_739194_bits_METS.json",
+    "format": "json",
+    "size_bytes": 2312,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "eth_739194_bits_ORIGINAL.json",
+    "relative_path": "research/publications/eth_739194_bits_ORIGINAL.json",
+    "format": "json",
+    "size_bytes": 3336,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "eth_739194_bits_TEXT.json",
+    "relative_path": "research/publications/eth_739194_bits_TEXT.json",
+    "format": "json",
+    "size_bytes": 3163,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "eth_739194_bits_THUMBNAIL.json",
+    "relative_path": "research/publications/eth_739194_bits_THUMBNAIL.json",
+    "format": "json",
+    "size_bytes": 331,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "eth_739194_bundles.json",
+    "relative_path": "research/publications/eth_739194_bundles.json",
+    "format": "json",
+    "size_bytes": 6002,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "eth_739194_item.json",
+    "relative_path": "research/publications/eth_739194_item.json",
+    "format": "json",
+    "size_bytes": 13479,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "eth_739194_ore.xml",
+    "relative_path": "research/publications/eth_739194_ore.xml",
+    "format": "xml",
+    "size_bytes": 622,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "PMC12913674_Anderegg_2026.xml",
+    "relative_path": "research/publications/PMC12913674_Anderegg_2026.xml",
+    "format": "xml",
+    "size_bytes": 91188,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "publications_verified.md",
+    "relative_path": "research/publications/publications_verified.md",
+    "format": "md",
+    "size_bytes": 2595,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "source_registry.md",
+    "relative_path": "research/source_links/source_registry.md",
+    "format": "md",
+    "size_bytes": 6523,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "batch2_downloads.json",
+    "relative_path": "logs/batch2_downloads.json",
+    "format": "json",
+    "size_bytes": 10531,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "eth_selective_downloads.json",
+    "relative_path": "logs/eth_selective_downloads.json",
+    "format": "json",
+    "size_bytes": 113327,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "phase2_download_manifest.json",
+    "relative_path": "logs/phase2_download_manifest.json",
+    "format": "json",
+    "size_bytes": 261,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "phase2_execution.log",
+    "relative_path": "logs/phase2_execution.log",
+    "format": "log",
+    "size_bytes": 9751,
+    "stage": "execution_log",
+    "version_controlled": false,
+    "regenerable": false
+  },
+  {
+    "filename": "align_weather.py",
+    "relative_path": "scripts/align_weather.py",
+    "format": "py",
+    "size_bytes": 5707,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "construct_samples.py",
+    "relative_path": "scripts/construct_samples.py",
+    "format": "py",
+    "size_bytes": 5516,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "create_splits.py",
+    "relative_path": "scripts/create_splits.py",
+    "format": "py",
+    "size_bytes": 7444,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "dataset_statistics.py",
+    "relative_path": "scripts/dataset_statistics.py",
+    "format": "py",
+    "size_bytes": 7353,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "download_datasets.py",
+    "relative_path": "scripts/download_datasets.py",
+    "format": "py",
+    "size_bytes": 6139,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "download_selected_sequences.py",
+    "relative_path": "scripts/download_selected_sequences.py",
+    "format": "py",
+    "size_bytes": 5739,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "generate_labels.py",
+    "relative_path": "scripts/generate_labels.py",
+    "format": "py",
+    "size_bytes": 2537,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "generate_statistics.py",
+    "relative_path": "scripts/generate_statistics.py",
+    "format": "py",
+    "size_bytes": 5220,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "generate_visualizations.py",
+    "relative_path": "scripts/generate_visualizations.py",
+    "format": "py",
+    "size_bytes": 9023,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "inspect_images.py",
+    "relative_path": "scripts/inspect_images.py",
+    "format": "py",
+    "size_bytes": 9760,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "inspect_metadata.py",
+    "relative_path": "scripts/inspect_metadata.py",
+    "format": "py",
+    "size_bytes": 5054,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "inspect_timeseries.py",
+    "relative_path": "scripts/inspect_timeseries.py",
+    "format": "py",
+    "size_bytes": 13593,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "preprocess_images.py",
+    "relative_path": "scripts/preprocess_images.py",
+    "format": "py",
+    "size_bytes": 6857,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "select_sequences.py",
+    "relative_path": "scripts/select_sequences.py",
+    "format": "py",
+    "size_bytes": 9138,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "validate_dataset.py",
+    "relative_path": "scripts/validate_dataset.py",
+    "format": "py",
+    "size_bytes": 6779,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "test_data_integrity.py",
+    "relative_path": "tests/test_data_integrity.py",
+    "format": "py",
+    "size_bytes": 1046,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "test_labels.py",
+    "relative_path": "tests/test_labels.py",
+    "format": "py",
+    "size_bytes": 1006,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "test_splits.py",
+    "relative_path": "tests/test_splits.py",
+    "format": "py",
+    "size_bytes": 1085,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "test_temporal_alignment.py",
+    "relative_path": "tests/test_temporal_alignment.py",
+    "format": "py",
+    "size_bytes": 1343,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "audit_fig1_mask85_comparison.png",
+    "relative_path": "docs/figures/audit_fig1_mask85_comparison.png",
+    "format": "png",
+    "size_bytes": 4083010,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "audit_fig2_zoom_crops_detail.png",
+    "relative_path": "docs/figures/audit_fig2_zoom_crops_detail.png",
+    "format": "png",
+    "size_bytes": 3746250,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "audit_fig3_issues_2_3_qc.png",
+    "relative_path": "docs/figures/audit_fig3_issues_2_3_qc.png",
+    "format": "png",
+    "size_bytes": 7011060,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "audit_fig4_leakage_and_strategies.png",
+    "relative_path": "docs/figures/audit_fig4_leakage_and_strategies.png",
+    "format": "png",
+    "size_bytes": 217566,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "fig01_research_taxonomy.png",
+    "relative_path": "docs/figures/fig01_research_taxonomy.png",
+    "format": "png",
+    "size_bytes": 242882,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "fig02_phase3_workflow.png",
+    "relative_path": "docs/figures/fig02_phase3_workflow.png",
+    "format": "png",
+    "size_bytes": 223441,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "fig03_eth_dataset_structure.png",
+    "relative_path": "docs/figures/fig03_eth_dataset_structure.png",
+    "format": "png",
+    "size_bytes": 341381,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "fig04_sympathique_pipeline.png",
+    "relative_path": "docs/figures/fig04_sympathique_pipeline.png",
+    "format": "png",
+    "size_bytes": 231259,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "fig05_sequence_classification.png",
+    "relative_path": "docs/figures/fig05_sequence_classification.png",
+    "format": "png",
+    "size_bytes": 231981,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "fig06_forecasting_timeline.png",
+    "relative_path": "docs/figures/fig06_forecasting_timeline.png",
+    "format": "png",
+    "size_bytes": 144054,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "fig07_weather_sync.png",
+    "relative_path": "docs/figures/fig07_weather_sync.png",
+    "format": "png",
+    "size_bytes": 227732,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "fig08_leakage_prevention.png",
+    "relative_path": "docs/figures/fig08_leakage_prevention.png",
+    "format": "png",
+    "size_bytes": 268384,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "fig09_track_a_architecture.png",
+    "relative_path": "docs/figures/fig09_track_a_architecture.png",
+    "format": "png",
+    "size_bytes": 255193,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "fig10_track_b_architecture.png",
+    "relative_path": "docs/figures/fig10_track_b_architecture.png",
+    "format": "png",
+    "size_bytes": 187903,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "fig11_classical_vs_quantum_attention.png",
+    "relative_path": "docs/figures/fig11_classical_vs_quantum_attention.png",
+    "format": "png",
+    "size_bytes": 223049,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "fig12_experimental_workflow.png",
+    "relative_path": "docs/figures/fig12_experimental_workflow.png",
+    "format": "png",
+    "size_bytes": 248480,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "fig13_development_roadmap.png",
+    "relative_path": "docs/figures/fig13_development_roadmap.png",
+    "format": "png",
+    "size_bytes": 269602,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": true
+  },
+  {
+    "filename": "phase3_artifact_inventory.csv",
+    "relative_path": "docs/phase3_artifact_inventory.csv",
+    "format": "csv",
+    "size_bytes": 10325,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "phase3_artifact_inventory.json",
+    "relative_path": "docs/phase3_artifact_inventory.json",
+    "format": "json",
+    "size_bytes": 26997,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "phase3_operation_audit_log.csv",
+    "relative_path": "docs/phase3_operation_audit_log.csv",
+    "format": "csv",
+    "size_bytes": 8155,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "phase3_operation_audit_log.json",
+    "relative_path": "docs/phase3_operation_audit_log.json",
+    "format": "json",
+    "size_bytes": 12303,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "PHYTOQ_Phase_3_Final_Data_Integrity_Audit.md",
+    "relative_path": "docs/PHYTOQ_Phase_3_Final_Data_Integrity_Audit.md",
+    "format": "md",
+    "size_bytes": 34463,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "PHYTOQ_Phase_3_Final_Data_Integrity_Audit.pdf",
+    "relative_path": "docs/PHYTOQ_Phase_3_Final_Data_Integrity_Audit.pdf",
+    "format": "pdf",
+    "size_bytes": 20336193,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "PHYTOQ_Phase_3_Technical_Research_and_Documentation_v1.0.md",
+    "relative_path": "docs/PHYTOQ_Phase_3_Technical_Research_and_Documentation_v1.0.md",
+    "format": "md",
+    "size_bytes": 77681,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "PHYTOQ_Phase_3_Technical_Research_and_Documentation_v1.0.pdf",
+    "relative_path": "docs/PHYTOQ_Phase_3_Technical_Research_and_Documentation_v1.0.pdf",
+    "format": "pdf",
+    "size_bytes": 5716308,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "PHYTOQ_Phase_3_Technical_Research_and_Documentation_v1.1.md",
+    "relative_path": "docs/PHYTOQ_Phase_3_Technical_Research_and_Documentation_v1.1.md",
+    "format": "md",
+    "size_bytes": 79874,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  },
+  {
+    "filename": "PHYTOQ_Phase_3_Technical_Research_and_Documentation_v1.1.pdf",
+    "relative_path": "docs/PHYTOQ_Phase_3_Technical_Research_and_Documentation_v1.1.pdf",
+    "format": "pdf",
+    "size_bytes": 5773684,
+    "stage": "final",
+    "version_controlled": true,
+    "regenerable": false
+  }
+]

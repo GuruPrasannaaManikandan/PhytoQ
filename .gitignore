@@ -45,6 +45,9 @@ secrets.*
 /data/processed/weather/
 /data/processed/sensors/
 /data/processed/masks/
+**/feature_cache/
+*.npy
+*.npz
 
 # Dataset archives
 *.zip

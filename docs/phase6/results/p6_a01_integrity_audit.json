@@ -1,0 +1,762 @@
+{
+  "hash_checks": [
+    {
+      "path": "data/processed/metadata/samples.csv",
+      "exists": true,
+      "bytes": 1455863,
+      "expected_sha256_16": "69bead687bd54fad",
+      "actual_sha256_16": "69bead687bd54fad",
+      "match": true
+    },
+    {
+      "path": "docs/phase5/paper/PHYTOQ_RESEARCH_MANUSCRIPT_DRAFT.md",
+      "exists": true,
+      "bytes": 31514,
+      "expected_sha256_16": "a1f03126d62e4d30",
+      "actual_sha256_16": "a1f03126d62e4d30",
+      "match": true
+    },
+    {
+      "path": "docs/phase5/paper/PHYTOQ_RESEARCH_MANUSCRIPT_DRAFT.pdf",
+      "exists": true,
+      "bytes": 11157809,
+      "expected_sha256_16": "6c7435649f71c410",
+      "actual_sha256_16": "6c7435649f71c410",
+      "match": true
+    },
+    {
+      "path": "docs/phase5/PHASE5_EXPERIMENT_REGISTRY.md",
+      "exists": true,
+      "bytes": 3990,
+      "expected_sha256_16": "431484ccba4da053",
+      "actual_sha256_16": "431484ccba4da053",
+      "match": true
+    },
+    {
+      "path": "docs/phase5/PHASE5_INITIAL_AUDIT.md",
+      "exists": true,
+      "bytes": 6768,
+      "expected_sha256_16": "f30f3f73d40529c5",
+      "actual_sha256_16": "f30f3f73d40529c5",
+      "match": true
+    },
+    {
+      "path": "docs/phase5/PHASE5_TEMPORAL_AND_BIOLOGICAL_VALIDITY.md",
+      "exists": true,
+      "bytes": 8682,
+      "expected_sha256_16": "735434867bbf9101",
+      "actual_sha256_16": "735434867bbf9101",
+      "match": true
+    },
+    {
+      "path": "docs/phase5/PHASE5_STRICT_LESION_FREE_EVALUATION.md",
+      "exists": true,
+      "bytes": 9641,
+      "expected_sha256_16": "7ec77bc38736210a",
+      "actual_sha256_16": "7ec77bc38736210a",
+      "match": true
+    },
+    {
+      "path": "docs/phase5/PHASE5_GENERALIZATION_AND_ROBUSTNESS.md",
+      "exists": true,
+      "bytes": 10424,
+      "expected_sha256_16": "b18cf68e66022218",
+      "actual_sha256_16": "b18cf68e66022218",
+      "match": true
+    },
+    {
+      "path": "docs/phase5/PHASE5_QUANTUM_CLASSICAL_CRITICAL_ANALYSIS.md",
+      "exists": true,
+      "bytes": 9764,
+      "expected_sha256_16": "dd2a0abbbe698c66",
+      "actual_sha256_16": "dd2a0abbbe698c66",
+      "match": true
+    },
+    {
+      "path": "docs/phase5/PHASE5_EXTERNAL_DATASET_VALIDATION.md",
+      "exists": true,
+      "bytes": 11475,
+      "expected_sha256_16": "fe270425d9146222",
+      "actual_sha256_16": "fe270425d9146222",
+      "match": true
+    },
+    {
+      "path": "docs/phase5/PHASE5_INTERPRETABILITY_AND_ERROR_ANALYSIS.md",
+      "exists": true,
+      "bytes": 10584,
+      "expected_sha256_16": "471e83088c0fab9e",
+      "actual_sha256_16": "471e83088c0fab9e",
+      "match": true
+    },
+    {
+      "path": "docs/phase5/PHASE5_REPRODUCIBILITY_PACKAGE.md",
+      "exists": true,
+      "bytes": 7165,
+      "expected_sha256_16": "c01a3c744e236f50",
+      "actual_sha256_16": "c01a3c744e236f50",
+      "match": true
+    }
+  ],
+  "all_recorded_hashes_match": true,
+  "phase4_checkpoints_count": 69,
+  "phase4_checkpoints_bad": [],
+  "phase5_checkpoints_on_disk": [],
+  "figures_count": 12,
+  "figure_source_csvs_count": 19,
+  "phase5_result_files_count": 17,
+  "figure_trace": [
+    {
+      "figure": "p5_fig01_architecture_and_pipeline.png",
+      "bytes": 221392,
+      "sha256_16": "ba56034586b27921",
+      "referenced_in_generator": true
+    },
+    {
+      "figure": "p5_fig02_strict_cohort_examples.png",
+      "bytes": 5903820,
+      "sha256_16": "92c668b6b448ae2a",
+      "referenced_in_generator": true
+    },
+    {
+      "figure": "p5_fig03_cohort_funnel_and_intervals.png",
+      "bytes": 128035,
+      "sha256_16": "a3ab647e5f1ce414",
+      "referenced_in_generator": true
+    },
+    {
+      "figure": "p5_fig04_main_model_benchmark_cis.png",
+      "bytes": 88193,
+      "sha256_16": "b08e450a910168aa",
+      "referenced_in_generator": true
+    },
+    {
+      "figure": "p5_fig05_strict_lesion_free_cv.png",
+      "bytes": 109643,
+      "sha256_16": "b223530d5965e23e",
+      "referenced_in_generator": true
+    },
+    {
+      "figure": "p5_fig06_year_shift_and_calibration.png",
+      "bytes": 139183,
+      "sha256_16": "9960656c7ec2cb0d",
+      "referenced_in_generator": true
+    },
+    {
+      "figure": "p5_fig07_robustness_window_noise_geom.png",
+      "bytes": 163114,
+      "sha256_16": "74c1dc04db4f0826",
+      "referenced_in_generator": true
+    },
+    {
+      "figure": "p5_fig08_quantum_classical_ablations.png",
+      "bytes": 131616,
+      "sha256_16": "40f11a3c901b127f",
+      "referenced_in_generator": true
+    },
+    {
+      "figure": "p5_fig09_external_zenodo_and_track_b.png",
+      "bytes": 104475,
+      "sha256_16": "9e967ba9143c20ed",
+      "referenced_in_generator": true
+    },
+    {
+      "figure": "p5_fig10_gradcam_and_weather_saliency.png",
+      "bytes": 204749,
+      "sha256_16": "e018414e6d1db930",
+      "referenced_in_generator": true
+    },
+    {
+      "figure": "p5_fig11_modality_drop_and_attention.png",
+      "bytes": 96122,
+      "sha256_16": "64a488d4100ba336",
+      "referenced_in_generator": true
+    },
+    {
+      "figure": "p5_fig12_subgroup_and_failure_modes.png",
+      "bytes": 91831,
+      "sha256_16": "d19e3694fc86957b",
+      "referenced_in_generator": true
+    }
+  ],
+  "source_csv_trace": [
+    {
+      "source_csv": "fig01_architecture_specs.csv",
+      "bytes": 571,
+      "rows": 11,
+      "sha256_16": "acb2280afcae46cf",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig02_strict_cohort_examples.csv",
+      "bytes": 483,
+      "rows": 5,
+      "sha256_16": "13502954be5bd862",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig03_cohort_funnel_source.csv",
+      "bytes": 529,
+      "rows": 7,
+      "sha256_16": "ad441136b52e757f",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig03_leaf_gap_hours.csv",
+      "bytes": 7188,
+      "rows": 256,
+      "sha256_16": "ad731eb607f895c9",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig04_main_model_benchmark.csv",
+      "bytes": 5236,
+      "rows": 48,
+      "sha256_16": "290ab288b18d60d6",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig05_strict_cv_source.csv",
+      "bytes": 20338,
+      "rows": 104,
+      "sha256_16": "83b28c265e08ef75",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig05_yeargen_h5_strata.csv",
+      "bytes": 517,
+      "rows": 4,
+      "sha256_16": "8ca683a8c3e43350",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig06_calibration_source.csv",
+      "bytes": 1950,
+      "rows": 12,
+      "sha256_16": "3b5f4f9887216d16",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig06_year_shift_source.csv",
+      "bytes": 1697,
+      "rows": 13,
+      "sha256_16": "a7ff2dbbe394da1b",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig07_image_geometry_source.csv",
+      "bytes": 10420,
+      "rows": 48,
+      "sha256_16": "bbdf2ee8dbee609d",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig07_window_noise_source.csv",
+      "bytes": 7449,
+      "rows": 36,
+      "sha256_16": "d34b80f283565ab1",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig08_qml_ablations_source.csv",
+      "bytes": 30349,
+      "rows": 116,
+      "sha256_16": "c48192065d1fd050",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig09_agridatavalue_source.csv",
+      "bytes": 14886,
+      "rows": 66,
+      "sha256_16": "440bfd49afebd473",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig09_zenodo_oof_source.csv",
+      "bytes": 3067,
+      "rows": 14,
+      "sha256_16": "c4e2f40294c6f087",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig10_gradcam_source.csv",
+      "bytes": 12456,
+      "rows": 71,
+      "sha256_16": "bd341937a5c12e40",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig10_weather_perm_source.csv",
+      "bytes": 1929,
+      "rows": 24,
+      "sha256_16": "6a112bff1aaa2e8f",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig11_attention_diag_source.csv",
+      "bytes": 804,
+      "rows": 6,
+      "sha256_16": "6a9f49f207b03818",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig11_modality_drop_source.csv",
+      "bytes": 14117,
+      "rows": 72,
+      "sha256_16": "bd2c581fe0cc7f17",
+      "referenced_in_generator": true
+    },
+    {
+      "source_csv": "fig12_subgroups_source.csv",
+      "bytes": 93021,
+      "rows": 444,
+      "sha256_16": "bb74474677653f03",
+      "referenced_in_generator": true
+    }
+  ],
+  "pdf_audit": {
+    "exists": true,
+    "bytes": 11157809,
+    "header": "%PDF-1.4\n%",
+    "has_eof": true,
+    "page_count_regex": 11
+  },
+  "table2_trace_checks": [
+    {
+      "model": "E0_dummy",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H3",
+      "manuscript_str": "0.3739",
+      "csv_mean": 0.3739,
+      "diff": 5e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E0_dummy",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H5",
+      "manuscript_str": "0.6186",
+      "csv_mean": 0.6186,
+      "diff": 4.4e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E0_dummy",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H7",
+      "manuscript_str": "0.7821",
+      "csv_mean": 0.7821,
+      "diff": 4.9e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E0_dummy",
+      "protocol": "year_generalization",
+      "horizon": "H3",
+      "manuscript_str": "0.4321",
+      "csv_mean": 0.4321,
+      "diff": 1.7e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E0_dummy",
+      "protocol": "year_generalization",
+      "horizon": "H5",
+      "manuscript_str": "0.6515",
+      "csv_mean": 0.6515,
+      "diff": 3.7e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E0_dummy",
+      "protocol": "year_generalization",
+      "horizon": "H7",
+      "manuscript_str": "0.7372",
+      "csv_mean": 0.7372,
+      "diff": 4.9e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E1_weather_gru_14d",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H3",
+      "manuscript_str": "0.4949",
+      "csv_mean": 0.4949,
+      "diff": 2.6e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E1_weather_gru_14d",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H5",
+      "manuscript_str": "0.6840",
+      "csv_mean": 0.684,
+      "diff": 0.0,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E1_weather_gru_14d",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H7",
+      "manuscript_str": "0.8586",
+      "csv_mean": 0.8586,
+      "diff": 3.6e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E1_weather_gru_14d",
+      "protocol": "year_generalization",
+      "horizon": "H3",
+      "manuscript_str": "0.7180",
+      "csv_mean": 0.718,
+      "diff": 1.9e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E1_weather_gru_14d",
+      "protocol": "year_generalization",
+      "horizon": "H5",
+      "manuscript_str": "0.9024",
+      "csv_mean": 0.9024,
+      "diff": 7e-06,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E1_weather_gru_14d",
+      "protocol": "year_generalization",
+      "horizon": "H7",
+      "manuscript_str": "0.9480",
+      "csv_mean": 0.948,
+      "diff": 2.3e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E2_rgb_resnet_t0",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H3",
+      "manuscript_str": "0.6263",
+      "csv_mean": 0.6263,
+      "diff": 1.2e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E2_rgb_resnet_t0",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H5",
+      "manuscript_str": "0.8256",
+      "csv_mean": 0.8256,
+      "diff": 3.2e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E2_rgb_resnet_t0",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H7",
+      "manuscript_str": "0.8660",
+      "csv_mean": 0.866,
+      "diff": 4.7e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E2_rgb_resnet_t0",
+      "protocol": "year_generalization",
+      "horizon": "H3",
+      "manuscript_str": "0.6368",
+      "csv_mean": 0.6368,
+      "diff": 4e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E2_rgb_resnet_t0",
+      "protocol": "year_generalization",
+      "horizon": "H5",
+      "manuscript_str": "0.7653",
+      "csv_mean": 0.7653,
+      "diff": 2.1e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E2_rgb_resnet_t0",
+      "protocol": "year_generalization",
+      "horizon": "H7",
+      "manuscript_str": "0.8646",
+      "csv_mean": 0.8646,
+      "diff": 2.5e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E2_rgb_resnet_seq4",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H3",
+      "manuscript_str": "0.6185",
+      "csv_mean": 0.6185,
+      "diff": 4e-06,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E2_rgb_resnet_seq4",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H5",
+      "manuscript_str": "0.8193",
+      "csv_mean": 0.8193,
+      "diff": 6e-06,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E2_rgb_resnet_seq4",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H7",
+      "manuscript_str": "0.9191",
+      "csv_mean": 0.9191,
+      "diff": 2.8e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E2_rgb_resnet_seq4",
+      "protocol": "year_generalization",
+      "horizon": "H3",
+      "manuscript_str": "0.6117",
+      "csv_mean": 0.6117,
+      "diff": 3.7e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E2_rgb_resnet_seq4",
+      "protocol": "year_generalization",
+      "horizon": "H5",
+      "manuscript_str": "0.8555",
+      "csv_mean": 0.8555,
+      "diff": 5e-06,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E2_rgb_resnet_seq4",
+      "protocol": "year_generalization",
+      "horizon": "H7",
+      "manuscript_str": "0.8500",
+      "csv_mean": 0.85,
+      "diff": 4.7e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E4_multimodal_concat",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H3",
+      "manuscript_str": "0.5999",
+      "csv_mean": 0.5999,
+      "diff": 5e-06,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E4_multimodal_concat",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H5",
+      "manuscript_str": "0.8176",
+      "csv_mean": 0.8176,
+      "diff": 2.4e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E4_multimodal_concat",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H7",
+      "manuscript_str": "0.9089",
+      "csv_mean": 0.9089,
+      "diff": 3.4e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E4_multimodal_concat",
+      "protocol": "year_generalization",
+      "horizon": "H3",
+      "manuscript_str": "0.6510",
+      "csv_mean": 0.651,
+      "diff": 3.8e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E4_multimodal_concat",
+      "protocol": "year_generalization",
+      "horizon": "H5",
+      "manuscript_str": "0.8478",
+      "csv_mean": 0.8478,
+      "diff": 4e-06,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E4_multimodal_concat",
+      "protocol": "year_generalization",
+      "horizon": "H7",
+      "manuscript_str": "0.8928",
+      "csv_mean": 0.8928,
+      "diff": 3.1e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E5_matched_cattn_4d",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H3",
+      "manuscript_str": "0.5877",
+      "csv_mean": 0.5877,
+      "diff": 2.1e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E5_matched_cattn_4d",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H5",
+      "manuscript_str": "0.8120",
+      "csv_mean": 0.812,
+      "diff": 7e-06,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E5_matched_cattn_4d",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H7",
+      "manuscript_str": "0.8974",
+      "csv_mean": 0.8974,
+      "diff": 2e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E5_matched_cattn_4d",
+      "protocol": "year_generalization",
+      "horizon": "H3",
+      "manuscript_str": "0.6820",
+      "csv_mean": 0.682,
+      "diff": 8e-06,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E5_matched_cattn_4d",
+      "protocol": "year_generalization",
+      "horizon": "H5",
+      "manuscript_str": "0.8426",
+      "csv_mean": 0.8426,
+      "diff": 1.6e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E5_matched_cattn_4d",
+      "protocol": "year_generalization",
+      "horizon": "H7",
+      "manuscript_str": "0.9017",
+      "csv_mean": 0.9017,
+      "diff": 1.2e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E6_quantum_attn_4q",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H3",
+      "manuscript_str": "0.6033",
+      "csv_mean": 0.6033,
+      "diff": 4.1e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E6_quantum_attn_4q",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H5",
+      "manuscript_str": "0.7946",
+      "csv_mean": 0.7946,
+      "diff": 4.2e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E6_quantum_attn_4q",
+      "protocol": "primary_plot_grouped",
+      "horizon": "H7",
+      "manuscript_str": "0.8907",
+      "csv_mean": 0.8907,
+      "diff": 4e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E6_quantum_attn_4q",
+      "protocol": "year_generalization",
+      "horizon": "H3",
+      "manuscript_str": "0.6874",
+      "csv_mean": 0.6874,
+      "diff": 1.1e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E6_quantum_attn_4q",
+      "protocol": "year_generalization",
+      "horizon": "H5",
+      "manuscript_str": "0.8583",
+      "csv_mean": 0.8583,
+      "diff": 1.3e-05,
+      "present_in_md": true,
+      "match": true
+    },
+    {
+      "model": "E6_quantum_attn_4q",
+      "protocol": "year_generalization",
+      "horizon": "H7",
+      "manuscript_str": "0.8833",
+      "csv_mean": 0.8833,
+      "diff": 2.6e-05,
+      "present_in_md": true,
+      "match": true
+    }
+  ],
+  "table2_all_match": true,
+  "footnote_rf_h7_primary": {
+    "pr_auc": 0.8683515892103594,
+    "roc_auc": 0.656755598414229,
+    "reported_in_md": "0.8586 / 0.624*"
+  },
+  "test_files": [
+    "tests/data/test_phase4_data.py",
+    "tests/evaluation/test_metrics_and_calibration.py",
+    "tests/integration/test_end_to_end_smoke.py",
+    "tests/models/test_models_and_quantum.py",
+    "tests/phase5/test_phase5_pipeline.py",
+    "tests/test_data_integrity.py",
+    "tests/test_labels.py",
+    "tests/test_splits.py",
+    "tests/test_temporal_alignment.py"
+  ]
+}

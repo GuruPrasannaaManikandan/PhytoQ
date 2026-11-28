@@ -1,0 +1,143 @@
+Experiment,Dataset,Horizon,Split,Seeds,Status,Results_Available
+E0_prevalence_dummy (dummy_rate),Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (1 model rows S0; best PR=0.3739)
+E1_weather (lgbm/logreg/rf),Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.5622)
+E2_rgb_handcrafted_supp (lgbm/logreg/rf),Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.6402)
+E2_rgb_handcrafted_unsupp (lgbm/logreg/rf),Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.6376)
+E3_metadata (lgbm/logreg/rf),Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.6488)
+E4_tab_weather_rgb_supp (lgbm/logreg/rf),Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.5624)
+E4_tab_weather_rgb_supp_meta (lgbm/logreg/rf),Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.6036)
+E0_prevalence_dummy (dummy_rate),Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (1 model rows S0; best PR=0.6186)
+E1_weather (lgbm/logreg/rf),Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.7013)
+E2_rgb_handcrafted_supp (lgbm/logreg/rf),Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.8177)
+E2_rgb_handcrafted_unsupp (lgbm/logreg/rf),Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.8219)
+E3_metadata (lgbm/logreg/rf),Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.8246)
+E4_tab_weather_rgb_supp (lgbm/logreg/rf),Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.7382)
+E4_tab_weather_rgb_supp_meta (lgbm/logreg/rf),Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.8060)
+E0_prevalence_dummy (dummy_rate),Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (1 model rows S0; best PR=0.7821)
+E1_weather (lgbm/logreg/rf),Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.8789)
+E2_rgb_handcrafted_supp (lgbm/logreg/rf),Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.9047)
+E2_rgb_handcrafted_unsupp (lgbm/logreg/rf),Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.9034)
+E3_metadata (lgbm/logreg/rf),Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.9215)
+E4_tab_weather_rgb_supp (lgbm/logreg/rf),Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.8845)
+E4_tab_weather_rgb_supp_meta (lgbm/logreg/rf),Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.8764)
+E0_prevalence_dummy (dummy_rate),Track A ETH Wheat,H3,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (1 model rows S0; best PR=0.4321)
+E1_weather (lgbm/logreg/rf),Track A ETH Wheat,H3,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.4353)
+E2_rgb_handcrafted_supp (lgbm/logreg/rf),Track A ETH Wheat,H3,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.6582)
+E2_rgb_handcrafted_unsupp (lgbm/logreg/rf),Track A ETH Wheat,H3,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.6572)
+E3_metadata (lgbm/logreg/rf),Track A ETH Wheat,H3,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.7215)
+E4_tab_weather_rgb_supp (lgbm/logreg/rf),Track A ETH Wheat,H3,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.6006)
+E4_tab_weather_rgb_supp_meta (lgbm/logreg/rf),Track A ETH Wheat,H3,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.6337)
+E0_prevalence_dummy (dummy_rate),Track A ETH Wheat,H5,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (1 model rows S0; best PR=0.6515)
+E1_weather (lgbm/logreg/rf),Track A ETH Wheat,H5,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.8409)
+E2_rgb_handcrafted_supp (lgbm/logreg/rf),Track A ETH Wheat,H5,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.7651)
+E2_rgb_handcrafted_unsupp (lgbm/logreg/rf),Track A ETH Wheat,H5,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.7673)
+E3_metadata (lgbm/logreg/rf),Track A ETH Wheat,H5,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.8585)
+E4_tab_weather_rgb_supp (lgbm/logreg/rf),Track A ETH Wheat,H5,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.7442)
+E4_tab_weather_rgb_supp_meta (lgbm/logreg/rf),Track A ETH Wheat,H5,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.8233)
+E0_prevalence_dummy (dummy_rate),Track A ETH Wheat,H7,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (1 model rows S0; best PR=0.7372)
+E1_weather (lgbm/logreg/rf),Track A ETH Wheat,H7,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.8871)
+E2_rgb_handcrafted_supp (lgbm/logreg/rf),Track A ETH Wheat,H7,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.9322)
+E2_rgb_handcrafted_unsupp (lgbm/logreg/rf),Track A ETH Wheat,H7,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.9292)
+E3_metadata (lgbm/logreg/rf),Track A ETH Wheat,H7,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.9243)
+E4_tab_weather_rgb_supp (lgbm/logreg/rf),Track A ETH Wheat,H7,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.8459)
+E4_tab_weather_rgb_supp_meta (lgbm/logreg/rf),Track A ETH Wheat,H7,year_generalization,42,VERIFIED COMPLETE,tabular_baselines_summary.csv (3 model rows S0; best PR=0.7812)
+E1_weather_gru_14d,Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.4949, ckpts=1/1)"
+E1_weather_gru_7d,Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.4074, ckpts=1/1)"
+E2_rgb_lightcnn_e2e,Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.5652, ckpts=1/1)"
+E2_rgb_resnet_seq4,Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.6185, ckpts=1/1)"
+E2_rgb_resnet_seq4_unsupp,Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.6464, ckpts=1/1)"
+E2_rgb_resnet_t0,Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.6263, ckpts=1/1)"
+E4_multimodal_concat,Track A ETH Wheat,H3,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.5999, ckpts=1/1)"
+E5_matched_cattn_4d,Track A ETH Wheat,H3,primary_plot_grouped,"42,1337,2026",VERIFIED COMPLETE (3 seeds),"deep_and_quantum_summary.csv (mean PR=0.5877, ckpts=3/3)"
+E5_matched_cattn_6d,Track A ETH Wheat,H3,primary_plot_grouped,42,COMPLETE (1-seed ablation),"deep_and_quantum_summary.csv (mean PR=0.6472, ckpts=0/1)"
+E6_quantum_attn_4q,Track A ETH Wheat,H3,primary_plot_grouped,"42,1337,2026",VERIFIED COMPLETE (3 seeds),"deep_and_quantum_summary.csv (mean PR=0.6033, ckpts=3/3)"
+E6_quantum_attn_4q_noreupload,Track A ETH Wheat,H3,primary_plot_grouped,42,COMPLETE (1-seed ablation),"deep_and_quantum_summary.csv (mean PR=0.5878, ckpts=0/1)"
+E6_quantum_attn_6q,Track A ETH Wheat,H3,primary_plot_grouped,42,COMPLETE (1-seed ablation),"deep_and_quantum_summary.csv (mean PR=0.6200, ckpts=0/1)"
+E1_weather_gru_14d,Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.6840, ckpts=1/1)"
+E1_weather_gru_7d,Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.6520, ckpts=1/1)"
+E2_rgb_lightcnn_e2e,Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.7646, ckpts=1/1)"
+E2_rgb_resnet_seq4,Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.8193, ckpts=1/1)"
+E2_rgb_resnet_seq4_unsupp,Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.8420, ckpts=1/1)"
+E2_rgb_resnet_t0,Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.8256, ckpts=1/1)"
+E4_multimodal_concat,Track A ETH Wheat,H5,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.8176, ckpts=1/1)"
+E5_matched_cattn_4d,Track A ETH Wheat,H5,primary_plot_grouped,"42,1337,2026",VERIFIED COMPLETE (3 seeds),"deep_and_quantum_summary.csv (mean PR=0.8120, ckpts=3/3)"
+E5_matched_cattn_6d,Track A ETH Wheat,H5,primary_plot_grouped,42,COMPLETE (1-seed ablation),"deep_and_quantum_summary.csv (mean PR=0.8159, ckpts=0/1)"
+E6_quantum_attn_4q,Track A ETH Wheat,H5,primary_plot_grouped,"42,1337,2026",VERIFIED COMPLETE (3 seeds),"deep_and_quantum_summary.csv (mean PR=0.7946, ckpts=3/3)"
+E6_quantum_attn_4q_noreupload,Track A ETH Wheat,H5,primary_plot_grouped,42,COMPLETE (1-seed ablation),"deep_and_quantum_summary.csv (mean PR=0.7945, ckpts=0/1)"
+E6_quantum_attn_6q,Track A ETH Wheat,H5,primary_plot_grouped,42,COMPLETE (1-seed ablation),"deep_and_quantum_summary.csv (mean PR=0.8471, ckpts=0/1)"
+E1_weather_gru_14d,Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.8586, ckpts=1/1)"
+E1_weather_gru_7d,Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.8833, ckpts=1/1)"
+E2_rgb_lightcnn_e2e,Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.8690, ckpts=1/1)"
+E2_rgb_resnet_seq4,Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.9191, ckpts=1/1)"
+E2_rgb_resnet_seq4_unsupp,Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.9095, ckpts=1/1)"
+E2_rgb_resnet_t0,Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.8660, ckpts=1/1)"
+E4_multimodal_concat,Track A ETH Wheat,H7,primary_plot_grouped,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.9089, ckpts=1/1)"
+E5_matched_cattn_4d,Track A ETH Wheat,H7,primary_plot_grouped,"42,1337,2026",VERIFIED COMPLETE (3 seeds),"deep_and_quantum_summary.csv (mean PR=0.8974, ckpts=3/3)"
+E6_quantum_attn_4q,Track A ETH Wheat,H7,primary_plot_grouped,"42,1337,2026",VERIFIED COMPLETE (3 seeds),"deep_and_quantum_summary.csv (mean PR=0.8907, ckpts=3/3)"
+E1_weather_gru_14d,Track A ETH Wheat,H3,year_generalization,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.7180, ckpts=1/1)"
+E2_rgb_resnet_seq4,Track A ETH Wheat,H3,year_generalization,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.6117, ckpts=1/1)"
+E2_rgb_resnet_t0,Track A ETH Wheat,H3,year_generalization,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.6368, ckpts=1/1)"
+E4_multimodal_concat,Track A ETH Wheat,H3,year_generalization,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.6510, ckpts=1/1)"
+E5_matched_cattn_4d,Track A ETH Wheat,H3,year_generalization,"42,1337,2026",VERIFIED COMPLETE (3 seeds),"deep_and_quantum_summary.csv (mean PR=0.6820, ckpts=3/3)"
+E6_quantum_attn_4q,Track A ETH Wheat,H3,year_generalization,"42,1337,2026",VERIFIED COMPLETE (3 seeds),"deep_and_quantum_summary.csv (mean PR=0.6874, ckpts=3/3)"
+E1_weather_gru_14d,Track A ETH Wheat,H5,year_generalization,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.9024, ckpts=1/1)"
+E2_rgb_resnet_seq4,Track A ETH Wheat,H5,year_generalization,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.8555, ckpts=1/1)"
+E2_rgb_resnet_t0,Track A ETH Wheat,H5,year_generalization,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.7653, ckpts=1/1)"
+E4_multimodal_concat,Track A ETH Wheat,H5,year_generalization,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.8478, ckpts=1/1)"
+E5_matched_cattn_4d,Track A ETH Wheat,H5,year_generalization,"42,1337,2026",VERIFIED COMPLETE (3 seeds),"deep_and_quantum_summary.csv (mean PR=0.8426, ckpts=3/3)"
+E6_quantum_attn_4q,Track A ETH Wheat,H5,year_generalization,"42,1337,2026",VERIFIED COMPLETE (3 seeds),"deep_and_quantum_summary.csv (mean PR=0.8583, ckpts=3/3)"
+E1_weather_gru_14d,Track A ETH Wheat,H7,year_generalization,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.9480, ckpts=1/1)"
+E2_rgb_resnet_seq4,Track A ETH Wheat,H7,year_generalization,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.8500, ckpts=1/1)"
+E2_rgb_resnet_t0,Track A ETH Wheat,H7,year_generalization,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.8646, ckpts=1/1)"
+E4_multimodal_concat,Track A ETH Wheat,H7,year_generalization,42,VERIFIED COMPLETE (1 seed),"deep_and_quantum_summary.csv (mean PR=0.8928, ckpts=1/1)"
+E5_matched_cattn_4d,Track A ETH Wheat,H7,year_generalization,"42,1337,2026",VERIFIED COMPLETE (3 seeds),"deep_and_quantum_summary.csv (mean PR=0.9017, ckpts=3/3)"
+E6_quantum_attn_4q,Track A ETH Wheat,H7,year_generalization,"42,1337,2026",VERIFIED COMPLETE (3 seeds),"deep_and_quantum_summary.csv (mean PR=0.8833, ckpts=3/3)"
+E5_matched_cattn_6d,Track A ETH Wheat,H7,primary_plot_grouped,None,NOT SCHEDULED (Scoped to H3/H5),Scoped to H3 & H5 capacity/re-uploading ablations; H7 omitted
+E6_quantum_attn_6q,Track A ETH Wheat,H7,primary_plot_grouped,None,NOT SCHEDULED (Scoped to H3/H5),Scoped to H3 & H5 capacity/re-uploading ablations; H7 omitted
+E6_quantum_attn_4q_noreupload,Track A ETH Wheat,H7,primary_plot_grouped,None,NOT SCHEDULED (Scoped to H3/H5),Scoped to H3 & H5 capacity/re-uploading ablations; H7 omitted
+E1_weather_gru_7d,Track A ETH Wheat,H3/H5/H7,year_generalization,None,NOT SCHEDULED (Primary-only ablation),"Ablations evaluated on primary_plot_grouped; core E1-14d, E2-t0/seq4, E4, E5-4d, E6-4q evaluated on year_generalization"
+E2_rgb_lightcnn_e2e,Track A ETH Wheat,H3/H5/H7,year_generalization,None,NOT SCHEDULED (Primary-only ablation),"Ablations evaluated on primary_plot_grouped; core E1-14d, E2-t0/seq4, E4, E5-4d, E6-4q evaluated on year_generalization"
+E2_rgb_resnet_seq4_unsupp,Track A ETH Wheat,H3/H5/H7,year_generalization,None,NOT SCHEDULED (Primary-only ablation),"Ablations evaluated on primary_plot_grouped; core E1-14d, E2-t0/seq4, E4, E5-4d, E6-4q evaluated on year_generalization"
+E5_matched_cattn_6d,Track A ETH Wheat,H3/H5/H7,year_generalization,None,NOT SCHEDULED (Primary-only ablation),"Ablations evaluated on primary_plot_grouped; core E1-14d, E2-t0/seq4, E4, E5-4d, E6-4q evaluated on year_generalization"
+E6_quantum_attn_6q,Track A ETH Wheat,H3/H5/H7,year_generalization,None,NOT SCHEDULED (Primary-only ablation),"Ablations evaluated on primary_plot_grouped; core E1-14d, E2-t0/seq4, E4, E5-4d, E6-4q evaluated on year_generalization"
+E5_ClassicalAttn_4d,Track B AgriDataValue (down_mildew),1d,chronological_2020_21_vs_22_vs_23_24,"42,1337,2026",VERIFIED COMPLETE (3 seeds),track_b_agridatavalue_results.csv (mean PR=0.4276)
+E6_QuantumAttn_4q,Track B AgriDataValue (down_mildew),1d,chronological_2020_21_vs_22_vs_23_24,"42,1337,2026",VERIFIED COMPLETE (3 seeds),track_b_agridatavalue_results.csv (mean PR=0.5251)
+dummy_rate,Track B AgriDataValue (down_mildew),1d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.1616)
+lgbm,Track B AgriDataValue (down_mildew),1d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.5509)
+logreg,Track B AgriDataValue (down_mildew),1d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.6193)
+rf,Track B AgriDataValue (down_mildew),1d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.4964)
+E5_ClassicalAttn_4d,Track B AgriDataValue (down_mildew),3d,chronological_2020_21_vs_22_vs_23_24,"42,1337,2026",VERIFIED COMPLETE (3 seeds),track_b_agridatavalue_results.csv (mean PR=0.7049)
+E6_QuantumAttn_4q,Track B AgriDataValue (down_mildew),3d,chronological_2020_21_vs_22_vs_23_24,"42,1337,2026",VERIFIED COMPLETE (3 seeds),track_b_agridatavalue_results.csv (mean PR=0.7198)
+dummy_rate,Track B AgriDataValue (down_mildew),3d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.2251)
+lgbm,Track B AgriDataValue (down_mildew),3d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.6504)
+logreg,Track B AgriDataValue (down_mildew),3d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.8065)
+rf,Track B AgriDataValue (down_mildew),3d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.6772)
+E5_ClassicalAttn_4d,Track B AgriDataValue (down_mildew),7d,chronological_2020_21_vs_22_vs_23_24,"42,1337,2026",VERIFIED COMPLETE (3 seeds),track_b_agridatavalue_results.csv (mean PR=0.9765)
+E6_QuantumAttn_4q,Track B AgriDataValue (down_mildew),7d,chronological_2020_21_vs_22_vs_23_24,"42,1337,2026",VERIFIED COMPLETE (3 seeds),track_b_agridatavalue_results.csv (mean PR=0.9708)
+dummy_rate,Track B AgriDataValue (down_mildew),7d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.2991)
+lgbm,Track B AgriDataValue (down_mildew),7d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.8974)
+logreg,Track B AgriDataValue (down_mildew),7d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.9507)
+rf,Track B AgriDataValue (down_mildew),7d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.9244)
+E5_ClassicalAttn_4d,Track B AgriDataValue (powdery_mildew),1d,chronological_2020_21_vs_22_vs_23_24,"42,1337,2026",VERIFIED COMPLETE (3 seeds),track_b_agridatavalue_results.csv (mean PR=0.4205)
+E6_QuantumAttn_4q,Track B AgriDataValue (powdery_mildew),1d,chronological_2020_21_vs_22_vs_23_24,"42,1337,2026",VERIFIED COMPLETE (3 seeds),track_b_agridatavalue_results.csv (mean PR=0.5185)
+dummy_rate,Track B AgriDataValue (powdery_mildew),1d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.1616)
+lgbm,Track B AgriDataValue (powdery_mildew),1d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.5545)
+logreg,Track B AgriDataValue (powdery_mildew),1d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.5938)
+rf,Track B AgriDataValue (powdery_mildew),1d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.4756)
+E5_ClassicalAttn_4d,Track B AgriDataValue (powdery_mildew),3d,chronological_2020_21_vs_22_vs_23_24,"42,1337,2026",VERIFIED COMPLETE (3 seeds),track_b_agridatavalue_results.csv (mean PR=0.7155)
+E6_QuantumAttn_4q,Track B AgriDataValue (powdery_mildew),3d,chronological_2020_21_vs_22_vs_23_24,"42,1337,2026",VERIFIED COMPLETE (3 seeds),track_b_agridatavalue_results.csv (mean PR=0.7319)
+dummy_rate,Track B AgriDataValue (powdery_mildew),3d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.2251)
+lgbm,Track B AgriDataValue (powdery_mildew),3d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.7691)
+logreg,Track B AgriDataValue (powdery_mildew),3d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.7770)
+rf,Track B AgriDataValue (powdery_mildew),3d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.7179)
+E5_ClassicalAttn_4d,Track B AgriDataValue (powdery_mildew),7d,chronological_2020_21_vs_22_vs_23_24,"42,1337,2026",VERIFIED COMPLETE (3 seeds),track_b_agridatavalue_results.csv (mean PR=0.9814)
+E6_QuantumAttn_4q,Track B AgriDataValue (powdery_mildew),7d,chronological_2020_21_vs_22_vs_23_24,"42,1337,2026",VERIFIED COMPLETE (3 seeds),track_b_agridatavalue_results.csv (mean PR=0.9780)
+dummy_rate,Track B AgriDataValue (powdery_mildew),7d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.2991)
+lgbm,Track B AgriDataValue (powdery_mildew),7d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.9416)
+logreg,Track B AgriDataValue (powdery_mildew),7d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.9015)
+rf,Track B AgriDataValue (powdery_mildew),7d,chronological_2020_21_vs_22_vs_23_24,42,VERIFIED COMPLETE (1 seed),track_b_agridatavalue_results.csv (mean PR=0.9542)
+mean_baseline,"Track B Lecce Sectors 1,2,4,5",24h (target_point_24h),chronological_70_15_15_embargo48h,Deterministic,VERIFIED COMPLETE (1 seed),"track_b_lecce_results.csv (RMSE=38.1764, R2=-2.1993)"
+ridge,"Track B Lecce Sectors 1,2,4,5",24h (target_point_24h),chronological_70_15_15_embargo48h,Deterministic,VERIFIED COMPLETE (1 seed),"track_b_lecce_results.csv (RMSE=4.0161, R2=0.9646)"
+lgbm,"Track B Lecce Sectors 1,2,4,5",24h (target_point_24h),chronological_70_15_15_embargo48h,42,VERIFIED COMPLETE (1 seed),"track_b_lecce_results.csv (RMSE=36.3382, R2=-1.8986)"
+E5_ClassicalAttn_4d,"Track B Lecce Sectors 1,2,4,5",24h (target_point_24h),chronological_70_15_15_embargo48h,42,VERIFIED COMPLETE (1 seed),"track_b_lecce_results.csv (RMSE=11.2699, R2=0.7212)"
+E6_QuantumAttn_4q,"Track B Lecce Sectors 1,2,4,5",24h (target_point_24h),chronological_70_15_15_embargo48h,42,VERIFIED COMPLETE (1 seed),"track_b_lecce_results.csv (RMSE=12.0621, R2=0.6806)"

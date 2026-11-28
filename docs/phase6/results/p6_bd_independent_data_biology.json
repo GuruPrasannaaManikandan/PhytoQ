@@ -1,0 +1,202 @@
+{
+  "samples_total": 1628,
+  "leaves_total": 260,
+  "plots_total": 72,
+  "pixel_totals": {
+    "total_pixels": 7656516544,
+    "n0": 1692938224,
+    "n42": 5961735932,
+    "n85": 640963,
+    "n127": 1169640,
+    "n170": 0,
+    "n212": 1206,
+    "n255": 30579,
+    "n_other": 0
+  },
+  "d3_survives_symtracker_no_poly_count": 32,
+  "all_survives_symtracker_no_poly_count": 32,
+  "cohorts": {
+    "Cohort_A": {
+      "N": 1628,
+      "leaves": 260,
+      "plots": 72,
+      "H3_valid": 1614,
+      "H3_pos": 596,
+      "H3_rate": 0.3693,
+      "H5_valid": 1607,
+      "H5_pos": 998,
+      "H5_rate": 0.621,
+      "H7_valid": 1602,
+      "H7_pos": 1224,
+      "H7_rate": 0.764,
+      "median_dt_days": 3.953
+    },
+    "Cohort_B": {
+      "N": 670,
+      "leaves": 186,
+      "plots": 56,
+      "H3_valid": 663,
+      "H3_pos": 140,
+      "H3_rate": 0.2112,
+      "H5_valid": 660,
+      "H5_pos": 322,
+      "H5_rate": 0.4879,
+      "H7_valid": 658,
+      "H7_pos": 437,
+      "H7_rate": 0.6641,
+      "median_dt_days": 5.015
+    },
+    "Cohort_C1": {
+      "N": 326,
+      "leaves": 160,
+      "plots": 49,
+      "H3_valid": 323,
+      "H3_pos": 28,
+      "H3_rate": 0.0867,
+      "H5_valid": 320,
+      "H5_pos": 105,
+      "H5_rate": 0.3281,
+      "H7_valid": 319,
+      "H7_pos": 165,
+      "H7_rate": 0.5172,
+      "median_dt_days": 6.916
+    },
+    "Cohort_C2": {
+      "N": 326,
+      "leaves": 160,
+      "plots": 49,
+      "H3_valid": 323,
+      "H3_pos": 28,
+      "H3_rate": 0.0867,
+      "H5_valid": 320,
+      "H5_pos": 105,
+      "H5_rate": 0.3281,
+      "H7_valid": 319,
+      "H7_pos": 165,
+      "H7_rate": 0.5172,
+      "median_dt_days": 6.916
+    },
+    "Cohort_D": {
+      "N": 958,
+      "leaves": 246,
+      "plots": 72,
+      "H3_valid": 951,
+      "H3_pos": 456,
+      "H3_rate": 0.4795,
+      "H5_valid": 947,
+      "H5_pos": 676,
+      "H5_rate": 0.7138,
+      "H7_valid": 944,
+      "H7_pos": 787,
+      "H7_rate": 0.8337,
+      "median_dt_days": 3.066
+    },
+    "Cohort_D1": {
+      "N": 728,
+      "leaves": 226,
+      "plots": 68,
+      "H3_valid": 725,
+      "H3_pos": 292,
+      "H3_rate": 0.4028,
+      "H5_valid": 722,
+      "H5_pos": 480,
+      "H5_rate": 0.6648,
+      "H7_valid": 719,
+      "H7_pos": 574,
+      "H7_rate": 0.7983,
+      "median_dt_days": 3.77
+    },
+    "Cohort_D2": {
+      "N": 197,
+      "leaves": 139,
+      "plots": 62,
+      "H3_valid": 193,
+      "H3_pos": 139,
+      "H3_rate": 0.7202,
+      "H5_valid": 192,
+      "H5_pos": 166,
+      "H5_rate": 0.8646,
+      "H7_valid": 192,
+      "H7_pos": 181,
+      "H7_rate": 0.9427,
+      "median_dt_days": 1.258
+    },
+    "Cohort_D3": {
+      "N": 33,
+      "leaves": 21,
+      "plots": 17,
+      "H3_valid": 33,
+      "H3_pos": 25,
+      "H3_rate": 0.7576,
+      "H5_valid": 33,
+      "H5_pos": 30,
+      "H5_rate": 0.9091,
+      "H7_valid": 33,
+      "H7_pos": 32,
+      "H7_rate": 0.9697,
+      "median_dt_days": 1.904
+    }
+  },
+  "cohort_B_purity_checks": {
+    "n85_sum": 0,
+    "n127_gt0": 0,
+    "n255_gt0": 343,
+    "n_rust_gt0": 343,
+    "n_pycn_gt0": 29,
+    "placl_gt0": 29,
+    "la_damaged_f_gt0": 344
+  },
+  "cohort_C2_purity_checks": {
+    "n85_sum": 0,
+    "n127_sum": 0,
+    "n170_sum": 0,
+    "n212_sum": 0,
+    "n255_sum": 0,
+    "n_rust_sum": 0,
+    "n_pycn_sum": 0,
+    "placl_gt0": 0,
+    "la_damaged_f_gt0": 0
+  },
+  "rds_verification": {
+    "rds_rows": 11768,
+    "rds_years": {
+      "2024": 6456,
+      "2023": 5312
+    },
+    "matched_in_rds": 1628,
+    "max_rds_n_lesion_among_samples": 0,
+    "placl_zero_and_n85_gt0": 0,
+    "n85_gt0_and_placl_gt0": 958
+  },
+  "weather_verification": {
+    "files_checked": 3256,
+    "error_count": 0,
+    "klo14_total_nans": 0,
+    "eth14_total_nans": 0
+  },
+  "temporal_verification": {
+    "n_leaves_future_lesion": 256,
+    "n_leaves_right_censored": 4,
+    "max_dt_recalc_diff_days": 5.000000005139782e-07,
+    "horizon_censor_mismatches": 0,
+    "seq_split_errors": 0,
+    "inter_obs_h": {
+      "p10": 7.02,
+      "median": 22.81,
+      "mean": 32.22,
+      "p90": 43.55,
+      "max": 172.0
+    },
+    "last_zero_to_lesion_h": {
+      "n": 256,
+      "min": 0.0167,
+      "p10": 19.85,
+      "median": 24.34,
+      "mean": 28.34,
+      "p90": 45.47,
+      "max": 119.69
+    },
+    "sub12h_count": 11,
+    "sub1h_count": 1
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "overall_passed": true,
+  "total_samples": 1628,
+  "checks": {
+    "upstream_samples_immutable": {
+      "passed": true,
+      "sha256": "69bead687bd54fad9095b11a5fbca9434a80ffd7bf608970691de871cd39a3ab"
+    },
+    "manifest_parity": {
+      "passed": true,
+      "n_rows": 1628
+    },
+    "split_disjointness": {
+      "passed": true,
+      "primary_plot_overlap": 0,
+      "primary_leaf_overlap": 0,
+      "cross_year_plot_overlap": 0
+    },
+    "horizon_censoring_exact": {
+      "passed": true,
+      "error_count": 0
+    },
+    "mask_integrity_and_exclusion": {
+      "passed": true,
+      "n_other_pixels": 0,
+      "non_rgb_image_paths": 0
+    },
+    "longitudinal_sequence_causality": {
+      "passed": true,
+      "indexed_samples": 1628,
+      "causal_errors": 0
+    },
+    "weather_causality_and_shape": {
+      "passed": true,
+      "verified_samples": 0,
+      "error_count": 0
+    }
+  }
+}

@@ -1,0 +1,12 @@
+config,use_quantum,d_bot,n_layers,circuit_depth,num_gates,n_params,peak_py_mb
+E5_cattn_4d,False,4,2,0,0,68507,0.18
+E5_cattn_6d,False,6,2,0,0,69275,0.14
+E5_wide_cattn_16d,False,16,2,0,0,74435,0.14
+E5_wide_cattn_32d,False,32,2,0,0,87267,0.14
+E6_qattn_4q_L1,True,4,1,7,16,68459,0.2
+E6_qattn_4q_L2_ring_reup,True,4,2,14,32,68475,0.36
+E6_qattn_4q_L3,True,4,3,21,48,68491,0.28
+E6_qattn_4q_linear,True,4,2,11,30,68475,0.23
+E6_qattn_4q_noent,True,4,2,6,24,68475,0.22
+E6_qattn_4q_noreupload,True,4,2,13,28,68475,0.23
+E6_qattn_6q_L2_ring_reup,True,6,2,18,48,69179,0.29

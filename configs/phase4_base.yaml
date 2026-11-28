@@ -1,0 +1,70 @@
+project:
+  name: PhytoQ
+  phase: 4
+  seed: 42
+  multi_seeds: [42, 1337, 2026]
+
+paths:
+  samples_csv: data/processed/metadata/samples.csv
+  splits_dir: data/processed/splits
+  phase4_dir: data/processed/phase4
+  manifest_csv: data/processed/phase4/phase4_sample_manifest.csv
+  split_manifest_json: data/processed/phase4/phase4_split_manifest.json
+  results_dir: data/processed/phase4/results
+  runs_dir: runs/phase4
+
+track_a:
+  horizons: [H3, H5, H7]
+  protocols: [primary_plot_grouped, year_generalization]
+  weather:
+    window_hours_7d: 168
+    window_hours_14d: 336
+    core_channels: 11
+  rgb:
+    target_hw: [96, 384]
+    max_seq_frames: 4
+    white_mark_suppression: true
+    ablation_unsuppressed: true
+  evaluation_strata: [S0, S3a, S3b, sym0, S3c, dt_ge_05d, year_2023, year_2024]
+
+models:
+  weather_temporal:
+    hidden_dim: 48
+    dropout: 0.25
+    lr: 0.001
+    weight_decay: 0.0005
+    epochs: 35
+    patience: 8
+    batch_size: 64
+  rgb_backbone:
+    arch: resnet18_or_lightcnn
+    embed_dim: 64
+    lr: 0.0003
+    weight_decay: 0.0005
+    epochs: 22
+    patience: 6
+    batch_size: 32
+  e5_classical_attention:
+    d_model: 4
+    n_heads: 2
+    n_layers: 2
+    ff_dim: 8
+    dropout: 0.2
+  e6_quantum_attention:
+    n_qubits: 4
+    n_layers: 2
+    reupload: true
+    entanglement: ring_cz_cnot
+    ablate_n_qubits: 6
+
+track_b:
+  agridatavalue:
+    targets: [down_mildew, powdery_mildew]
+    lookback_days: 14
+    horizons: [1, 3, 7]
+    embargo_days: 14
+  lecce_soil:
+    zones: [1, 2, 4, 5]
+    target: target_point_24h
+    lookback_hours: 24
+    embargo_hours: 48

@@ -1,0 +1,73 @@
+{
+  "total_samples": 1628,
+  "unique_leaves": 260,
+  "unique_plots": 72,
+  "n_other_mask_pixels": 0,
+  "subday_lt_05d_count": 11,
+  "strata": {
+    "S0": {
+      "total": 1628,
+      "leaves": 260,
+      "plots": 72,
+      "train": 1142,
+      "validation": 244,
+      "test": 242,
+      "H3_valid": 1614,
+      "H3_pos": 596,
+      "test_H3_valid": 238,
+      "test_H3_pos": 89
+    },
+    "S3a": {
+      "total": 1398,
+      "leaves": 259,
+      "plots": 71,
+      "train": 987,
+      "validation": 209,
+      "test": 202,
+      "H3_valid": 1388,
+      "H3_pos": 432,
+      "test_H3_valid": 199,
+      "test_H3_pos": 61
+    },
+    "S3b": {
+      "total": 670,
+      "leaves": 186,
+      "plots": 56,
+      "train": 469,
+      "validation": 133,
+      "test": 68,
+      "H3_valid": 663,
+      "H3_pos": 140,
+      "test_H3_valid": 68,
+      "test_H3_pos": 15
+    },
+    "sym0": {
+      "total": 598,
+      "leaves": 260,
+      "plots": 72,
+      "train": 455,
+      "validation": 82,
+      "test": 61,
+      "H3_valid": 595,
+      "H3_pos": 86,
+      "test_H3_valid": 61,
+      "test_H3_pos": 9
+    },
+    "S3c": {
+      "total": 326,
+      "leaves": 160,
+      "plots": 49,
+      "train": 245,
+      "validation": 54,
+      "test": 27,
+      "H3_valid": 323,
+      "H3_pos": 28,
+      "test_H3_valid": 27,
+      "test_H3_pos": 3
+    }
+  },
+  "year_generalization": {
+    "train_2023": 936,
+    "test_2024": 692
+  }
+}

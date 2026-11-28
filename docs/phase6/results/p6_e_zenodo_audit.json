@@ -1,0 +1,43 @@
+{
+  "n_tiles": 240,
+  "n_source_rows": 718,
+  "early_dais": [
+    20,
+    26,
+    27
+  ],
+  "prim_late_dais_for_cohort": [
+    33,
+    38,
+    39
+  ],
+  "max_early_annotation_mean_max": 0.10004985,
+  "max_late_neg_m": 0.10004302,
+  "min_late_pos_m": 0.100060895,
+  "max_late_pos_m": 0.19297317,
+  "fold_tile_overlap": 0,
+  "pos_count": 182,
+  "neg_count": 58,
+  "base_rate": 0.7583,
+  "upstream_longitudinal_vi_tbdi_lr_mean_auc": 0.900852961967513,
+  "paired_E6_vs_E5": {
+    "delta_pr_auc": 0.006690135986501922,
+    "delta_pr_ci95_lo": -0.0011629968427719906,
+    "delta_pr_ci95_hi": 0.01666997411222193,
+    "pr_p_value": 0.09,
+    "delta_roc_auc": 0.016767715043577103,
+    "delta_roc_ci95_lo": -0.0028261540017927712,
+    "delta_roc_ci95_hi": 0.03742051965088879,
+    "roc_p_value": 0.084
+  },
+  "paired_LogReg28d_vs_E6": {
+    "delta_pr_auc": 0.005560658396994267,
+    "delta_pr_ci95_lo": -0.0007532928938900812,
+    "delta_pr_ci95_hi": 0.012974043342306334,
+    "pr_p_value": 0.088,
+    "delta_roc_auc": 0.016199317923455858,
+    "delta_roc_ci95_lo": -0.004795477911422208,
+    "delta_roc_ci95_hi": 0.039512076559170155,
+    "roc_p_value": 0.158
+  }
+}

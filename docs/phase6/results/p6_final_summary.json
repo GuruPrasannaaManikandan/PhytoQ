@@ -1,0 +1,45 @@
+{
+  "phase": 6,
+  "audit_date": "2026-11-28",
+  "verdict_code": "B",
+  "verdict_label": "PUBLICATION READY AFTER MINOR CORRECTIONS",
+  "ready_for_submission_after_minor_pdf_regen": true,
+  "immutable_samples_sha256_prefix": "69bead687bd54fad",
+  "recorded_hashes_matched": "12/12",
+  "phase4_checkpoints_verified": 69,
+  "phase5_checkpoints_on_disk": 0,
+  "figures_verified": 12,
+  "figure_source_csvs_verified": 19,
+  "pytest_suite": {
+    "passed": 25,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 19.57
+  },
+  "reproduction_summary": {
+    "cohort_b_and_c_5fold_cv": "Reproduced (0.0000 delta)",
+    "cross_year_2023_to_2024": "Reproduced (0.0000 delta)",
+    "qml_4q_6q_multiseed": "Reproduced (0.0000 delta on PR/ROC)",
+    "qnode_full_pass_evals": "Partially reproduced (~25% higher including val+test; 384-688 batched calls)",
+    "zenodo_22769969": "Partially reproduced (LogReg 28d 0.9588 identical; E6 vs E5 p=0.010 -> 0.084-0.090 under 8-thread Fold 3 s1337)",
+    "geometry_224x224_suppression": "Partially reproduced (uniform mark suppression drops 224x224 H3 Seq4 to 0.6037 A / 0.4963 B)"
+  },
+  "leakage_audit": {
+    "critical_or_high_issues": 0,
+    "str02_te_fallback_triggers": "0/45",
+    "medium_findings": [
+      "P5-GEN-03 224x224 skipped white-mark suppression (quantified in P6)",
+      "MetadataEncoder includes leaf_foreground_pct (KS=0.940 year shift) + trt/genotype",
+      "Primary 11-plot test split reused repeatedly across Phase 4-5 ablations"
+    ]
+  },
+  "external_validation_classification": "B. Related-task external benchmark",
+  "quantum_assessment": "No demonstrated quantum advantage on Track A wheat (12/12 Holm-adjusted p=1.000; formal TOST equivalence inconclusive at +/-0.03 PR-AUC)",
+  "manuscript_corrections_applied_in_revised_md": [
+    "Corrected Table 2 E1_weather_rf H7 from 0.8586/0.624* to 0.8684/0.657",
+    "Reframed quantum parity -> no demonstrated advantage / inconclusive TOST at +/-0.03",
+    "Removed unverified 10.5281/zenodo.22769969 DOI string; updated Bomer & Petchiammal 2023 metadata",
+    "Disclosed Cohort B 51.2% rust & 4.3% pycnidia presence vs Cohort C strict 100% cleanliness",
+    "Documented Zenodo E6 seed 2026 epoch-2 collapse & thread sensitivity + uniform 224x224 check + 48/72 VQC params"
+  ]
+}
