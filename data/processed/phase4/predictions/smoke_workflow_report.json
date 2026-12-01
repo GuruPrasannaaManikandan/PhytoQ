@@ -1,0 +1,99 @@
+{
+  "status": "PASSED",
+  "elapsed_secs": 7.39,
+  "validation_passed": true,
+  "track_a_smoke_predictions": {
+    "E6_quantum_4q": [
+      {
+        "sample_id": "ESWW0070071_10__20230608_164759",
+        "probability": 0.056052,
+        "predicted_alert": 0,
+        "label_H3": 0
+      },
+      {
+        "sample_id": "ESWW0070071_10__20230609_112253",
+        "probability": 0.073821,
+        "predicted_alert": 0,
+        "label_H3": 1
+      },
+      {
+        "sample_id": "ESWW0070071_10__20230610_085612",
+        "probability": 0.843828,
+        "predicted_alert": 1,
+        "label_H3": 1
+      },
+      {
+        "sample_id": "ESWW0070075_1__20230620_153320",
+        "probability": 0.916129,
+        "predicted_alert": 1,
+        "label_H3": 0
+      }
+    ],
+    "E5_classical_4d": [
+      {
+        "sample_id": "ESWW0070071_10__20230608_164759",
+        "probability": 0.261623,
+        "predicted_alert": 0,
+        "label_H3": 0
+      },
+      {
+        "sample_id": "ESWW0070071_10__20230609_112253",
+        "probability": 0.410465,
+        "predicted_alert": 1,
+        "label_H3": 1
+      },
+      {
+        "sample_id": "ESWW0070071_10__20230610_085612",
+        "probability": 0.661706,
+        "predicted_alert": 1,
+        "label_H3": 1
+      },
+      {
+        "sample_id": "ESWW0070075_1__20230620_153320",
+        "probability": 0.57178,
+        "predicted_alert": 1,
+        "label_H3": 0
+      }
+    ],
+    "E1_weather_lgbm": [
+      {
+        "sample_id": "ESWW0070071_10__20230608_164759",
+        "probability": 0.242379,
+        "predicted_alert": 0,
+        "label_H3": 0
+      },
+      {
+        "sample_id": "ESWW0070071_10__20230609_112253",
+        "probability": 0.262298,
+        "predicted_alert": 0,
+        "label_H3": 1
+      },
+      {
+        "sample_id": "ESWW0070071_10__20230610_085612",
+        "probability": 0.321441,
+        "predicted_alert": 1,
+        "label_H3": 1
+      },
+      {
+        "sample_id": "ESWW0070075_1__20230620_153320",
+        "probability": 0.486479,
+        "predicted_alert": 1,
+        "label_H3": 0
+      }
+    ]
+  },
+  "track_b_smoke_predictions": {
+    "agridatavalue_E6": {
+      "bundle": "C:\\Users\\CH.SC.U4CSE24138\\PhytoQ\\runs\\track_b\\agridatavalue\\agri_down_mildew_H3d_E6_QuantumAttn_4q_s42.bundle.json",
+      "task_type": "binary_classification",
+      "probability": 0.055034,
+      "val_threshold": 0.22,
+      "predicted_alert": 0
+    },
+    "lecce_E5": {
+      "bundle": "C:\\Users\\CH.SC.U4CSE24138\\PhytoQ\\runs\\track_b\\lecce\\lecce_E5_ClassicalAttn_4d_s42.bundle.json",
+      "task_type": "regression",
+      "prediction": 21.7648
+    }
+  }
+}
