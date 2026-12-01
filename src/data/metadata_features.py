@@ -97,3 +97,13 @@ class MetadataEncoder:
             "num_stds": self.num_stds.tolist(),
             "feature_names": self.feature_names,
         }
+
+    @classmethod
+    def from_dict(cls, payload: Dict[str, object]) -> "MetadataEncoder":
+        return cls(
+            trt_levels=[str(x) for x in payload["trt_levels"]],
+            genotype_levels=[str(x) for x in payload["genotype_levels"]],
+            num_means=np.asarray(payload["num_means"], dtype=np.float32),
+            num_stds=np.asarray(payload["num_stds"], dtype=np.float32),
+            feature_names=[str(x) for x in payload["feature_names"]],
+        )

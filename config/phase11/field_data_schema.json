@@ -1,0 +1,169 @@
+{
+  "schema_name": "phytoq_field_experiment_schema",
+  "schema_version": "1.0.0",
+  "timestamp_convention": "ISO-8601 UTC ending in 'Z' (e.g., 2027-05-14T06:15:00Z); local timezone stored separately as IANA tz string.",
+  "entities": {
+    "research_project": {
+      "primary_key": "project_id",
+      "columns": ["project_id", "title", "pi_name", "institution", "created_at_utc", "schema_version"]
+    },
+    "season": {
+      "primary_key": "season_id",
+      "foreign_keys": {"project_id": "research_project.project_id"},
+      "columns": ["season_id", "project_id", "year", "start_date_utc", "end_date_utc", "status"]
+    },
+    "field": {
+      "primary_key": "field_id",
+      "foreign_keys": {"season_id": "season.season_id"},
+      "columns": ["field_id", "season_id", "site_name", "latitude", "longitude", "elevation_m", "timezone_iana"]
+    },
+    "block": {
+      "primary_key": "block_id",
+      "foreign_keys": {"field_id": "field.field_id"},
+      "columns": ["block_id", "field_id", "block_number", "soil_type"]
+    },
+    "cultivar": {
+      "primary_key": "cultivar_id",
+      "columns": ["cultivar_id", "cultivar_name", "species", "stb_resistance_rating"]
+    },
+    "treatment": {
+      "primary_key": "treatment_id",
+      "columns": ["treatment_id", "treatment_code", "description", "inoculated", "fungicide_protected"]
+    },
+    "plot": {
+      "primary_key": "plot_id",
+      "foreign_keys": {
+        "block_id": "block.block_id",
+        "cultivar_id": "cultivar.cultivar_id",
+        "treatment_id": "treatment.treatment_id"
+      },
+      "columns": ["plot_id", "block_id", "cultivar_id", "treatment_id", "plot_number", "area_m2", "sowing_date_utc"]
+    },
+    "plant": {
+      "primary_key": "plant_id",
+      "foreign_keys": {"plot_id": "plot.plot_id"},
+      "columns": ["plant_id", "plot_id", "plant_number", "tag_label"]
+    },
+    "leaf": {
+      "primary_key": "leaf_id",
+      "foreign_keys": {"plant_id": "plant.plant_id"},
+      "columns": ["leaf_id", "plant_id", "leaf_position", "tag_color", "tagged_at_utc"]
+    },
+    "camera": {
+      "primary_key": "camera_id",
+      "columns": ["camera_id", "model", "sensor_mp", "lens", "serial_number"]
+    },
+    "image": {
+      "primary_key": "image_id",
+      "foreign_keys": {
+        "camera_id": "camera.camera_id",
+        "plot_id": "plot.plot_id",
+        "plant_id": "plant.plant_id",
+        "leaf_id": "leaf.leaf_id",
+        "ingestion_id": "data_ingestion_event.ingestion_id"
+      },
+      "columns": [
+        "image_id", "camera_id", "plot_id", "plant_id", "leaf_id",
+        "capture_timestamp_utc", "local_timezone", "file_path", "sha256",
+        "width_px", "height_px", "file_format", "colorchecker_ok",
+        "sharpness_score", "metadata_json", "qc_status", "ingestion_id"
+      ]
+    },
+    "sensor": {
+      "primary_key": "sensor_id",
+      "columns": ["sensor_id", "manufacturer", "model", "interface_type", "measured_variables_json", "serial_number"]
+    },
+    "sensor_deployment": {
+      "primary_key": "deployment_id",
+      "foreign_keys": {
+        "sensor_id": "sensor.sensor_id",
+        "plot_id": "plot.plot_id",
+        "block_id": "block.block_id"
+      },
+      "columns": [
+        "deployment_id", "sensor_id", "plot_id", "block_id",
+        "install_depth_cm", "install_height_cm", "deployed_at_utc", "removed_at_utc", "active"
+      ]
+    },
+    "calibration_record": {
+      "primary_key": "calibration_id",
+      "foreign_keys": {"sensor_id": "sensor.sensor_id"},
+      "columns": [
+        "calibration_id", "sensor_id", "calibration_version", "variable_name",
+        "offset_val", "slope_val", "uncertainty", "reference_instrument",
+        "calibrated_at_utc", "valid_from_utc", "valid_to_utc", "notes"
+      ]
+    },
+    "sensor_measurement": {
+      "primary_key": "measurement_id",
+      "foreign_keys": {
+        "sensor_id": "sensor.sensor_id",
+        "deployment_id": "sensor_deployment.deployment_id",
+        "ingestion_id": "data_ingestion_event.ingestion_id"
+      },
+      "columns": [
+        "measurement_id", "sensor_id", "deployment_id", "plot_id", "block_id",
+        "timestamp_utc", "variable_name", "raw_value", "raw_unit",
+        "calibrated_value", "calibrated_unit", "calibration_version",
+        "seq_no", "rssi_dbm", "snr_db", "observation_state", "qc_flag", "provenance", "ingestion_id"
+      ]
+    },
+    "weather_station": {
+      "primary_key": "station_id",
+      "foreign_keys": {"field_id": "field.field_id"},
+      "columns": ["station_id", "field_id", "station_name", "latitude", "longitude", "elevation_m", "timezone_iana"]
+    },
+    "weather_observation": {
+      "primary_key": "weather_obs_id",
+      "foreign_keys": {
+        "station_id": "weather_station.station_id",
+        "ingestion_id": "data_ingestion_event.ingestion_id"
+      },
+      "columns": [
+        "weather_obs_id", "station_id", "timestamp_utc", "variable_name",
+        "value", "unit", "observation_state", "qc_flag", "provenance", "ingestion_id"
+      ]
+    },
+    "biological_sample": {
+      "primary_key": "sample_id",
+      "foreign_keys": {
+        "plot_id": "plot.plot_id",
+        "plant_id": "plant.plant_id",
+        "leaf_id": "leaf.leaf_id"
+      },
+      "columns": [
+        "sample_id", "plot_id", "plant_id", "leaf_id", "sampling_timestamp_utc",
+        "sampling_location", "surface_sterilized", "dpi", "collector_id"
+      ]
+    },
+    "qpcr_assay": {
+      "primary_key": "assay_record_id",
+      "foreign_keys": {
+        "sample_id": "biological_sample.sample_id",
+        "ingestion_id": "data_ingestion_event.ingestion_id"
+      },
+      "columns": [
+        "assay_record_id", "sample_id", "assay_id", "technical_replicate_id",
+        "target_pathogen", "ct_value", "internal_ctrl_ct", "ntc_passed",
+        "positive_ctrl_passed", "detection_status", "assay_quality_flag",
+        "lab_metadata_json", "ingestion_id"
+      ]
+    },
+    "data_quality_event": {
+      "primary_key": "qc_event_id",
+      "foreign_keys": {"ingestion_id": "data_ingestion_event.ingestion_id"},
+      "columns": [
+        "qc_event_id", "entity_type", "entity_id", "check_name",
+        "severity", "flag_code", "details", "detected_at_utc", "ingestion_id"
+      ]
+    },
+    "data_ingestion_event": {
+      "primary_key": "ingestion_id",
+      "columns": [
+        "ingestion_id", "adapter_name", "source_path", "source_sha256",
+        "started_at_utc", "completed_at_utc", "status", "records_inserted",
+        "records_skipped_dup", "records_rejected", "schema_version"
+      ]
+    }
+  }
+}

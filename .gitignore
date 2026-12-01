@@ -88,6 +88,10 @@ desktop.ini
 
 # Experiment outputs & raw execution logs
 runs/
+!runs/final_phase16/
+!runs/final_phase16/**
+*.sqlite
+*.db
 wandb/
 lightning_logs/
 mlruns/

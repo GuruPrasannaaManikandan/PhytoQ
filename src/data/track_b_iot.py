@@ -66,6 +66,8 @@ class TrackBSequenceBundle:
     feature_names: List[str]
     seq_channel_names: List[str]
     split_dates: Dict[str, List[str]]
+    seq_scaler: TrainOnlyScaler | None = None
+    tab_scaler: TrainOnlyScaler | None = None
 
 
 def load_agridatavalue_windows(
@@ -179,6 +181,8 @@ def load_agridatavalue_windows(
             "validation": [origin_dates[i] for i in np.where(va_m)[0]],
             "test": [origin_dates[i] for i in np.where(te_m)[0]],
         },
+        seq_scaler=seq_scaler,
+        tab_scaler=tab_scaler,
     )
 
 
@@ -272,4 +276,6 @@ def load_lecce_soil_windows(
         feature_names=tab_names,
         seq_channel_names=list(LECCE_FEATURE_COLS) + ["hour_sin", "hour_cos", "zone_id_norm"],
         split_dates=dates,
+        seq_scaler=seq_scaler,
+        tab_scaler=tab_scaler,
     )
