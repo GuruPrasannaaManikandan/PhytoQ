@@ -1,0 +1,11 @@
+workflow_task,principal_investigator,field_agronomist,field_technician,imaging_operator,iot_engineer,lab_coordinator,data_manager
+Experimental design & Season-2 randomization approval,Accountable,Consulted,Informed,Informed,Informed,Consulted,Responsible
+Plot layout staking & buffer seeding,Accountable,Responsible,Support,Informed,Informed,Informed,Consulted
+Inoculation (T2_0FI1) & fungicide (T0_F0I) application,Accountable,Responsible,Support,Informed,Informed,Informed,Informed
+Daily/48h RGB hood imaging & ColorChecker QC,Informed,Informed,Support,Responsible,Informed,Informed,Consulted
+IoT node deployment bench test & battery maintenance,Informed,Consulted,Support,Informed,Responsible,Informed,Consulted
+Weather station sync & weekly funnel cleaning,Informed,Consulted,Support,Informed,Responsible,Informed,Consulted
+Sibling leaf qPCR sampling & cold-chain transport,Informed,Consulted,Responsible,Informed,Informed,Accountable,Consulted
+qPCR extraction triplicate wells & control sign-off,Accountable,Informed,Informed,Informed,Informed,Responsible,Consulted
+Daily data ingestion QC review & NAS backup,Informed,Informed,Informed,Support,Support,Support,Responsible
+Missing-plot / equipment-failure deviation logging,Accountable,Responsible,Support,Support,Support,Support,Responsible

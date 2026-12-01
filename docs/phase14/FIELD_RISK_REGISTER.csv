@@ -1,0 +1,16 @@
+risk_id,category,probability,impact,mitigation,contingency,responsible_role
+R-01,Land access & trial siting,Medium,High,Secure written multi-season MOU 6 months pre-sowing,Relocate to backup university research farm,Principal investigator
+R-02,Poor crop establishment / winterkill,Low,High,Certified seed germination test & standard agronomy,Document affected plots as EXCLUDED; never silently replace,Field agronomist
+R-03,Disease pressure too low (dry spring),Medium,High,Include T2_0FI1 misted/dusk inoculation arm,Extend monitoring window; rely on T2 vs T0 contrast,Field agronomist
+R-04,Disease pressure too high (early splash spillover),Medium,High,1.5-2.0 m non-host barley buffers + T0 fungicide program,Analyze spatial spillover covariate & plot-level random effects,Field agronomist
+R-05,Weather extremes (hail / lodging),Low,High,Log lodging/hail in QC masks immediately,Exclude severely lodged plots from RGB severity analysis,Field agronomist
+R-06,IoT sensor or node failure,High,Medium,Pre-season bench burn-in + 15% spare node pool,Swap from spare pool within 24h; log calibration_record,IoT engineer
+R-07,Camera failure or ColorChecker loss,Medium,High,Carry spare ColorChecker cards & backup camera body,Switch to backup body; log camera_id change in DB,Imaging operator
+R-08,Power or battery depletion,Medium,Medium,3.6V Li-SOCl2 + solar LiFePO4 + monthly voltage audit,Replace battery pack from spare pool,IoT engineer
+R-09,LoRaWAN / cellular network outage,Medium,Medium,Dual gateways + local SD/flash buffering on gateway,Manual SD backfill via idempotent import-iot,IoT engineer
+R-10,Local data loss / corruption,Low,Critical,SQLite WAL + SHA-256 raw immutability + 4TB RAID-1 NAS + off-site sync,Restore from off-site snapshot + recover_interrupted_ingestions,Data manager
+R-11,qPCR sample degradation (warm transport),Low,High,Pre-chilled ice packs + <2h transport + -80C storage,Flag degraded sample in lab_metadata_json; exclude failed QC,Laboratory coordinator
+R-12,qPCR assay failure (NTC/PosCtrl),Medium,High,Mandatory NTC + Positive + Internal controls per plate,Re-run plate from backup -80C aliquot; never report FAILED_QC,Laboratory coordinator
+R-13,Staff availability during rain events,Medium,Medium,Cross-trained 2-person imaging backup roster,Prioritize T2_0FI1 and sentinel blocks within <12h rain window,Field agronomist
+R-14,Funding or procurement delays,Medium,High,Submit BOM quotes 4-6 months ahead; tiered fallback,Deploy Moderate or Hybrid sentinel tier if delayed,Principal investigator
+R-15,Regulatory / inoculation permits,Low,High,Obtain phytosanitary & field-inoculation permits early,Restrict to natural infection T1_0F0I if inoculation permit delayed,Principal investigator

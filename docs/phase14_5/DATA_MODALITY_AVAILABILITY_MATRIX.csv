@@ -1,0 +1,5 @@
+modality,dataset_source,available_for_track_a,variables_present,resolution_or_cadence,limitations_and_notes
+RGB Imagery,ETH Zurich SympAtique,Yes,RGB leaf crops + 7-class segmentation masks (0/42/85/127/170/212/255),Longitudinal irregular (mean ~1-3d),Zero class-85 mask does not prove absence of biological infection
+Meteorological Dynamics,MeteoSwiss KLO + ETH Station,Yes,temp rh dewpt precip solar pressure wind + missing flags,Hourly causal 336h (14d) window t < t0,Shared site-level weather (not plot-level microclimate)
+In-situ Plot IoT (Soil VWC/T/EC/pH/LWD),None co-located with Track A,No,Track B only (AgriDataValue & Lecce isolated),Separate benchmarks,Never merged with Track A; 3-modality model not trained
+Molecular qPCR Infection Timing,None available,No,None,N/A,Primary endpoint is visible lesion-threshold emergence (not molecular t_inf)

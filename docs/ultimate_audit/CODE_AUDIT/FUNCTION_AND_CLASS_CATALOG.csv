@@ -1,0 +1,571 @@
+file_path,kind,name,start_line,end_line,args,has_docstring
+data/extracted/longitudinal/zenodo_22769969/Plant_Phenomics_Data_and_Models/reproduce_results.py,function,zscore_fields,100,119,"df, fold",True
+data/extracted/longitudinal/zenodo_22769969/Plant_Phenomics_Data_and_Models/reproduce_results.py,function,build_matrix,122,142,"df, fold, feats, used",True
+data/extracted/longitudinal/zenodo_22769969/Plant_Phenomics_Data_and_Models/reproduce_results.py,function,section_primary,145,214,fail,False
+data/extracted/longitudinal/zenodo_22769969/Plant_Phenomics_Data_and_Models/reproduce_results.py,function,section_longitudinal,217,286,fail,True
+data/extracted/longitudinal/zenodo_22769969/Plant_Phenomics_Data_and_Models/reproduce_results.py,function,main,289,304,,False
+data/extracted/longitudinal/zenodo_22769969/Plant_Phenomics_Data_and_Models/reproduce_results.py,function,long_matrix,241,257,"rows, fold, feats",False
+docs/phase6/scripts/p6_part_a_integrity_and_manuscript_trace.py,function,sha256_prefix,21,26,"path, n",False
+docs/phase6/scripts/p6_part_a_integrity_and_manuscript_trace.py,function,run_part_a_audit,29,195,,False
+docs/phase6/scripts/p6_part_bd_independent_data_and_biology.py,function,scan_mask_independent,24,71,args,False
+docs/phase6/scripts/p6_part_bd_independent_data_and_biology.py,function,check_weather_file_independent,74,98,args,False
+docs/phase6/scripts/p6_part_bd_independent_data_and_biology.py,function,run_part_bd_independent,101,301,,False
+docs/phase6/scripts/p6_part_bd_independent_data_and_biology.py,function,stats_for,203,222,mask,False
+docs/phase6/scripts/p6_part_bf_reproduction_and_stats.py,function,_logit_eps,53,55,p,False
+docs/phase6/scripts/p6_part_bf_reproduction_and_stats.py,function,check_str02_validation_fallback_and_reproduce,58,239,df,True
+docs/phase6/scripts/p6_part_bf_reproduction_and_stats.py,function,reproduce_b4_cross_year,242,312,df,True
+docs/phase6/scripts/p6_part_bf_reproduction_and_stats.py,function,reproduce_b5_quantum_classical_and_stats,315,443,df,True
+docs/phase6/scripts/p6_part_bf_reproduction_and_stats.py,function,wrapped_fwd,370,373,"x, _orig",False
+docs/phase6/scripts/p6_part_eg_external_and_interpretability.py,function,audit_zenodo_external,44,182,,False
+docs/phase6/scripts/p6_part_eg_external_and_interpretability.py,function,audit_part_g_interpretability_and_224,185,277,df,True
+research/source_links/sympathique-wheat/01_detect.py,function,process_batch,26,32,"image_paths, model",False
+research/source_links/sympathique-wheat/01_detect.py,function,process_directory_in_batches,35,40,batch_size,False
+research/source_links/sympathique-wheat/01_detect.py,function,main,44,48,,False
+research/source_links/sympathique-wheat/02_crop.py,function,run,13,25,,False
+research/source_links/sympathique-wheat/03_align_img.py,function,run,11,29,,False
+research/source_links/sympathique-wheat/06_track.py,function,run,11,19,,False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,class,KeypointEditor,23,79,,False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,class,LeafDataset,82,738,,False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,__init__,24,38,"self, image, keypoints, target_image",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,_draw_keypoints,40,54,self,False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,onclick,56,79,"self, event",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,__init__,84,109,"self, base_dir, leaf_uid, load",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,_extract_leaf_uid,111,112,"self, path",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,_load_requested,114,194,"self, load",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,_load_images_from_dir,196,208,"self, dir_path",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,sort_tforms,210,235,self,False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,show_frame,237,272,"self, i, show",True
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,show_series,275,357,"self, interval, show",True
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,review_keypoints,359,378,"self, i, show",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,review_keypoints_series,381,401,"self, show",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,warp_images,404,437,self,False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,combine_masks,439,448,self,False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,warp_masks,450,509,"self, kpt_cls, n_cls",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,filter_tform_shape,512,540,"self, AR_threshold",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,filter_tform_diff,543,621,"self, diff_threshold, window_size, max_iterations, plot",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,plot_triangulation,623,697,"self, save_path, show",True
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,show_series_triplot,699,738,"self, interval",True
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,find_first_valid_frame,301,306,element,False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,on_xlim_changed,321,324,event_ax,False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,get_frame,329,334,"i, element",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,update,336,354,i,False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,is_replaced,547,548,"affine_matrix, shift_affine, tol",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,is_replaced,635,636,"affine_matrix, shift_affine, tol",False
+research/source_links/sympathique-wheat/DatasetTools/LeafImageSeries.py,function,update,728,735,i,False
+research/source_links/sympathique-wheat/DatasetTools/utils.py,function,get_series,16,40,"path_images, leaf_uid",True
+research/source_links/sympathique-wheat/DatasetTools/utils.py,function,remove_double_detections,43,58,"x, y, tol",True
+research/source_links/sympathique-wheat/DatasetTools/utils.py,function,reject_outliers,61,78,"data, tol, m",True
+research/source_links/sympathique-wheat/DatasetTools/utils.py,function,get_keypoints,81,98,"file_path, shape",False
+research/source_links/sympathique-wheat/DatasetTools/utils.py,function,remove_points_from_mask,100,119,"mask, classes",True
+research/source_links/sympathique-wheat/DatasetTools/utils.py,function,rotate_translate_warp_points,122,178,"mask, classes, rot, box, tf, target_shape, warped",True
+research/source_links/sympathique-wheat/DatasetTools/utils.py,function,triangle_aspect_ratio,181,196,triangle,False
+research/source_links/sympathique-wheat/Processors/MaskAligner.py,function,transform_mask,20,124,"base_dir, path_to_seg_mask, path_to_det_mask, n_classes, kpt_cls",False
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,class,RoiAligner,27,418,,False
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,class,RoiAligner2,421,925,,False
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,__init__,29,33,"self, path_labels, path_images, path_output, n_cpus",False
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,prepare_workspace,35,43,self,True
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,get_output_paths,45,66,"self, label_series, create_dirs",True
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,log_fail,68,77,"self, image_id, t_type, reason",True
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,get_series,79,110,self,True
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,process_series,112,375,"self, work_queue, result",True
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,process_all,377,418,self,False
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,__init__,424,430,"self, path_labels, path_images, path_leaf_masks, path_output, n_cpus, path_sample_list",False
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,prepare_workspace,432,440,self,True
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,get_output_paths,442,464,"self, label_series, create_dirs",True
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,log_fail,466,474,"self, image_id, type, reason",True
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,get_series,476,526,"self, sample_list",True
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,process_series,528,881,"self, work_queue, result",True
+research/source_links/sympathique-wheat/Processors/RoiAligner.py,function,process_all,883,925,self,False
+research/source_links/sympathique-wheat/Processors/SymptomTracker.py,class,SymptomTracker,26,623,,False
+research/source_links/sympathique-wheat/Processors/SymptomTracker.py,function,__init__,28,34,"self, path_aligned_masks, path_images, path_kpts, path_output, n_cpus, indices",False
+research/source_links/sympathique-wheat/Processors/SymptomTracker.py,function,prepare_workspace,36,42,self,True
+research/source_links/sympathique-wheat/Processors/SymptomTracker.py,function,log_fail,44,52,"self, image_id",True
+research/source_links/sympathique-wheat/Processors/SymptomTracker.py,function,create_output_dirs,54,72,"self, series_id",True
+research/source_links/sympathique-wheat/Processors/SymptomTracker.py,function,get_series,74,115,self,True
+research/source_links/sympathique-wheat/Processors/SymptomTracker.py,function,process_series,117,580,"self, work_queue, result",True
+research/source_links/sympathique-wheat/Processors/SymptomTracker.py,function,process_all,584,623,self,False
+research/source_links/sympathique-wheat/utils/base.py,function,make_point_list_,22,40,input,True
+research/source_links/sympathique-wheat/utils/base.py,function,reject_outliers,43,60,"data, tol, m",True
+research/source_links/sympathique-wheat/utils/base.py,function,separate_marks,64,85,pts,True
+research/source_links/sympathique-wheat/utils/base.py,function,separate_marks_,88,192,"pts, w_ref, reference",True
+research/source_links/sympathique-wheat/utils/base.py,function,identify_outliers_2d,195,214,"pts, tol, m",True
+research/source_links/sympathique-wheat/utils/base.py,function,identify_outliers_2d_,217,236,"pts, tol, m, w_ref, reference",True
+research/source_links/sympathique-wheat/utils/base.py,function,pairwise_distances,239,252,"points1, points2",True
+research/source_links/sympathique-wheat/utils/base.py,function,reject_size_outliers,255,268,"data, max_diff",True
+research/source_links/sympathique-wheat/utils/base.py,function,filter_points,271,291,"x, y, min_distance",True
+research/source_links/sympathique-wheat/utils/base.py,function,filter_points_x,294,342,"point_list, image",False
+research/source_links/sympathique-wheat/utils/base.py,function,remove_double_detections,345,360,"x, y, tol",True
+research/source_links/sympathique-wheat/utils/base.py,function,make_bbox_overlay,364,379,"img, pts, box",True
+research/source_links/sympathique-wheat/utils/base.py,function,make_bbox_overlay_,383,404,"img, pts, box",True
+research/source_links/sympathique-wheat/utils/base.py,function,make_inference_crop,407,428,"pts, img",True
+research/source_links/sympathique-wheat/utils/base.py,function,warp_point,431,444,"x, y, M",True
+research/source_links/sympathique-wheat/utils/base.py,function,remove_points_from_mask,447,466,"mask, classes",True
+research/source_links/sympathique-wheat/utils/base.py,function,rotate_translate_warp_points,469,525,"mask, classes, rot, box, tf, target_shape, warped",True
+research/source_links/sympathique-wheat/utils/base.py,function,find_keypoint_matches,529,561,"current, current_orig, ref, dist_limit",True
+research/source_links/sympathique-wheat/utils/base.py,function,find_keypoint_matches_,565,606,"current, current_orig, ref, dist_limit",True
+research/source_links/sympathique-wheat/utils/base.py,function,check_keypoint_matches,610,650,"src, dst, mdev, tol, m",True
+research/source_links/sympathique-wheat/utils/base.py,function,check_keypoint_matches_,654,699,"src, dst, mdev, tol, m",True
+research/source_links/sympathique-wheat/utils/base.py,function,find_distance_matches,702,740,"current, ref, c_kpt, r_kpt, rel_limit",False
+research/source_links/sympathique-wheat/utils/base.py,function,get_leaf_edge_distances,743,773,"pts, leaf_mask",False
+research/source_links/sympathique-wheat/utils/base.py,function,order_points,776,797,pts,True
+research/source_links/sympathique-wheat/utils/base.py,function,make_point_list,800,818,input,True
+research/source_links/sympathique-wheat/utils/base.py,function,flatten_contour_data,821,846,"input_contour, asarray, as_point_list",True
+research/source_links/sympathique-wheat/utils/base.py,function,make_cv2_formatted,849,861,array,True
+research/source_links/sympathique-wheat/utils/base.py,function,filter_objects_size,864,880,"mask, size_th, dir",True
+research/source_links/sympathique-wheat/utils/base.py,function,is_multi_channel_img,883,892,img,True
+research/source_links/sympathique-wheat/utils/base.py,function,split_consecutive_sets,895,906,numbers,False
+research/source_links/sympathique-wheat/utils/base.py,function,rectangles_overlap,909,923,"rect1, rect2",True
+research/source_links/sympathique-wheat/utils/base.py,function,process_leaf_mask,926,954,path_leaf_mask,False
+research/source_links/sympathique-wheat/utils/base.py,function,get_pycnidia_maps,957,1016,"mask, resize_factor, bandwidth, kernel",False
+research/source_links/sympathique-wheat/utils/base.py,function,get_pycn_features,1019,1124,"mask, lesion_mask, contour, max_dist, bandwidth, kernel",False
+research/source_links/sympathique-wheat/utils/lesion.py,function,get_bounding_boxes,20,40,rect,True
+research/source_links/sympathique-wheat/utils/lesion.py,function,select_roi,43,86,"rect, img, mask",True
+research/source_links/sympathique-wheat/utils/lesion.py,function,select_roi_2,89,97,"rect, mask",False
+research/source_links/sympathique-wheat/utils/lesion.py,function,check_color_profiles,100,134,"color_profiles, dist_profiles_outer, leaf_profiles, spline_normals",True
+research/source_links/sympathique-wheat/utils/lesion.py,function,get_spline_normals,137,178,"spline_points, length_in, length_out",True
+research/source_links/sympathique-wheat/utils/lesion.py,function,extract_normals_pixel_values,181,259,"img, normals, length_in, length_out",True
+research/source_links/sympathique-wheat/utils/lesion.py,function,spline_approx_contour,262,284,"contour, sf",True
+research/source_links/sympathique-wheat/utils/lesion.py,function,spline_contours,287,348,"mask_obj, mask_leaf, img, checker, distance_invert",True
+research/source_links/sympathique-wheat/utils/lesion.py,function,get_object_watershed_labels,351,375,"current_mask, markers",True
+research/source_links/sympathique-wheat/utils/lesion.py,function,complement_mask,378,448,"leaf_mask, seg, seg_lag, kpts",True
+research/source_links/sympathique-wheat/utils/Stitcher.py,class,Stitcher,10,121,,False
+research/source_links/sympathique-wheat/utils/Stitcher.py,function,__init__,12,14,self,False
+research/source_links/sympathique-wheat/utils/Stitcher.py,function,stitch,16,46,"self, images, masks, ratio, reprojThresh, showMatches",False
+research/source_links/sympathique-wheat/utils/Stitcher.py,function,detectAndDescribe,48,75,"self, image, mask",False
+research/source_links/sympathique-wheat/utils/Stitcher.py,function,matchKeypoints,77,102,"self, kpsA, kpsB, featuresA, featuresB, ratio, reprojThresh",False
+research/source_links/sympathique-wheat/utils/Stitcher.py,function,drawMatches,104,121,"self, imageA, imageB, kpsA, kpsB, matches, status",False
+scripts/align_weather.py,function,load_weather_sources,22,52,base,False
+scripts/align_weather.py,function,main,55,122,,False
+scripts/audit_recompute_all.py,function,compute_ece,19,30,"y_true, p_pred, n_bins",False
+scripts/audit_recompute_all.py,function,main,33,129,,False
+scripts/audit_recompute_p5.py,function,holm_bonferroni,10,19,pvals,False
+scripts/audit_recompute_p5.py,function,bh_fdr,22,32,pvals,False
+scripts/audit_recompute_p5.py,function,main,35,69,,False
+scripts/build_phase17_docs.py,function,_strip_md_inline,34,39,text,False
+scripts/build_phase17_docs.py,function,_md_inline_to_rl,42,48,text,False
+scripts/build_phase17_docs.py,function,_png_dimensions_emu,51,56,"png_bytes, max_width_in",False
+scripts/build_phase17_docs.py,function,_draw_page_number,59,64,"canvas, doc",False
+scripts/build_phase17_docs.py,function,build_pdf,67,151,md_text,False
+scripts/build_phase17_docs.py,function,_docx_paragraph,154,156,"text, style_id",False
+scripts/build_phase17_docs.py,function,_docx_table,159,182,rows,False
+scripts/build_phase17_docs.py,function,_docx_image_paragraph,185,204,"r_id, doc_pr_id, name, cx, cy",False
+scripts/build_phase17_docs.py,function,build_docx,207,324,md_text,False
+scripts/build_phase17_docs.py,function,main,327,348,,False
+scripts/construct_samples.py,function,main,16,114,,False
+scripts/create_splits.py,function,assign_grouped_splits,18,120,"df, seed",False
+scripts/create_splits.py,function,main,123,160,,False
+scripts/dataset_statistics.py,function,analyze_eth_longitudinal,17,146,base,False
+scripts/dataset_statistics.py,function,main,149,154,,False
+scripts/download_datasets.py,function,sha256_file,33,39,path,True
+scripts/download_datasets.py,function,resumable_download,42,83,"url, dest, auth, headers, timeout",True
+scripts/download_datasets.py,function,list_eth_dav,86,103,subpath,True
+scripts/download_datasets.py,function,fetch_eth_metadata_and_res,106,116,base_dir,True
+scripts/download_datasets.py,function,fetch_eth_sequences,119,133,"base_dir, uids",True
+scripts/download_datasets.py,function,main,136,149,,False
+scripts/download_selected_sequences.py,function,make_session,29,40,,False
+scripts/download_selected_sequences.py,function,download_one,43,59,"session, uid, rel, dest_root",False
+scripts/download_selected_sequences.py,function,main,62,123,,False
+scripts/generate_labels.py,function,assign_horizon_label,19,29,"has_les, dt_les, dt_end, horizon_days",False
+scripts/generate_labels.py,function,main,32,59,,False
+scripts/generate_phase17_artifacts.py,function,main,18,190,,False
+scripts/generate_phase17_artifacts.py,function,_holm,29,33,p,False
+scripts/generate_phase17_artifacts.py,function,_bh,34,38,p,False
+scripts/generate_statistics.py,function,main,19,112,,False
+scripts/generate_visualizations.py,function,main,26,171,,False
+scripts/inspect_images.py,function,scan_images,22,86,"root_dir, dataset_name, role",True
+scripts/inspect_images.py,function,make_contact_sheet,89,122,"image_paths, titles, out_path, ncols, thumb_size, suptitle",True
+scripts/inspect_images.py,function,main,125,241,,False
+scripts/inspect_metadata.py,function,normalize_eth_metadata,17,53,base,False
+scripts/inspect_metadata.py,function,inspect_zenodo_22769969_metadata,56,78,base,False
+scripts/inspect_metadata.py,function,inspect_pomegranate_metadata,81,100,base,False
+scripts/inspect_metadata.py,function,main,103,112,,False
+scripts/inspect_timeseries.py,function,haversine_km,23,29,"lat1, lon1, lat2, lon2",False
+scripts/inspect_timeseries.py,function,check_bounds,32,43,"df, rules",True
+scripts/inspect_timeseries.py,function,audit_eth_weather,46,69,base,False
+scripts/inspect_timeseries.py,function,audit_nasa_power,72,104,base,False
+scripts/inspect_timeseries.py,function,audit_open_meteo,107,128,base,False
+scripts/inspect_timeseries.py,function,audit_meteoswiss,131,152,base,False
+scripts/inspect_timeseries.py,function,audit_iot_datasets,155,271,base,False
+scripts/inspect_timeseries.py,function,main,274,287,,False
+scripts/preprocess_images.py,function,process_one,27,82,"row_dict, base, out_img_dir, out_msk_dir",False
+scripts/preprocess_images.py,function,make_qc_contact_sheet,85,117,"df, base, out_path",True
+scripts/preprocess_images.py,function,main,120,156,,False
+scripts/select_sequences.py,function,build_sequence_table,20,104,base,False
+scripts/select_sequences.py,function,select_sequences,107,181,"sdf, target_n",False
+scripts/select_sequences.py,function,main,184,210,,False
+scripts/validate_dataset.py,function,run_validation,17,138,base,False
+scripts/validate_dataset.py,function,main,141,151,,False
+src/data/audit_strata.py,function,_scan_one_mask,32,75,args,False
+src/data/audit_strata.py,function,build_phase4_manifests,78,152,"base, workers",True
+src/data/image_loader.py,function,assert_non_mask_path,25,31,rel_path,True
+src/data/image_loader.py,function,resize_aspect_preserve,34,50,"rgb_arr, target_hw",True
+src/data/image_loader.py,function,suppress_white_marks_constrained,53,121,"rgb_arr, chroma_max_diff, min_channel_val, min_mean_val, edge_band_frac, max_cc_area_frac",True
+src/data/image_loader.py,function,load_processed_rgb,124,142,"rel_path, base, target_hw, suppress_marks",True
+src/data/image_loader.py,function,extract_rgb_handcrafted_features,145,182,"rel_path, base, target_hw, suppress_marks",True
+src/data/metadata_features.py,class,MetadataEncoder,15,109,,True
+src/data/metadata_features.py,function,_extract_raw_numeric,25,38,df,False
+src/data/metadata_features.py,function,fit,41,71,"cls, train_df",False
+src/data/metadata_features.py,function,transform,73,90,"self, df",False
+src/data/metadata_features.py,function,to_dict,92,99,self,False
+src/data/metadata_features.py,function,from_dict,102,109,"cls, payload",False
+src/data/resnet_cache.py,function,extract_or_load_resnet18_features,18,58,"manifest, base, suppress_marks, target_hw, batch_size",True
+src/data/sequence_builder.py,class,CausalSequenceItem,13,20,,True
+src/data/sequence_builder.py,function,build_causal_sequence_index,23,70,"manifest, max_frames",True
+src/data/sequence_builder.py,function,pad_sequence_metadata,73,88,"item, max_frames",True
+src/data/track_b_iot.py,class,TrackBSequenceBundle,56,70,,False
+src/data/track_b_iot.py,function,load_agridatavalue_windows,73,186,"base, target_col, lookback_days, horizon_days, embargo_days",True
+src/data/track_b_iot.py,function,load_lecce_soil_windows,189,281,"base, zone_ids, target_col, lookback_hours, embargo_rows",True
+src/data/weather_loader.py,function,load_weather_window,15,40,"rel_path, base, expected_rows, use_missing_flags",True
+src/data/weather_loader.py,function,extract_weather_summary_features,43,157,vals,True
+src/data/weather_loader.py,class,TrainOnlyScaler,161,212,,True
+src/data/weather_loader.py,function,build_weather_summary_table,215,229,"rel_paths, base, expected_rows",True
+src/data/weather_loader.py,function,load_weather_sequence_tensor,232,256,"rel_paths, base, expected_rows, window_hours, fill_eth_with_klo",True
+src/data/weather_loader.py,function,fit,170,184,"cls, x, clip_std",False
+src/data/weather_loader.py,function,transform,186,195,"self, x",False
+src/data/weather_loader.py,function,to_dict,197,203,self,False
+src/data/weather_loader.py,function,from_dict,206,212,"cls, payload",False
+src/evaluation/build_audit_package.py,function,build_completion_matrix,14,119,base,False
+src/evaluation/build_audit_package.py,function,compute_artifact_inventory,122,152,base,False
+src/evaluation/error_and_interpretability.py,function,generate_gradcam_audit,24,125,base,True
+src/evaluation/metrics.py,function,compute_ece,18,38,"y_true, y_prob, n_bins",True
+src/evaluation/metrics.py,function,select_validation_threshold,41,58,"y_val, p_val",True
+src/evaluation/metrics.py,function,compute_binary_metrics,61,115,"y_true, y_prob, threshold, days_until_lesion",True
+src/evaluation/metrics.py,function,cluster_bootstrap_ci,118,159,"y_true, y_prob, clusters, n_boot, seed",True
+src/evaluation/metrics.py,function,paired_cluster_bootstrap_test,162,230,"y_true, prob_a, prob_b, clusters, n_boot, seed",True
+src/evaluation/metrics.py,function,evaluate_all_strata,233,274,"manifest_subset, y_true, y_prob, threshold, valid_mask",True
+src/evaluation/plot_training_histories.py,function,plot_persisted_training_histories,16,98,base,False
+src/evaluation/plotting_and_audit.py,function,draw_architecture_diagram,17,65,fig_dir,False
+src/evaluation/plotting_and_audit.py,function,generate_all_phase4_figures,68,214,base,False
+src/evaluation/plotting_and_audit.py,function,box,23,27,"x, y, w, h, title, body, fc, ec",False
+src/evaluation/plotting_and_audit.py,function,arrow,29,30,"x1, y1, x2, y2",False
+src/evaluation/render_pdf.py,function,_inline_markup,26,41,text,False
+src/evaluation/render_pdf.py,function,_add_page_chrome,44,50,"canvas, doc",False
+src/evaluation/render_pdf.py,function,render_markdown_to_pdf,53,172,"md_path, pdf_path, title, subtitle",False
+src/evaluation/render_pdf.py,function,_hold_code,30,33,m,False
+src/evaluation/render_pdf.py,function,flush_table,99,125,,False
+src/evaluation/subgroup_and_error_analysis.py,function,run_subgroup_and_error_analysis,23,123,base,False
+src/field_data/biology/ground_truth.py,class,DiseaseProgressionState,14,23,,False
+src/field_data/biology/ground_truth.py,class,InfectionInterval,27,34,,False
+src/field_data/biology/ground_truth.py,function,evaluate_qpcr_sample,37,66,replicates,True
+src/field_data/biology/ground_truth.py,function,classify_biological_state,69,94,"surface_sterilized, qpcr_status, visual_mask85_px, n_lesion, placl_pct, ct_drop_vs_baseline, exposed",True
+src/field_data/biology/ground_truth.py,function,compute_infection_interval,97,144,"ordered_samples, plot_id",True
+src/field_data/calibration/calibrator.py,function,register_calibration,13,63,"store, calibration_id, sensor_id, calibration_version, variable_name, offset_val, slope_val, uncertainty",True
+src/field_data/calibration/calibrator.py,function,apply_calibration,66,154,"store, sensor_id, variable_name, raw_value, timestamp_utc, raw_unit, calibrated_unit, raw_uncertainty",True
+src/field_data/cli.py,function,_parse_variable_units,28,52,raw,True
+src/field_data/cli.py,function,main,55,279,,False
+src/field_data/dashboard/central_dashboard.py,function,generate_central_dashboard,18,146,"store, season_id, out_dir, now_utc, min_free_gb",True
+src/field_data/dashboard/report.py,function,generate_quality_dashboard,17,153,"store, season_id, out_dir, expected_images_per_leaf",False
+src/field_data/deployment/bench.py,function,decode_sdi12_soil_frame,13,35,"frame, sensor_id, deployment_id, plot_id, timestamp_utc, seq_no",True
+src/field_data/deployment/bench.py,function,decode_rs485_ph_register,38,54,"reg_value, sensor_id, deployment_id, block_id, timestamp_utc, scale",True
+src/field_data/deployment/bench.py,function,decode_analog_lwd_mv,57,76,"mv, sensor_id, deployment_id, plot_id, timestamp_utc, dry_mv, wet_mv",True
+src/field_data/deployment/bench.py,function,decode_i2c_canopy_frame,79,94,"temp_c, rh_pct, sensor_id, deployment_id, plot_id, timestamp_utc",True
+src/field_data/export/three_modality_exporter.py,function,export_three_modality_dataset,24,215,"store, season_id, out_dir, lookback_hours, freq_minutes, seed",True
+src/field_data/export/three_modality_exporter.py,function,_split_of,101,106,pid,False
+src/field_data/features/pipeline.py,function,extract_rgb_features,17,42,"image_path, cnn_embedder",True
+src/field_data/features/pipeline.py,function,extract_temporal_modality_features,45,62,"tensor_2d, var_names, prefix",True
+src/field_data/features/pipeline.py,function,build_feature_table_from_export,65,107,"export_dir, out_csv",True
+src/field_data/governance.py,function,ensure_governance_tables,70,72,store,False
+src/field_data/governance.py,function,register_experiment_design,75,125,"store, experiment_id, project_id, protocol_version, n_blocks, n_cultivars, n_treatments, n_seasons",True
+src/field_data/governance.py,function,record_deviation,128,165,"store, experiment_id, season_id, entity_type, entity_id, authorized_by, reason, affected_observations_note",True
+src/field_data/governance.py,function,record_approval,168,202,"store, experiment_id, gate_name, approver_role, approver_name, status, notes",True
+src/field_data/governance.py,function,record_plot_replacement,205,234,"store, experiment_id, season_id, excluded_plot_id, replacement_plot_id, authorized_by, reason",True
+src/field_data/ingestion/biology.py,function,ingest_biological_assays,13,95,"store, records, source_label",True
+src/field_data/ingestion/iot.py,class,PayloadMappingRule,15,23,,True
+src/field_data/ingestion/iot.py,class,GenericPayloadAdapter,26,70,,True
+src/field_data/ingestion/iot.py,function,ingest_iot_measurements,73,151,"store, records, source_label",True
+src/field_data/ingestion/iot.py,function,__init__,29,31,"self, adapter_name, rules",False
+src/field_data/ingestion/iot.py,function,decode,33,70,"self, payload, sensor_id, deployment_id, timestamp_utc, plot_id, block_id, provenance",False
+src/field_data/ingestion/rgb.py,function,ingest_rgb_records,19,101,"store, records, base_dir, source_label",True
+src/field_data/ingestion/weather.py,function,ingest_weather_csv,18,148,"store, csv_path, station_id, timestamp_col, source_timezone, variable_units, provenance",True
+src/field_data/layout/randomizer.py,class,FieldGeometry,38,46,,True
+src/field_data/layout/randomizer.py,function,generate_rcbd_layout,49,110,"season_id, n_blocks, cultivars, treatments, seed, geometry, excluded_plots",True
+src/field_data/layout/randomizer.py,function,verify_randomization,113,144,"df, n_blocks, cultivars, treatments",True
+src/field_data/layout/randomizer.py,function,render_printable_field_map,147,156,df,True
+src/field_data/layout/randomizer.py,function,render_svg_field_map,159,183,"df, out_svg",True
+src/field_data/layout/randomizer.py,function,render_pdf_field_map,186,210,"df, out_pdf",True
+src/field_data/layout/randomizer.py,function,map_seasons_table,213,221,"df_s1, df_s2",True
+src/field_data/layout/randomizer.py,function,register_layout_in_store,224,288,"store, df, project_id, field_id, site_name, tz_iana, year, leaves_per_plot",True
+src/field_data/layout/randomizer.py,function,export_season_randomizations,291,303,"out_dir, seed_s1, seed_s2",True
+src/field_data/operations/biology_ops.py,function,ensure_biology_ops_tables,30,32,store,False
+src/field_data/operations/biology_ops.py,function,register_sample_workflow,35,65,"store, sample_id, barcode, storage_location, transport_status, lab_received_at_utc, extraction_batch_id, assay_batch_id",False
+src/field_data/operations/biology_ops.py,function,generate_lab_qc_report,68,92,store,True
+src/field_data/operations/daily_ops.py,function,generate_daily_operations_pack,16,69,"store, season_id, out_dir, now_utc",True
+src/field_data/operations/iot_ops.py,function,ensure_iot_ops_tables,37,39,store,False
+src/field_data/operations/iot_ops.py,function,register_sensor_firmware,42,57,"store, sensor_id, firmware_version, config, updated_by",False
+src/field_data/operations/iot_ops.py,function,record_sensor_maintenance,60,76,"store, sensor_id, action_type, performed_by, deployment_id, replacement_sensor_id, notes",False
+src/field_data/operations/iot_ops.py,function,get_sensor_health_summary,79,120,"store, outage_threshold_minutes, now_utc",True
+src/field_data/operations/rgb_ops.py,class,CameraProfile,18,26,,False
+src/field_data/operations/rgb_ops.py,function,assess_image_quality,29,69,"image_path, profile, colorchecker_detected, scale_ref_detected",True
+src/field_data/operations/rgb_ops.py,function,ingest_daily_rgb_batch,72,108,"store, records, profile, base_dir, source_label",True
+src/field_data/operations/weather_ops.py,function,assert_compatible_weather_sources,12,24,"store, station_ids",True
+src/field_data/operations/weather_ops.py,function,get_weather_completeness_and_outages,27,52,"store, station_id, max_gap_minutes",True
+src/field_data/quality/acceptance.py,class,AcceptanceThresholds,15,21,,False
+src/field_data/quality/acceptance.py,function,evaluate_dataset_acceptance,24,95,"store, season_id, thresholds, biological_domain_approved, statistical_plan_approved",True
+src/field_data/quality/cross_modal_qc.py,function,ensure_cross_qc_tables,29,31,store,False
+src/field_data/quality/cross_modal_qc.py,function,run_cross_modal_qc,34,105,"store, season_id",True
+src/field_data/quality/cross_modal_qc.py,function,resolve_qc_issue,108,117,"store, issue_id, new_status, note, actor",True
+src/field_data/quality/cross_modal_qc.py,function,_add,40,51,"entity_id, severity, modality, explanation, source_ref",False
+src/field_data/quality/qc.py,function,run_sensor_qc,40,159,"store, max_gap_minutes, stuck_run_len, now_utc",True
+src/field_data/quality/qc.py,function,_flag,77,79,"meas_id, ent_id, check, sev, code, details",False
+src/field_data/schema.py,function,load_schema,31,32,path,False
+src/field_data/schema.py,function,validate_utc_timestamp,35,38,ts,False
+src/field_data/schema.py,function,validate_non_empty_id,41,44,"value, field_name",False
+src/field_data/schema.py,function,assert_required_keys,47,50,"record, required, context",False
+src/field_data/statistics/analysis_framework.py,class,PreRegisteredAnalysisPlan,18,24,,False
+src/field_data/statistics/analysis_framework.py,function,aggregate_to_experimental_unit,27,41,"df_obs, outcome_col, plan",True
+src/field_data/statistics/analysis_framework.py,function,run_confirmatory_factorial_anova,44,85,"df_plot, outcome_col, alpha",True
+src/field_data/statistics/analysis_framework.py,function,_test,73,78,"X_red, df1",False
+src/field_data/statistics/power_revalidation.py,function,_ols_contrast_pval,23,32,"X, y, c_vec",True
+src/field_data/statistics/power_revalidation.py,function,analytical_rcbd_power,35,56,"blocks, seasons, effect_size, sigma_eff, contrast_var_factor, alpha, missing_rate",True
+src/field_data/statistics/power_revalidation.py,function,simulate_power_suite,59,226,"out_csv, n_sim, seed",True
+src/field_data/storage/store.py,function,utc_now_iso,265,266,,False
+src/field_data/storage/store.py,function,sha256_bytes,269,270,data,False
+src/field_data/storage/store.py,function,sha256_file,273,278,path,False
+src/field_data/storage/store.py,class,FieldDataStore,281,412,,True
+src/field_data/storage/store.py,function,__init__,284,290,"self, root_dir",False
+src/field_data/storage/store.py,function,connect,293,304,self,False
+src/field_data/storage/store.py,function,_init_db,306,308,self,False
+src/field_data/storage/store.py,function,_append_log,310,312,"self, event",False
+src/field_data/storage/store.py,function,start_ingestion,314,325,"self, ingestion_id, adapter_name, source_path, source_sha256",False
+src/field_data/storage/store.py,function,complete_ingestion,327,346,"self, ingestion_id, inserted, skipped_dup, rejected, status",False
+src/field_data/storage/store.py,function,recover_interrupted_ingestions,348,355,self,True
+src/field_data/storage/store.py,function,register_entity,357,373,"self, table, record, ignore_dup",False
+src/field_data/storage/store.py,function,log_qc_event,375,394,"self, qc_event_id, entity_type, entity_id, check_name, severity, flag_code, details",False
+src/field_data/storage/store.py,function,export_manifest,396,412,"self, out_path",False
+src/field_data/temporal/sync.py,function,parse_utc,12,15,ts_utc,False
+src/field_data/temporal/sync.py,function,format_utc,18,19,dt,False
+src/field_data/temporal/sync.py,function,to_utc_iso,22,27,"local_ts, tz_iana, fold",True
+src/field_data/temporal/sync.py,function,utc_to_local_display,30,31,"ts_utc, tz_iana",False
+src/field_data/temporal/sync.py,function,apply_clock_drift_correction,34,37,"ts_utc, drift_seconds",True
+src/field_data/temporal/sync.py,function,assert_causal_cutoff,40,50,"timestamps_utc, t0_utc, allow_equal",True
+src/field_data/temporal/sync.py,function,get_forecast_cutoffs,53,61,t0_utc,True
+src/field_data/temporal/sync.py,function,align_time_series,64,142,"records, start_utc, end_utc, freq_minutes, max_interp_gap_steps",True
+src/inference/checkpoint_bundle.py,function,build_model_from_spec,36,41,"model_class, model_kwargs",True
+src/inference/checkpoint_bundle.py,function,save_torch_bundle,44,85,"bundle_path, weights_path, model_class, model_kwargs, model, scalers, metadata_encoder, val_threshold",True
+src/inference/checkpoint_bundle.py,function,load_torch_bundle,88,121,"bundle_path, base, map_location",True
+src/inference/checkpoint_bundle.py,function,save_sklearn_bundle,124,161,"bundle_path, model_path, estimator, model_family, feature_names, scaler, metadata_encoder, val_threshold",True
+src/inference/checkpoint_bundle.py,function,load_sklearn_bundle,164,193,"bundle_path, base",True
+src/inference/export_phase4_bundles.py,function,_parse_ckpt_spec,27,68,"fname, meta_dim",True
+src/inference/export_phase4_bundles.py,function,export_existing_phase4_bundles,71,282,base,False
+src/inference/export_phase4_bundles.py,function,_predict_mask,172,202,mask_bool,False
+src/inference/export_tabular_bundles.py,function,export_tabular_bundles,23,153,base,False
+src/inference/predict.py,function,_get_frozen_resnet18,39,46,,False
+src/inference/predict.py,function,_encode_rgb_frames_resnet18,49,66,"frame_paths, base, suppress_marks, target_hw",True
+src/inference/predict.py,function,_build_single_track_a_inputs,69,122,"weather_csv_path, frame_image_paths, dt_days, meta_row, base, suppress_marks, max_frames",True
+src/inference/predict.py,function,predict_track_a_sample,125,217,"bundle_path, weather_csv_path, frame_image_paths, dt_days, meta_row, base",True
+src/inference/predict.py,function,predict_from_manifest_sample_ids,220,265,"bundle_path, sample_ids, manifest_path, base",True
+src/inference/predict.py,function,predict_track_b_sample,268,295,"bundle_path, seq_window, base, already_scaled",True
+src/inference/predict.py,function,main,298,335,,False
+src/models/classical_tabular.py,class,ClassicalFitResult,18,27,,False
+src/models/classical_tabular.py,function,_extract_importance,30,38,"est, feature_names",False
+src/models/classical_tabular.py,function,fit_tabular_model,41,138,"model_family, x_tr, y_tr, x_va, y_va, x_te, feature_names, seed",True
+src/models/deep_models.py,class,WeatherSequenceEncoder,14,47,,True
+src/models/deep_models.py,class,LightLeafCNN,50,92,,True
+src/models/deep_models.py,class,TemporalSequenceHead,95,122,,True
+src/models/deep_models.py,class,WeatherOnlyNet,125,135,,True
+src/models/deep_models.py,class,RGBPrecomputedNet,138,167,,True
+src/models/deep_models.py,class,RGBEndToEndCNNNet,170,180,,True
+src/models/deep_models.py,class,MultimodalConcatNet,183,220,,True
+src/models/deep_models.py,class,MultimodalTokenAttentionNet,223,301,,True
+src/models/deep_models.py,class,TrackBSequenceAttentionNet,304,351,,True
+src/models/deep_models.py,function,__init__,17,37,"self, in_channels, hidden_dim, dropout",False
+src/models/deep_models.py,function,forward,39,47,"self, w_seq",True
+src/models/deep_models.py,function,__init__,56,78,"self, out_dim, dropout",False
+src/models/deep_models.py,function,forward_features,80,88,"self, img",False
+src/models/deep_models.py,function,forward,90,92,"self, img",False
+src/models/deep_models.py,function,__init__,98,104,"self, feat_dim, dropout",False
+src/models/deep_models.py,function,forward,106,122,"self, frame_feats, dt_days, valid_mask",False
+src/models/deep_models.py,function,__init__,128,131,"self, in_channels, hidden_dim, dropout",False
+src/models/deep_models.py,function,forward,133,135,"self, w_seq",False
+src/models/deep_models.py,function,__init__,141,152,"self, in_dim, hidden_dim, use_sequence, dropout",False
+src/models/deep_models.py,function,forward,154,167,"self, rgb_seq, dt_days, valid_mask",False
+src/models/deep_models.py,function,__init__,173,176,"self, hidden_dim, dropout",False
+src/models/deep_models.py,function,forward,178,180,"self, img_t0",False
+src/models/deep_models.py,function,__init__,186,205,"self, weather_channels, rgb_dim, meta_dim, hidden_dim, dropout",False
+src/models/deep_models.py,function,forward,207,220,"self, w_seq, rgb_seq, dt_days, valid_mask, meta",False
+src/models/deep_models.py,function,__init__,231,273,"self, weather_channels, rgb_dim, meta_dim, enc_hidden, d_bot, n_layers, use_quantum",False
+src/models/deep_models.py,function,forward,275,301,"self, w_seq, rgb_seq, dt_days, valid_mask, meta",False
+src/models/deep_models.py,function,__init__,307,340,"self, in_channels, seq_len, d_bot, n_layers, use_quantum, dropout, token_stride",False
+src/models/deep_models.py,function,forward,342,351,"self, x_seq",False
+src/models/quantum_layers.py,function,count_trainable_params,19,20,module,False
+src/models/quantum_layers.py,class,VariationalQuantumTransform,23,81,,True
+src/models/quantum_layers.py,class,MatchedClassicalTransform,84,103,,True
+src/models/quantum_layers.py,class,QuantumEnhancedAttentionBlock,106,178,,True
+src/models/quantum_layers.py,function,__init__,31,71,"self, n_qubits, n_layers, reupload, entanglement, device_name",False
+src/models/quantum_layers.py,function,forward,73,81,"self, x",True
+src/models/quantum_layers.py,function,__init__,87,97,"self, n_dim, n_layers",False
+src/models/quantum_layers.py,function,forward,99,103,"self, x",False
+src/models/quantum_layers.py,function,__init__,109,150,"self, d_model, n_layers, dropout, use_quantum, reupload, entanglement",False
+src/models/quantum_layers.py,function,forward,152,178,"self, tokens, token_mask",True
+src/models/quantum_layers.py,function,_circuit,56,69,"angles, weights",False
+src/phase5/export_phase5_artifacts.py,function,export_zenodo_artifacts,42,125,base,True
+src/phase5/export_phase5_artifacts.py,function,export_strict_cv_artifacts,128,270,base,True
+src/phase5/export_phase5_artifacts.py,function,export_qml_ablation_artifacts,273,351,base,True
+src/phase5/export_phase5_artifacts.py,function,export_robustness_artifacts,354,441,base,True
+src/phase5/export_phase5_artifacts.py,function,main,444,464,,False
+src/phase5/generate_publication_figures.py,function,_setup_style,24,37,,False
+src/phase5/generate_publication_figures.py,function,gen_fig01_architecture,40,76,,False
+src/phase5/generate_publication_figures.py,function,gen_fig02_source_only,79,92,,False
+src/phase5/generate_publication_figures.py,function,gen_fig03_funnel_and_intervals,95,142,,False
+src/phase5/generate_publication_figures.py,function,gen_fig04_main_benchmarks,145,189,,False
+src/phase5/generate_publication_figures.py,function,gen_fig05_strict_cohorts,192,236,,False
+src/phase5/generate_publication_figures.py,function,gen_fig06_shift_and_cal,239,264,,False
+src/phase5/generate_publication_figures.py,function,gen_fig07_robustness,267,308,,False
+src/phase5/generate_publication_figures.py,function,gen_fig08_qml_ablations,311,352,,False
+src/phase5/generate_publication_figures.py,function,gen_fig09_external_zenodo,355,388,,False
+src/phase5/generate_publication_figures.py,function,gen_fig10_interpretability,391,430,,False
+src/phase5/generate_publication_figures.py,function,gen_fig11_modality_drop,433,473,,False
+src/phase5/generate_publication_figures.py,function,gen_fig12_subgroups,476,503,,False
+src/phase5/generate_publication_figures.py,function,generate_all,506,522,,False
+src/phase5/generate_publication_figures.py,function,box,50,53,"x, y, w, h, text, fc, ec, fw",False
+src/phase5/render_phase5_pdf.py,function,_inline_markup,27,42,text,False
+src/phase5/render_phase5_pdf.py,function,_add_page_chrome,45,55,"canvas, doc",False
+src/phase5/render_phase5_pdf.py,function,render_phase5_markdown_to_pdf,58,199,"md_path, pdf_path, title, subtitle",False
+src/phase5/render_phase5_pdf.py,function,_hold_code,31,34,m,False
+src/phase5/render_phase5_pdf.py,function,flush_table,107,133,,False
+src/phase5/run_external_zenodo_wheat.py,function,load_zenodo_longitudinal,48,96,base,False
+src/phase5/run_external_zenodo_wheat.py,function,_train_seq_model,99,156,"x_seq_tr, y_tr, x_seq_va, y_va, x_seq_te, use_quantum, seed, epochs",False
+src/phase5/run_external_zenodo_wheat.py,function,run_p5_ext_01_zenodo,159,222,base,False
+src/phase5/run_generalization_and_robustness.py,function,_logit_eps,33,35,p,False
+src/phase5/run_generalization_and_robustness.py,function,run_p5_gen_01_shift_and_calibration,38,143,"df, base",True
+src/phase5/run_generalization_and_robustness.py,function,run_p5_gen_02_window_and_noise,146,205,"df, base",True
+src/phase5/run_generalization_and_robustness.py,function,run_p5_gen_03_image_geometry,208,286,"df, base",True
+src/phase5/run_generalization_and_robustness.py,function,run_p5_gen_04_subgroups,289,369,"df, base",True
+src/phase5/run_generalization_and_robustness.py,function,_get_or_build_emb,223,254,"tag, hw, squash",False
+src/phase5/run_interpretability_suite.py,function,_gradcam_audit_cohort_wide,33,104,"df, base",True
+src/phase5/run_interpretability_suite.py,function,_weather_and_multimodal_interpretability,107,226,"df, base",False
+src/phase5/run_quantum_critical_ablations.py,function,run_quantum_ablations,29,148,base,False
+src/phase5/run_strict_cohort_eval.py,function,run_p5_str_01_saved_model_audit,36,119,"df, base",True
+src/phase5/run_strict_cohort_eval.py,function,run_p5_str_02_and_03_retrained_cv,122,285,"df, base",True
+src/phase5/strict_cohorts.py,function,_replicate_symptom_tracker_lesion_filter,24,53,mask_arr,True
+src/phase5/strict_cohorts.py,function,build_strict_cohorts_and_temporal_audit,56,222,base,True
+src/phase5/strict_cohorts.py,function,_render_cohort_visual_examples,225,281,"df, base",False
+src/pipeline.py,function,run_smoke_workflow,24,69,base,True
+src/pipeline.py,function,main,72,117,,False
+src/training/run_deep_and_quantum.py,function,set_seed,42,45,seed,False
+src/training/run_deep_and_quantum.py,function,_train_binary_model,48,130,"model, tr_loader, va_tensors, te_tensors, y_tr, y_va, forward_fn, epochs",False
+src/training/run_deep_and_quantum.py,function,_build_sequence_tensors,133,159,"manifest, frame_embs, max_frames",True
+src/training/run_deep_and_quantum.py,function,_record_experiment,162,201,"records, protocol, horizon, experiment, model_name, seed, out, va_manifest",False
+src/training/run_deep_and_quantum.py,function,run_deep_and_quantum_suite,204,460,base,False
+src/training/run_deep_and_quantum.py,function,_load_one_img,234,235,p,False
+src/training/run_phase4_missing_ablations.py,function,run_missing_phase4_ablations,28,157,base,False
+src/training/run_tabular_baselines.py,function,_compute_rgb_feature_matrix,35,68,"manifest, suppress_marks, workers",False
+src/training/run_tabular_baselines.py,function,_prepare_protocol_masks,71,92,"manifest, protocol",False
+src/training/run_tabular_baselines.py,function,run_all_tabular_baselines,95,270,base,False
+src/training/run_tabular_baselines.py,function,_one,42,43,p,False
+src/training/run_track_b_bundles.py,function,_train_track_b_binary_with_hist,35,101,"bundle, use_quantum, d_bot, seed, epochs, token_stride",False
+src/training/run_track_b_bundles.py,function,_train_track_b_regression_with_hist,104,173,"bundle, use_quantum, d_bot, seed, epochs, token_stride",False
+src/training/run_track_b_bundles.py,function,export_track_b_bundles,176,330,base,False
+src/training/run_track_b_iot.py,function,_train_track_b_binary,31,103,"bundle, use_quantum, d_bot, seed, epochs, token_stride",False
+src/training/run_track_b_iot.py,function,_train_track_b_regression,106,177,"bundle, use_quantum, d_bot, seed, epochs, token_stride",False
+src/training/run_track_b_iot.py,function,run_track_b_experiments,180,278,base,False
+src/training/run_track_b_iot.py,function,_log_reg,246,260,"name, y_pred, extra",False
+src/training/run_year_gen_multiseed.py,function,main,27,154,base,False
+src/validation/integrity.py,function,sha256_file,25,30,path,False
+src/validation/integrity.py,function,assert_feature_allowlist,33,37,feature_names,True
+src/validation/integrity.py,function,run_phase4_validation,40,155,"base, verify_all_weather",True
+tests/data/test_phase4_data.py,function,test_phase4_validation_passes,20,25,,False
+tests/data/test_phase4_data.py,function,test_mask_path_rejected_by_image_loader,28,32,,False
+tests/data/test_phase4_data.py,function,test_feature_allowlist_blocks_leakage_columns,35,39,,False
+tests/data/test_phase4_data.py,function,test_metadata_encoder_fit_train_only_and_allowlist,42,52,,False
+tests/data/test_phase4_data.py,function,test_train_only_scaler_does_not_leak_val_mean,55,63,,False
+tests/data/test_phase4_data.py,function,test_constrained_white_mark_suppression_preserves_leaf_and_center_glare,66,79,,False
+tests/data/test_phase4_data.py,function,test_causal_sequence_builder_and_real_rgb_shape,82,93,,False
+tests/evaluation/test_metrics_and_calibration.py,function,test_metrics_and_ece_perfect_vs_noisy,15,22,,False
+tests/evaluation/test_metrics_and_calibration.py,function,test_select_validation_threshold_finds_separation,25,29,,False
+tests/evaluation/test_metrics_and_calibration.py,function,test_cluster_bootstrap_and_paired_test,32,44,,False
+tests/field_data/test_field_data_edge_cases.py,function,_seed_minimal,52,67,"store, n_plots",False
+tests/field_data/test_field_data_edge_cases.py,function,test_schema_rejects_offset_without_z,72,74,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_schema_accepts_subsecond_utc_with_z,77,78,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_validate_non_empty_id_rejects_blank,81,83,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_assert_required_keys_raises_on_missing,86,88,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_canonical_units_cover_core_variables,91,93,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_store_enforces_foreign_keys,98,101,tmp_path,False
+tests/field_data/test_field_data_edge_cases.py,function,test_store_register_entity_ignore_dup_returns_false,104,107,tmp_path,False
+tests/field_data/test_field_data_edge_cases.py,function,test_store_audit_log_records_events,110,115,tmp_path,False
+tests/field_data/test_field_data_edge_cases.py,function,test_store_interrupted_recovery_and_manifest,118,126,tmp_path,False
+tests/field_data/test_field_data_edge_cases.py,function,test_rgb_rejects_missing_file_and_logs_qc,131,139,tmp_path,False
+tests/field_data/test_field_data_edge_cases.py,function,test_rgb_valid_image_records_dimensions_and_format,142,154,tmp_path,False
+tests/field_data/test_field_data_edge_cases.py,function,test_iot_generic_payload_adapter_maps_vendor_fields,159,168,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_iot_rejects_invalid_unit_without_inserting,171,179,tmp_path,False
+tests/field_data/test_field_data_edge_cases.py,function,test_calibration_uncalibrated_fallback,182,187,tmp_path,False
+tests/field_data/test_field_data_edge_cases.py,function,test_calibration_linear_formula,190,196,tmp_path,False
+tests/field_data/test_field_data_edge_cases.py,function,test_calibration_expired_flags_expired,199,204,tmp_path,False
+tests/field_data/test_field_data_edge_cases.py,function,test_weather_csv_dst_spring_and_missing_value,209,219,tmp_path,False
+tests/field_data/test_field_data_edge_cases.py,function,test_temporal_dst_roundtrip_and_drift,224,228,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_causal_cutoff_blocks_equal_when_disallowed,231,235,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_forecast_cutoffs_h3_h5_h7,238,242,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_align_time_series_never_interpolates_gaps,245,251,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_qpcr_invalid_ntc_returns_failed_qc,256,258,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_qpcr_invalid_positive_control,261,263,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_qpcr_inhibited_internal_control,266,268,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_qpcr_discordant_technical_replicates,271,277,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_biological_state_transitions,280,286,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_interval_censored_infection_window,289,298,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_biology_ingestion_stores_samples_and_assays,301,308,tmp_path,False
+tests/field_data/test_field_data_edge_cases.py,function,test_train_only_scaler_ignores_nan_and_computes_stats,313,317,,False
+tests/field_data/test_field_data_edge_cases.py,function,test_cli_full_pipeline_synthetic_fixture,320,366,tmp_path,False
+tests/field_data/test_field_data_platform.py,function,_seed_base_entities,46,61,"store, n_plots",False
+tests/field_data/test_field_data_platform.py,function,_make_img,64,66,"path, color",False
+tests/field_data/test_field_data_platform.py,function,test_schema_has_all_21_entities_and_utc_validation,69,75,,False
+tests/field_data/test_field_data_platform.py,function,test_rgb_valid_duplicate_corrupt_missing_meta_and_immutability,78,101,tmp_path,False
+tests/field_data/test_field_data_platform.py,function,test_iot_adapter_unit_check_and_idempotent_reimport,104,120,tmp_path,False
+tests/field_data/test_field_data_platform.py,function,test_calibration_linear_and_expired_detection,123,132,tmp_path,False
+tests/field_data/test_field_data_platform.py,function,test_sensor_qc_flags_all_anomalies_without_deleting_raw,135,165,tmp_path,False
+tests/field_data/test_field_data_platform.py,function,test_temporal_dst_drift_out_of_order_missing_and_causal_cutoff,168,196,,False
+tests/field_data/test_field_data_platform.py,function,test_weather_csv_dst_conversion_and_biology_replicates,199,226,tmp_path,False
+tests/field_data/test_field_data_platform.py,function,test_interrupted_recovery_dashboard_export_and_cli_e2e,229,270,tmp_path,False
+tests/field_data/test_field_data_platform.py,function,test_monte_carlo_power_simulation_smoke,273,275,tmp_path,False
+tests/field_data/test_phase12_adversarial_audit.py,function,_seed_store,31,46,"store, n_plots",False
+tests/field_data/test_phase12_adversarial_audit.py,function,test_concurrent_iot_writes_succeed_without_lock_errors,51,72,tmp_path,False
+tests/field_data/test_phase12_adversarial_audit.py,function,test_rgb_rejects_unsupported_bmp_and_zero_byte_preserving_source,75,89,tmp_path,False
+tests/field_data/test_phase12_adversarial_audit.py,function,test_exporter_blocks_future_observations_and_preserves_train_only_scaler,92,122,tmp_path,False
+tests/field_data/test_phase12_adversarial_audit.py,function,test_remediated_weather_partial_invalid_batch_preserves_valid_rows,127,133,tmp_path,False
+tests/field_data/test_phase12_adversarial_audit.py,function,test_remediated_weather_rejects_inf_without_marking_observed,136,142,tmp_path,False
+tests/field_data/test_phase12_adversarial_audit.py,function,test_remediated_iot_nan_rejected_not_marked_observed,145,156,tmp_path,False
+tests/field_data/test_phase12_adversarial_audit.py,function,test_remediated_calibration_returns_uncertainty_and_reference,159,167,tmp_path,False
+tests/field_data/test_phase12_adversarial_audit.py,function,test_remediated_cli_import_weather_accepts_canonical_variables,170,181,tmp_path,False
+tests/field_data/test_phase12_adversarial_audit.py,function,worker,56,65,idx,False
+tests/field_data/test_phase12_adversarial_audit.py,function,_build,93,115,"sub, future_val",False
+tests/field_data/test_phase13_remediation.py,function,_seed,34,49,"store, n_plots",False
+tests/field_data/test_phase13_remediation.py,function,test_weather_rejects_neg_inf_overflow_and_bad_strings_preserving_valid_rows,54,79,tmp_path,False
+tests/field_data/test_phase13_remediation.py,function,test_iot_rejects_inf_neginf_overflow_and_invalid_strings,82,94,tmp_path,False
+tests/field_data/test_phase13_remediation.py,function,test_calibration_preserves_none_uncertainty_and_rejects_invalid_ref,99,109,tmp_path,False
+tests/field_data/test_phase13_remediation.py,function,test_empty_weather_csv_marks_batch_failed_and_keeps_db_usable,114,124,tmp_path,False
+tests/field_data/test_phase13_remediation.py,function,test_store_blocks_malicious_sql_identifiers_and_releases_windows_handles,127,136,tmp_path,False
+tests/field_data/test_phase13_remediation.py,function,test_cli_all_17_subcommands_from_clean_temp_dir,141,185,tmp_path,False
+tests/field_data/test_phase13_remediation.py,function,test_cross_system_calibration_qc_biology_and_export,190,228,tmp_path,False
+tests/field_data/test_phase13_remediation.py,function,test_corrected_power_simulation_matches_analytical_cross_check,231,237,,False
+tests/field_data/test_phase13_remediation.py,function,_run,146,150,"args, check",False
+tests/field_data/test_phase14_deployment.py,function,test_rcbd_5_blocks_90_plots_and_independent_season2,44,56,,False
+tests/field_data/test_phase14_deployment.py,function,test_excluded_plot_preserved_without_silent_replacement,59,69,,False
+tests/field_data/test_phase14_deployment.py,function,test_bench_adapters_decode_all_four_interfaces,72,80,,False
+tests/field_data/test_phase14_deployment.py,function,test_full_2_season_5_block_90_plot_deployment_rehearsal,83,206,tmp_path,False
+tests/field_data/test_phase15_ecosystem.py,function,test_governance_protocol_lock_deviation_approval_and_replacement,50,59,tmp_path,False
+tests/field_data/test_phase15_ecosystem.py,function,test_layout_svg_pdf_and_season_mapping,62,72,tmp_path,False
+tests/field_data/test_phase15_ecosystem.py,function,test_rgb_quality_preserves_failing_image_and_corrects_clock,75,97,tmp_path,False
+tests/field_data/test_phase15_ecosystem.py,function,test_weather_incompatible_stations_blocked_and_outage_detected,100,115,tmp_path,False
+tests/field_data/test_phase15_ecosystem.py,function,test_stage14_and_15_two_season_ecosystem_rehearsal_and_failures,118,198,tmp_path,False
+tests/field_data/test_phase15_ecosystem.py,function,test_phase15_cli_new_subcommands,201,219,tmp_path,False
+tests/integration/test_end_to_end_smoke.py,function,test_track_a_mini_end_to_end_checkpoint_roundtrip,17,70,tmp_path,False
+tests/integration/test_end_to_end_smoke.py,function,test_track_b_real_loaders_isolation_and_shapes,73,83,,False
+tests/integration/test_inference_and_pipeline.py,function,test_phase4_deep_quantum_bundle_roundtrip_and_raw_inference,20,51,,False
+tests/integration/test_inference_and_pipeline.py,function,test_inference_blocks_mask_image_and_future_dt,54,86,,False
+tests/integration/test_inference_and_pipeline.py,function,test_tabular_bundle_roundtrip,89,97,,False
+tests/integration/test_inference_and_pipeline.py,function,test_unified_pipeline_smoke_workflow,100,105,,False
+tests/integration/test_phase7_acceptance.py,function,test_multimodal_tensor_shapes_and_quantum_output_bounds,24,44,,False
+tests/integration/test_phase7_acceptance.py,function,test_track_a_raw_inference_across_h3_h5_h7,47,65,,False
+tests/integration/test_phase7_acceptance.py,function,test_track_b_raw_csv_inference_isolated,68,97,,False
+tests/models/test_models_and_quantum.py,function,test_vqc_forward_and_gradient_flow,17,29,,False
+tests/models/test_models_and_quantum.py,function,test_matched_e5_vs_e6_parameter_budget,32,38,,False
+tests/models/test_models_and_quantum.py,function,test_track_a_deep_and_quantum_forward_shapes_and_determinism,41,72,,False
+tests/models/test_models_and_quantum.py,function,test_track_b_quantum_attention_shapes,75,80,,False
+tests/phase5/test_phase5_pipeline.py,function,test_strict_cohort_definitions_and_counts,19,36,,False
+tests/phase5/test_phase5_pipeline.py,function,test_vqc_entanglement_and_backprop_variants,39,70,,False
+tests/phase5/test_phase5_pipeline.py,function,test_zenodo_longitudinal_causal_bounds_and_folds,73,81,,False
+tests/phase5/test_phase5_pipeline.py,function,test_phase5_artifacts_and_figure_sources_exist,84,108,,False
+tests/test_data_integrity.py,function,test_no_duplicates_and_valid_files,8,27,,False
+tests/test_labels.py,function,test_horizon_labels_match_future_lesion_and_censoring,7,26,,False
+tests/test_splits.py,function,test_plot_and_leaf_isolation_across_splits,7,28,,False
+tests/test_temporal_alignment.py,function,test_weather_windows_strictly_causal,7,24,,False
+tests/test_temporal_alignment.py,function,test_origins_precede_first_lesion,27,33,,False

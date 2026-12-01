@@ -1,0 +1,6 @@
+cohort_name,definition,count,notes
+cohort_A,All Track A pre-threshold origins in phase4_sample_manifest.csv,1628,2023: 936; 2024: 692; train=1142 / val=244 / test=242
+cohort_B,Strict mask85_px == 0 at origin t0,670,663 non-censored OOF at H3 (140 pos / base_rate=0.2112)
+cohort_C1_no_fungal,Zero prior fungal mask classes (85/170/212/255),326,Subset of Cohort_B excluding pycnidia/rust/mildew
+cohort_C2_zero_damage,Zero prior damage/fungal classes,326,Matches C1 in phase5_cohort_manifest.csv
+cohort_D,Subthreshold mask85_px > 0 at t0 (below emergence threshold),958,D1 (<500 px)=728; D2 (500-999)=197; D3 (>=1000)=33

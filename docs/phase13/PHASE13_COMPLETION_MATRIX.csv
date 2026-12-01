@@ -1,0 +1,12 @@
+stage,deliverable,status,defect_ids,evidence
+Stage 1,Defect Reproduction Baseline,COMPLETE,P12-D1..P12-D7,docs/phase13/PHASE13_DEFECT_REPRODUCTION_REPORT.md
+Stage 2,Weather DB Lock Fix,COMPLETE,P12-D1,src/field_data/ingestion/weather.py & test_remediated_weather_partial_invalid_batch_preserves_valid_rows
+Stage 3,Non-Finite Numeric Validation,COMPLETE,P12-D2 P12-D3,weather.py & iot.py math.isfinite guards + tests
+Stage 4,Calibration Metadata & Uncertainty,COMPLETE,P12-D4,src/field_data/calibration/calibrator.py + tests
+Stage 5,CLI Completeness & Weather Units,COMPLETE,P12-D5,src/field_data/cli.py (17 subcommands) + test_cli_all_17_subcommands_from_clean_temp_dir
+Stage 6,Corrected Statistical Power Model,COMPLETE,P12-D6,docs/phase13/PHASE13_STATISTICAL_CORRECTION_REPORT.md & PHASE13_POWER_SIMULATION_RESULTS.csv
+Stage 7,Storage & Input Safety,COMPLETE,P12-D7,store.py (@contextmanager close + SQL allowlists) & weather.py EmptyDataError guard
+Stage 8,Cross-System Regression Tests,COMPLETE,All,tests/field_data/test_phase13_remediation.py
+Stage 9,3-Modality Exporter Revalidation,COMPLETE,All,test_exporter_blocks_future_observations_and_preserves_train_only_scaler PASSED
+Stage 10,Full Regression & Clean-Env CLI,COMPLETE,All,87 passed 0 failed 0 skipped 0 xfailed in 146.23s
+Stage 11,Phase 13 Documentation & Manifest,COMPLETE,All,All deliverables under docs/phase13/

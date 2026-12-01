@@ -1,0 +1,4 @@
+defect_id,severity,file_path,line,category,description,resolution_status
+CD-01,LOW,tests/integration/test_phase7_acceptance.py,44,TestWarning,float(q_out.min()) without .detach() emits PyTorch UserWarning on requires_grad=True tensor,DOCUMENTED_OR_DETACH_FIX_SAFE
+CD-02,LOW,reports/dataset_compatibility_matrix.csv,24,HistoricalData,Historical Phase 9 CSV line 24 has 20 fields vs 19 header fields (unused by src/),PRESERVED_UNTOUCHED
+CD-03,INFO,src/models/quantum_layers.py,79,Performance,VariationalQuantumTransform iterates batch*tokens in Python loop over PennyLane default.qubit (1.7-2.7x CPU overhead vs E5),EXPECTED_BY_DESIGN

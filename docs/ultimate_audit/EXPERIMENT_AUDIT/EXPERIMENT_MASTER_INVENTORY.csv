@@ -1,0 +1,11 @@
+experiment_group,artifact_path,status,verification_method
+Locked Protocol,docs/phase16/FINAL_EXPERIMENTAL_PROTOCOL.md,COMPLETE,Protocol v1.0.0-final-software-only
+Track A Cohorts,docs/phase16/DATASET_AND_COHORT_FINAL_REPORT.md,COMPLETE,1628 origins verified across H3/H5/H7 and Cohort_B
+Classical Baselines,runs/final_phase16/baselines/tabular_primary_s0_test.csv,COMPLETE,996 summary rows + raw predictions
+Deep & Multimodal,runs/final_phase16/deep_learning/deep_quantum_primary_s0_test.csv,COMPLETE,675 summary rows + 6-decimal raw prediction parity
+Quantum-Classical & Ablations,runs/final_phase16/quantum_classical/qml_ablations.csv,COMPLETE,116 ablation rows + 12 paired comparisons
+Strict Cohort CV,runs/final_phase16/horizon_experiments/strict_cv_h3_h5_h7.csv,COMPLETE,104 OOF rows (52954 predictions)
+Cross-Year & External Zenodo,runs/final_phase16/cross_year_validation/zenodo_external_oof.csv,COMPLETE,2023->2024 + Zenodo 5-fold CV (2160 OOF)
+Robustness & Geometry,runs/final_phase16/robustness/window_and_noise.csv,COMPLETE,36 robustness + 48 geometry rows
+Track B Isolated IoT,runs/final_phase16/baselines/track_b_agridatavalue_isolated.csv,COMPLETE,AgriDataValue (66) + Lecce (5) isolated
+Consolidated Tables,docs/phase16/FINAL_RESULTS_TABLES.csv,COMPLETE,51 consolidated rows verified

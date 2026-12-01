@@ -1,0 +1,4 @@
+defect_id,severity,component,description,resolution_status
+P15_5-D1,LOW,reports/dataset_compatibility_matrix.csv,Line 24 has 20 CSV fields instead of 19 (Phase 9 historical doc),DOCUMENTED_HISTORICAL_PRESERVED
+P15_5-D2,MEDIUM,Interpretability (Grad-CAM & Attention),Grad-CAM background activation (0.2448) exceeds leaf mean (0.2001) and attention entropy is near-uniform (1.384),DOCUMENTED_LIMITATION_IN_PAPER
+P15_5-D3,INFO,Quantum Simulator,PennyLane default.qubit runs classical simulation not physical QPU; equivalent to matched classical attention,DOCUMENTED_LIMITATION_IN_PAPER

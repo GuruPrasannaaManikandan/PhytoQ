@@ -1,0 +1,6 @@
+sensor_or_subsystem,electrical_interface,supply_voltage,protocol,direct_to_single_sdi12_aggregator,adapter_or_bridge_required,bench_test_status,compatibility_notes
+TEROS 12 / LSE01 Soil VWC/T/EC,3-wire SDI-12 (Data/GND/PWR),3.6-12V DC,SDI-12 v1.3,Yes,None (native SDI-12),SOFTWARE_ADAPTER_ONLY,Verify 12V vs 3.3V excitation current on target node
+METER PHYTOS 31 Leaf Wetness,3-wire Analog mV output,3.0-5.0V DC (<2 mA),Analog voltage (mV),No,Precision ADC input or Analog-to-SDI-12 bridge,SOFTWARE_ADAPTER_ONLY,Cannot connect directly to digital-only SDI-12/RS485 ports
+Sensirion SHT45 Canopy T/RH,4-wire I2C (SDA/SCL/VDD/GND),3.3V DC,I2C,No,I2C-capable MCU / LoRaWAN node (max <1 m cable),SOFTWARE_ADAPTER_ONLY,I2C bus capacitance limits cable length; use RS485 for long runs
+Industrial Soil pH Probe,4-wire RS485 (A/B/VCC/GND),5-12V DC,Modbus RTU,No,RS485 transceiver + boost converter,SOFTWARE_ADAPTER_ONLY,Placed at block level (15 total) due to higher power & bi-weekly calib
+ATMOS 41 / Weather Station,SDI-12 or RS485,3.6-15V DC,SDI-12 / Modbus,N/A (dedicated logger),Dedicated weather logger + UTC CSV export,SOFTWARE_ADAPTER_ONLY,Requires clock sync (<30s drift) with LoRaWAN gateway NTP

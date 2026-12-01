@@ -1,0 +1,4 @@
+file_path,category,reason,safe_to_keep
+reports/dataset_compatibility_matrix.csv,K_Historical_Files,Phase 9 historical compatibility report not imported by src/,YES_HISTORICAL_RECORD
+docs/phase6/scripts/*,K_Historical_Files,Historical Phase 6 audit scripts preserved for provenance,YES_HISTORICAL_RECORD
+research/source_links/sympathique-wheat/*,M_External_References,Upstream ETH SympAtique reference code not executed by PhytoQ,YES_EXTERNAL_REFERENCE

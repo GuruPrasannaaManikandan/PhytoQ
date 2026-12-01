@@ -1,0 +1,13 @@
+stage,deliverable,status,classification,notes
+Stage 1,Repository Inventory & Manifest Verification,COMPLETE,PASS,40/40 Phase 11 checksums and 8/8 Phase 7 checksums verified
+Stage 2,SQLite & Data-Integrity Attacks,COMPLETE,PARTIAL,Concurrent writes & FK pass; Windows handle cleanup & weather lock defect found
+Stage 3,Ingestion Failure Injection,COMPLETE,FAIL,Weather lock crash (P12-D1), Inf/NaN bypass (P12-D2/D3), EmptyDataError (P12-D7)
+Stage 4,Temporal Correctness & Causality,COMPLETE,PARTIAL,UTC/cutoffs/fall-back fold pass; nonexistent spring-forward DST silently accepted
+Stage 5,Calibration & QC Audit,COMPLETE,PARTIAL,9 QC checks pass; apply_calibration omits uncertainty and reference_instrument (P12-D4)
+Stage 6,Biological Ground-Truth Audit,COMPLETE,PARTIAL,Replicates/non-absence pass; upper Ct bound & pathologist sign-off needed
+Stage 7,Three-Modality Exporter Leakage Audit,COMPLETE,PASS,0.0 tensor diff and identical scalers.json under future/cutoff injection
+Stage 8,Independent Statistical Power Revalidation,COMPLETE,FAIL,Phase 11 overstated 4-block 2x2 interaction power (0.84 vs true 0.5860 +/- 0.0156)
+Stage 9,CLI & Clean-Environment Acceptance,COMPLETE,FAIL,13/15 pass; import-weather fails UNIT_MISMATCH (P12-D5) & missing camera/station cmds
+Stage 10,Regression & Reproducibility,COMPLETE,PASS,74 passed 5 xfailed 0 failed; all Track A/B outputs intact
+Stage 11,Security & Operational Readiness,COMPLETE,PARTIAL,SQL identifier allowlist missing in register_entity; offline Windows operation viable after fixes
+Stage 12,Phase 12 Deliverables & Manifest,COMPLETE,PASS,All 13 deliverables created under docs/phase12/

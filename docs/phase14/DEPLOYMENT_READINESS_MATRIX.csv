@@ -1,0 +1,12 @@
+gate,gate_name,status,evidence_on_disk,blocking_requirement
+A,Scientific design approval,NOT APPROVED,docs/phase14/FINAL_FIELD_DEPLOYMENT_PROTOCOL.md,Requires formal PI sign-off on provisional 5-block x 6x3 x 2-season baseline
+B,Statistical analysis plan approval,NOT APPROVED,docs/phase13_5/FINAL_STATISTICAL_DESIGN_RECONCILIATION.md,Requires biostatistician sign-off on mixed-model endpoints & interaction power caveats
+C,Field-site approval,NOT APPROVED,docs/phase14/FIELD_LAYOUT_AND_RANDOMIZATION_SPECIFICATION.md,Requires physical site survey GPS coordinates soil map and land MOU
+D,Plant pathology approval,NOT APPROVED,docs/phase14/QPCR_AND_BIOLOGICAL_SAMPLING_SOP.md,Requires qualified plant pathologist sign-off on inoculation & surface sterilization
+E,Molecular laboratory approval,NOT APPROVED,docs/phase14/QPCR_AND_BIOLOGICAL_SAMPLING_SOP.md,Requires accredited qPCR lab validation of primers LoD Ct cutoff & controls
+F,Hardware compatibility validation,NOT APPROVED,docs/phase14/HARDWARE_COMPATIBILITY_MATRIX.csv,Requires physical bench wiring test of SDI-12 / RS485 / I2C / analog mV nodes
+G,Sensor calibration validation,NOT APPROVED,docs/phase14/SENSOR_BENCH_VALIDATION_PROTOCOL.md,Requires physical pre-season calibration certificates & gravimetric soil curve
+H,Software integration validation,APPROVED_SOFTWARE_ONLY,tests/field_data/test_phase14_deployment.py,Verified on synthetic fixtures; physical sensor ingestion pending hardware
+I,Data governance and storage readiness,APPROVED_SOFTWARE_ONLY,src/field_data/storage/store.py,SQLite WAL/FK/SHA-256 verified; physical 4TB NAS procurement pending
+J,Personnel and funding readiness,NOT APPROVED,docs/phase14/HARDWARE_BOM.csv,Requires grant funding award vendor quotes and staffed field/lab roster
+K,Full deployment rehearsal,APPROVED_SYNTHETIC_FIXTURE,docs/phase14/DEPLOYMENT_REHEARSAL_REPORT.md,Passed 2-season x 5-block x 90-plot synthetic rehearsal in pytest tmp_path

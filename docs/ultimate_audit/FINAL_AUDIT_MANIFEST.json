@@ -1,0 +1,491 @@
+{
+  "audit": "PhytoQ Ultimate Final Master Audit",
+  "file_count": 97,
+  "files": [
+    {
+      "path": "docs/learning/01_SYSTEM_ARCHITECTURE.md",
+      "bytes": 1497,
+      "sha256": "36378e38bf0850e35f07710877fa266c634d930b7d1870afacef8e7a188e9200"
+    },
+    {
+      "path": "docs/learning/02_PYTHON_FOUNDATIONS.md",
+      "bytes": 1836,
+      "sha256": "c127d03e24bebb78f468828ed0a122ec7892441016a3d283b25f5200e35b70b8"
+    },
+    {
+      "path": "docs/learning/03_DATA_ENGINEERING.md",
+      "bytes": 1171,
+      "sha256": "bc7527ed898b42ef4bec9ebbba554814b1bc48f12653eabd505da1149260e3d3"
+    },
+    {
+      "path": "docs/learning/04_MATHEMATICS.md",
+      "bytes": 1537,
+      "sha256": "7a44740a0db8eaaf8f1a9d3252df6e481f5d018efe753811968f517f18231c41"
+    },
+    {
+      "path": "docs/learning/05_MACHINE_LEARNING.md",
+      "bytes": 858,
+      "sha256": "5a668bd26e80ffcaf9de53b26d58cfb56f53f653cf291a06892e6276ce6b1e05"
+    },
+    {
+      "path": "docs/learning/06_DEEP_LEARNING.md",
+      "bytes": 878,
+      "sha256": "a312227a79cad135fe9c9f1fe7f012a96289ead87db2063552e51ed0406a00be"
+    },
+    {
+      "path": "docs/learning/07_MULTIMODAL_LEARNING.md",
+      "bytes": 1122,
+      "sha256": "d04e0c97b21e4967e94075721291af5a8f269bb3b4774fa141ddf9c470a85d25"
+    },
+    {
+      "path": "docs/learning/08_QUANTUM_MACHINE_LEARNING.md",
+      "bytes": 1256,
+      "sha256": "0b16f871aeff271e9bb959e5cf1750f2f0b01f573e12b40e66efad2d991febdf"
+    },
+    {
+      "path": "docs/learning/09_STATISTICS_AND_EVALUATION.md",
+      "bytes": 1152,
+      "sha256": "5219c51dc5ec721b08e74511cba4e74475dfd249f5e9271c38ba924548302182"
+    },
+    {
+      "path": "docs/learning/10_COMPLETE_CODEBASE_WALKTHROUGH.md",
+      "bytes": 1920,
+      "sha256": "c2b7e5410d6900ff4bd54d5287bac5fe1ed977cc548ebe4ba87cde0b21f8b8df"
+    },
+    {
+      "path": "docs/learning/11_EXPERIMENTS_EXPLAINED.md",
+      "bytes": 1102,
+      "sha256": "3091b0a60b404b772b201b191f4ad40b17ba3a49a1ddb7e462a4f895ad5cd37a"
+    },
+    {
+      "path": "docs/learning/12_RESEARCH_PAPER_EXPLAINED.md",
+      "bytes": 891,
+      "sha256": "ac61e1611862b505d6464fdb4e7c1955937bf4010b0b521ff59ca3556a71776e"
+    },
+    {
+      "path": "docs/learning/13_REPRODUCE_PHYTOQ.md",
+      "bytes": 961,
+      "sha256": "df9681f138300e0b1e4315fc57ef3fb58f285a2d06a2230d7c0b9ddf73cd639a"
+    },
+    {
+      "path": "docs/learning/14_PRACTICAL_EXERCISES.md",
+      "bytes": 1274,
+      "sha256": "38bcf0b104adf04b28ce35852d5729a31de8ab6dd94101f41f526b7ebb8d137f"
+    },
+    {
+      "path": "docs/learning/15_COMPLETE_GLOSSARY.md",
+      "bytes": 1208,
+      "sha256": "6286b8d682a131a152eec02522016f76309e16b2f9d055e732d00607273df0ef"
+    },
+    {
+      "path": "docs/learning/16_PROJECT_MASTERY_ROADMAP.md",
+      "bytes": 906,
+      "sha256": "d2e3bfec06b30b5e1ea754b50e00e5637ef5c304627843c2be195de907b0ea31"
+    },
+    {
+      "path": "docs/PHYTOQ_COMPLETE_LEARNING_GUIDE.md",
+      "bytes": 2823,
+      "sha256": "06eaa2c72fa286d2f3f9f5f49361f3ee506d6fa6542a0cf7169037e1c92da51d"
+    },
+    {
+      "path": "docs/ultimate_audit/CODE_AUDIT/CODE_AUDIT_INDEX.csv",
+      "bytes": 23603,
+      "sha256": "f34ccf4d2842c0850b8a2492bbcc07e8101a15018625a212b6fd210a0043baac"
+    },
+    {
+      "path": "docs/ultimate_audit/CODE_AUDIT/CODE_DEFECT_REGISTER.csv",
+      "bytes": 633,
+      "sha256": "48321823e7a0cb9aae08d5bbfb67ac3f3a6f5209c9628e553c8cdf56fcf2eafd"
+    },
+    {
+      "path": "docs/ultimate_audit/CODE_AUDIT/CODE_QUALITY_SUMMARY.md",
+      "bytes": 902,
+      "sha256": "36e4575b994f98085f579691030f3cd1e9e2236d6f91419c171e80f9c8ed6c89"
+    },
+    {
+      "path": "docs/ultimate_audit/CODE_AUDIT/DEAD_CODE_AND_UNUSED_FILES.csv",
+      "bytes": 452,
+      "sha256": "a0e3388b72954b3fc96121758faec0b3b8f038d8b9ace24ae38c1d5dd3c2fe2a"
+    },
+    {
+      "path": "docs/ultimate_audit/CODE_AUDIT/DEPENDENCY_GRAPH.md",
+      "bytes": 1242,
+      "sha256": "5a5797b5f561ed91baa589c7e565e5c26d321494b6fb525e2920efdc13402a31"
+    },
+    {
+      "path": "docs/ultimate_audit/CODE_AUDIT/FUNCTION_AND_CLASS_CATALOG.csv",
+      "bytes": 60993,
+      "sha256": "f27834b26f9a630765bc4fce2047035b8826911ef5eceeba28b75006358cbff8"
+    },
+    {
+      "path": "docs/ultimate_audit/DATA_AUDIT/COHORT_RECONSTRUCTION.csv",
+      "bytes": 618,
+      "sha256": "397a3f3c40c86a18607e760a6006482f9f1218905905d2b6ef12e9be40f4e244"
+    },
+    {
+      "path": "docs/ultimate_audit/DATA_AUDIT/DATA_AUDIT_SUMMARY.md",
+      "bytes": 348,
+      "sha256": "5a57ed4d0c781ff62248dbac36692dad3e8f44e0cec513fc54e5658de65daffb"
+    },
+    {
+      "path": "docs/ultimate_audit/DATA_AUDIT/DATA_QUALITY_REPORT.md",
+      "bytes": 677,
+      "sha256": "873a2252ced0763357a97b2f9447e8c5ff44fd0edd7af034dfa000493222187b"
+    },
+    {
+      "path": "docs/ultimate_audit/DATA_AUDIT/DATASET_INVENTORY.csv",
+      "bytes": 984,
+      "sha256": "0e9eacd1ad832044537558e0b78ceb3f3d00b018fccafc5bd04cf93d8af91f7c"
+    },
+    {
+      "path": "docs/ultimate_audit/DATA_AUDIT/DATASET_PROVENANCE_REPORT.md",
+      "bytes": 641,
+      "sha256": "91c0a5992e856fcd59531ab267cbfba10641c32ff7128854b19b0e3d1914bb62"
+    },
+    {
+      "path": "docs/ultimate_audit/DATA_AUDIT/IMAGE_AND_MASK_AUDIT.md",
+      "bytes": 430,
+      "sha256": "2244102837a4db3eccc8b2be8bd73edaba2114db883319e0264cfbba1a2c9553"
+    },
+    {
+      "path": "docs/ultimate_audit/DATA_AUDIT/MASK_SEMANTICS_REPORT.md",
+      "bytes": 581,
+      "sha256": "4d1ed2bf99a54ebf68a6fe1e9475b8cef759e1e2c8cdea91d0ae552bc43ca125"
+    },
+    {
+      "path": "docs/ultimate_audit/DATA_AUDIT/PREPROCESSING_PIPELINE_AUDIT.md",
+      "bytes": 662,
+      "sha256": "61bf1e7d7460c91fdaf02f20d2c68943d5dfd2c4df65a748263034b7076c25fa"
+    },
+    {
+      "path": "docs/ultimate_audit/DATA_AUDIT/SPLIT_INTEGRITY_REPORT.md",
+      "bytes": 343,
+      "sha256": "de985fc6f6e77aa9d553946f855d4931adfbcd67ee234e34fddf4f01a3b63db7"
+    },
+    {
+      "path": "docs/ultimate_audit/DATA_AUDIT/TEMPORAL_LEAKAGE_REPORT.md",
+      "bytes": 761,
+      "sha256": "93bc3e3c4cb92d8063da70c1e6c38df430cd465b023174804c056071a7ae8765"
+    },
+    {
+      "path": "docs/ultimate_audit/DATA_AUDIT/WEATHER_ALIGNMENT_AUDIT.md",
+      "bytes": 626,
+      "sha256": "6f1fdd20a1276caf29ff3ec1727552b83fd42caa4a7ee5e26e205308eaf18a60"
+    },
+    {
+      "path": "docs/ultimate_audit/DEFECT_REMEDIATION_REPORT.md",
+      "bytes": 1067,
+      "sha256": "a76f632fb656e02d98140da58273a88a33d9c7d9dd7d6ee48b489b763b17b272"
+    },
+    {
+      "path": "docs/ultimate_audit/EXECUTION_AUDIT/CLI_VERIFICATION.csv",
+      "bytes": 632,
+      "sha256": "994908784fc78dbe2b40d6ba58f540705245fa6ac6f9864711075ef34f30ed88"
+    },
+    {
+      "path": "docs/ultimate_audit/EXECUTION_AUDIT/END_TO_END_EXECUTION_REPORT.md",
+      "bytes": 494,
+      "sha256": "da3f808e8a6756723f4d33c3ffeb053197929f89871f8c2dd34a6a303dc0b76e"
+    },
+    {
+      "path": "docs/ultimate_audit/EXECUTION_AUDIT/ENVIRONMENT_AUDIT.md",
+      "bytes": 385,
+      "sha256": "3bcb91cb90028b5a48e68a2618e3c4bbfb5f7a255d53b7d88060189da043dece"
+    },
+    {
+      "path": "docs/ultimate_audit/EXECUTION_AUDIT/EXECUTION_AUDIT_SUMMARY.md",
+      "bytes": 303,
+      "sha256": "7f876057c08a5efd728d813fcdc96554a433a871d714180856968f5ae97840cc"
+    },
+    {
+      "path": "docs/ultimate_audit/EXECUTION_AUDIT/FAILURE_INJECTION_REPORT.md",
+      "bytes": 685,
+      "sha256": "491d78b738f99c5e623807cb6123828349c43b26e458306db97999b1e0642ddc"
+    },
+    {
+      "path": "docs/ultimate_audit/EXECUTION_AUDIT/PERFORMANCE_AND_RESOURCE_REPORT.md",
+      "bytes": 528,
+      "sha256": "7cb23b322ef3039c5b1393b06a27aabde309aec5b2062f25e4bb41bdd727ceb1"
+    },
+    {
+      "path": "docs/ultimate_audit/EXECUTION_AUDIT/REGRESSION_TEST_REPORT.md",
+      "bytes": 711,
+      "sha256": "4b5cf7c5d3142a11de689f7d15abe606403b8f8a7c30e22b4fd6938b59d673bd"
+    },
+    {
+      "path": "docs/ultimate_audit/EXPERIMENT_AUDIT/ABLATION_AUDIT.md",
+      "bytes": 515,
+      "sha256": "7d6926949d0f1e7bdeb70b22c7316977eb3eec9c73296df4bd32df675914c759"
+    },
+    {
+      "path": "docs/ultimate_audit/EXPERIMENT_AUDIT/CROSS_YEAR_AUDIT.md",
+      "bytes": 630,
+      "sha256": "7e2f069dbe0da929597b6fd1b7f2e11e97d26ae3186754bfd4938e5569cb3217"
+    },
+    {
+      "path": "docs/ultimate_audit/EXPERIMENT_AUDIT/EXPERIMENT_AUDIT_SUMMARY.md",
+      "bytes": 383,
+      "sha256": "2407313db97fdd2675f20c77e0385bcbed19bec902a570f0601d7af29eef9edc"
+    },
+    {
+      "path": "docs/ultimate_audit/EXPERIMENT_AUDIT/EXPERIMENT_MASTER_INVENTORY.csv",
+      "bytes": 1299,
+      "sha256": "9a669e15727668a7964d23929ecfefbb1ef65f8c4d2adefa8d3aed0c81f3b73e"
+    },
+    {
+      "path": "docs/ultimate_audit/EXPERIMENT_AUDIT/EXPERIMENT_PROVENANCE_AUDIT.csv",
+      "bytes": 4448,
+      "sha256": "8527cf6b6ec90ec3c79810822ea572fda1e1cf81aed111beb41d7f90b9b47932"
+    },
+    {
+      "path": "docs/ultimate_audit/EXPERIMENT_AUDIT/FORECAST_HORIZON_AUDIT.md",
+      "bytes": 584,
+      "sha256": "e0514a96c33ff2f45451c0a01375b6d2aca3b22aa43ade3dc7570ed88a8380a7"
+    },
+    {
+      "path": "docs/ultimate_audit/EXPERIMENT_AUDIT/METRIC_RECOMPUTATION_REPORT.md",
+      "bytes": 1010,
+      "sha256": "ef49c8feac2ae1d6459d791b1886dfa6f2c5292d5641aeb00a123071d39ba628"
+    },
+    {
+      "path": "docs/ultimate_audit/EXPERIMENT_AUDIT/QUANTUM_CLASSICAL_COMPARISON.md",
+      "bytes": 837,
+      "sha256": "ab6e7be4e37fb2628a144a149d46f5792b14cddc5bd8bced6564c5e8c687ff58"
+    },
+    {
+      "path": "docs/ultimate_audit/EXPERIMENT_AUDIT/RAW_PREDICTION_VERIFICATION.csv",
+      "bytes": 6080,
+      "sha256": "8b4d7c735204bb373d67f5bc28d50a515749bdc3e8d6460c00ab42d1df64488d"
+    },
+    {
+      "path": "docs/ultimate_audit/EXPERIMENT_AUDIT/ROBUSTNESS_AUDIT.md",
+      "bytes": 422,
+      "sha256": "4a29ac9ac779bc278990d6d724207ba98cd45d0a43eac78daabc0c416fb2e7f1"
+    },
+    {
+      "path": "docs/ultimate_audit/EXPERIMENT_AUDIT/STATISTICAL_VALIDITY_REPORT.md",
+      "bytes": 671,
+      "sha256": "dd44c454d24c1de49b090ab8d91614b04c83af79d818445c6ef36b29f6c875ee"
+    },
+    {
+      "path": "docs/ultimate_audit/FINAL_PROJECT_ACCEPTANCE_REPORT.md",
+      "bytes": 1875,
+      "sha256": "89f14b6c308dafcb45a5ea18519997b671e1a8d7bb12943357e62cbf3151ee3a"
+    },
+    {
+      "path": "docs/ultimate_audit/FINAL_REPRODUCIBILITY_REPORT.md",
+      "bytes": 799,
+      "sha256": "f67f79998043788c548505855d6b4f479fb291e8c4e1ff9b3f66d0901430f80b"
+    },
+    {
+      "path": "docs/ultimate_audit/MASTER_DEFECT_REGISTER.csv",
+      "bytes": 1544,
+      "sha256": "da30d31d69854e09eb9834809c0a214cf107952811f2f3fe0d2ae5482d93aa92"
+    },
+    {
+      "path": "docs/ultimate_audit/MODEL_AUDIT/GRADIENT_AND_DIFFERENTIABILITY_AUDIT.md",
+      "bytes": 459,
+      "sha256": "df7e168d423b4bd0c8b73004a9b485e230586967f94abfc21d1d9ac6188f4411"
+    },
+    {
+      "path": "docs/ultimate_audit/MODEL_AUDIT/INFERENCE_PIPELINE_AUDIT.md",
+      "bytes": 494,
+      "sha256": "c6df8237a6d748efabcd8c967770a0cb8b4639a80203b5c0e0588ede3cd4ad40"
+    },
+    {
+      "path": "docs/ultimate_audit/MODEL_AUDIT/MODEL_ARCHITECTURE_CATALOG.md",
+      "bytes": 1084,
+      "sha256": "f565e1e536da517b4d73de5c044110cc364dfdd4d214a4f10e2afeb91e5a086a"
+    },
+    {
+      "path": "docs/ultimate_audit/MODEL_AUDIT/MODEL_AUDIT_SUMMARY.md",
+      "bytes": 477,
+      "sha256": "45b63b139a9440b901eff6efdb6f35f3c07939b6cebc713150bcef984821162c"
+    },
+    {
+      "path": "docs/ultimate_audit/MODEL_AUDIT/MODEL_CHECKPOINT_AUDIT.csv",
+      "bytes": 227,
+      "sha256": "d4cc3dd155dde5825336bb7e0d7203afbd62449f5ceb957804d4edb7c3b915c8"
+    },
+    {
+      "path": "docs/ultimate_audit/MODEL_AUDIT/MODEL_INVENTORY.csv",
+      "bytes": 1449,
+      "sha256": "b4c332403de32b8fa92cb2553dce8990c5a30645fed3cbc79d5fa54f57c7e383"
+    },
+    {
+      "path": "docs/ultimate_audit/MODEL_AUDIT/MULTIMODAL_FUSION_AUDIT.md",
+      "bytes": 617,
+      "sha256": "33b01b9f6d1029e43c62af3dab164b61c038a14152ca3f4adb0f1405f58e12ea"
+    },
+    {
+      "path": "docs/ultimate_audit/MODEL_AUDIT/QUANTUM_CIRCUIT_AUDIT.md",
+      "bytes": 1103,
+      "sha256": "8740a4b97ff70c70c4fa11f55d13efba221a35da0e7801f8b9a7fb55c5f6ee36"
+    },
+    {
+      "path": "docs/ultimate_audit/MODEL_AUDIT/TENSOR_SHAPE_AUDIT.md",
+      "bytes": 703,
+      "sha256": "e512554b536f9ec4b23d9aa8a526ae1d94f74f36c781df60154b4d9fdb6f2d1e"
+    },
+    {
+      "path": "docs/ultimate_audit/MODEL_AUDIT/TRAINING_PIPELINE_AUDIT.md",
+      "bytes": 556,
+      "sha256": "971841820fc5c8bdd1f028e89dd17bd62c8765a3f603405225ad1e5466cb8208"
+    },
+    {
+      "path": "docs/ultimate_audit/PHYTOQ_COMPLETE_MASTER_TECHNICAL_REPORT.md",
+      "bytes": 7140,
+      "sha256": "aec89e8d9ee6055fea2f1c60493ade9e6108b4dffdd957dfeff6544327b8a256"
+    },
+    {
+      "path": "docs/ultimate_audit/PUBLICATION_AUDIT/FIGURE_TABLE_VERIFICATION.csv",
+      "bytes": 2362,
+      "sha256": "ead67b61041d3ffb606207dd3c300d80bb7eceb9968ea33408a5c38b7a6284bf"
+    },
+    {
+      "path": "docs/ultimate_audit/PUBLICATION_AUDIT/FINAL_MANUSCRIPT_AUDIT.md",
+      "bytes": 728,
+      "sha256": "9fac72c0e7aa6432598f276b570d615609508b29599fcd57c0ee01fe7791adb5"
+    },
+    {
+      "path": "docs/ultimate_audit/PUBLICATION_AUDIT/FINAL_METADATA_CHECKLIST.md",
+      "bytes": 513,
+      "sha256": "e5d6df891cfe5861a17d4a1eb5dbc74c6ff7e32563a9c9a80f1b3b9d8b075b50"
+    },
+    {
+      "path": "docs/ultimate_audit/PUBLICATION_AUDIT/PDF_DOCX_CONSISTENCY_REPORT.md",
+      "bytes": 395,
+      "sha256": "f276a4495a724df24fccdb4cfd271543fcfe6f5755475314bec7049229144a96"
+    },
+    {
+      "path": "docs/ultimate_audit/PUBLICATION_AUDIT/PUBLICATION_READINESS_DECISION.md",
+      "bytes": 301,
+      "sha256": "ee33e690dee18aafaab047078dae310defe8d060a42b89f5faed41ea3dc439b7"
+    },
+    {
+      "path": "docs/ultimate_audit/PUBLICATION_AUDIT/REFERENCE_VERIFICATION.csv",
+      "bytes": 1844,
+      "sha256": "905a126abde34b1db5428cbcedbd8b9ccba4ca8bb9ca0cd15fdd9b8049d8f78a"
+    },
+    {
+      "path": "docs/ultimate_audit/PUBLICATION_AUDIT/SCIENTIFIC_CLAIM_VERIFICATION.md",
+      "bytes": 635,
+      "sha256": "dc7b87c60b21d5c14dab1e06010225005e8f5867be7afca4c47ef0b8094fa54a"
+    },
+    {
+      "path": "docs/ultimate_audit/REPOSITORY_COMPLETE_INVENTORY.csv",
+      "bytes": 3363969,
+      "sha256": "b9b61e9c90eb46f85159d87b340629f73d724665c039c839942564823ee6c4ea"
+    },
+    {
+      "path": "docs/ultimate_audit/REPOSITORY_STRUCTURE_EXPLAINED.md",
+      "bytes": 3525,
+      "sha256": "368a4ede5d1b62bf07dd3e7d68c2f973610b02b412344a92bada4c9fcaec4f7b"
+    },
+    {
+      "path": "paper/AUTHOR_CHECKLIST.md",
+      "bytes": 627,
+      "sha256": "d4a080208e1ee161a986587bbfb5938210f88dd03208fd0bd0695f4892fcb7ba"
+    },
+    {
+      "path": "paper/COVER_LETTER.md",
+      "bytes": 1032,
+      "sha256": "164e8e6c4bbb2181a281d5a2f0d336d6cb3d22264f001b86642c8417c0f3bdbf"
+    },
+    {
+      "path": "paper/FIGURES/fig01_architecture_overview.png",
+      "bytes": 109583,
+      "sha256": "63d3836193b59f5a6c902d7999e4b54ee977ee1d3296e4f9795401ba3caed26a"
+    },
+    {
+      "path": "paper/FIGURES/fig02_model_benchmark_horizons.png",
+      "bytes": 104906,
+      "sha256": "e5c4393f116dd98b9743384536f0d1705de94736717427d763c1c3a2bb558071"
+    },
+    {
+      "path": "paper/FIGURES/fig03_quantum_vs_classical_comparison.png",
+      "bytes": 124202,
+      "sha256": "7826297c63080c48c6574672dff5a5f29fa4ea3efd54257067a3435116d5a5e6"
+    },
+    {
+      "path": "paper/FIGURES/fig04_cross_year_and_modality_drop.png",
+      "bytes": 99139,
+      "sha256": "d669e4905c376ce2083bc4d4bbc9dc239a647da2fe1355b15fad74c485ad3b62"
+    },
+    {
+      "path": "paper/FIGURES/fig05_interpretability_audit.png",
+      "bytes": 91002,
+      "sha256": "d0d74cbdcef5a95f63fd0d8a1b2ce081df5808b8d5fa4a872772ee8aac19e379"
+    },
+    {
+      "path": "paper/FINAL_PUBLICATION_PACKAGE_MANIFEST.json",
+      "bytes": 3697,
+      "sha256": "81b5bdce04a7c24b15d0dc80bd2a60f003775a52f257793f4753d99833a53ff1"
+    },
+    {
+      "path": "paper/PHYTOQ_MANUSCRIPT.docx",
+      "bytes": 475673,
+      "sha256": "b76703dc83613ef1c59189930b9327a3df4ea57f9e7bfd32f9be336598cd3631"
+    },
+    {
+      "path": "paper/PHYTOQ_MANUSCRIPT.md",
+      "bytes": 21357,
+      "sha256": "6ee14b38f25cae67749502b9de24e026012bd405222a7020b15e4993e078a98e"
+    },
+    {
+      "path": "paper/PHYTOQ_MANUSCRIPT.pdf",
+      "bytes": 756858,
+      "sha256": "c34ba966f2a4a27e3ea2d359458a7cf051c1043d2208df2aa9943f6b7122b8f9"
+    },
+    {
+      "path": "paper/REFERENCES.bib",
+      "bytes": 4428,
+      "sha256": "a6013c83b9bf81d869c2d7ce1a1ec4343e8112d82f469b16b9743a3d81fb8883"
+    },
+    {
+      "path": "paper/REPRODUCIBILITY_GUIDE.md",
+      "bytes": 380,
+      "sha256": "8511d42bcaaa1f3967cc6525728064558f4f2b91b38b135bc4adbbdc3cd82b3e"
+    },
+    {
+      "path": "paper/SUPPLEMENTARY_MATERIAL.md",
+      "bytes": 3749,
+      "sha256": "2856c4f307ecf26c9967b51cb908a204bd54bb4196a07d734ca88b3f6c3e850b"
+    },
+    {
+      "path": "paper/TABLES/table01_main_results_summary.csv",
+      "bytes": 4433,
+      "sha256": "997f032356db1c3fc43f55b8188f83dd4c10aade7c5a38ddb8d31a6b19dfa9fa"
+    },
+    {
+      "path": "paper/TABLES/table02_classical_baselines.csv",
+      "bytes": 22026,
+      "sha256": "4c9417b378d74d333063075a138f77a009ff876e0032962a871e8407cf7a18c5"
+    },
+    {
+      "path": "paper/TABLES/table03_qml_paired_comparisons.csv",
+      "bytes": 3046,
+      "sha256": "04a7c4e608f28ceaf1fbe8a0feb1f835ff5aa371cd9cb67a3b8b85f427625e11"
+    },
+    {
+      "path": "paper/TABLES/table04_modality_drop_ablations.csv",
+      "bytes": 14117,
+      "sha256": "bd2c581fe0cc7f176fdc4baa4c07867de092b714e96b0765a6e0b844b7d0aadb"
+    },
+    {
+      "path": "paper/TABLES/table05_cross_year_generalization.csv",
+      "bytes": 11552,
+      "sha256": "ea32ecef34a7f87a23966e40a5e67510e5cfbe2c5b85de1e6846356053a8eea0"
+    },
+    {
+      "path": "paper/TABLES/table06_zenodo_external_oof.csv",
+      "bytes": 3067,
+      "sha256": "c4e2f40294c6f087bdf65e3d1cfbfe52ae830dcb0d10bc3c94c93f79f25a7d32"
+    },
+    {
+      "path": "paper/TABLES/table07_strict_cohort_cv.csv",
+      "bytes": 20338,
+      "sha256": "83b28c265e08ef75d71c3352db92afccbb84d16995082531223d2ed2e2344b19"
+    }
+  ]
+}

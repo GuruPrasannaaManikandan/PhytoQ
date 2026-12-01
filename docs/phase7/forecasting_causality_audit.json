@@ -1,0 +1,28 @@
+{
+  "H3": {
+    "n_pos": 596,
+    "n_neg": 1018,
+    "n_censored": 14,
+    "censoring_errors": 0,
+    "min_days_until_lesion_pos": 0.000694,
+    "max_days_until_lesion_pos": 2.999167
+  },
+  "H5": {
+    "n_pos": 998,
+    "n_neg": 609,
+    "n_censored": 21,
+    "censoring_errors": 0,
+    "min_days_until_lesion_pos": 0.000694,
+    "max_days_until_lesion_pos": 4.991748
+  },
+  "H7": {
+    "n_pos": 1224,
+    "n_neg": 378,
+    "n_censored": 26,
+    "censoring_errors": 0,
+    "min_days_until_lesion_pos": 0.000694,
+    "max_days_until_lesion_pos": 6.998576
+  },
+  "n_lesion_at_t0_gt0": 0,
+  "t0_ge_first_lesion_errors": 0
+}

@@ -1,0 +1,13 @@
+artifact_id,artifact_path,source_data_path,script_path,sample_count,verification_status
+fig01,paper/FIGURES/fig01_architecture_overview.png,src/pipeline.py; src/models/quantum_layers.py,scripts/generate_phase17_artifacts.py,1628,VERIFIED_SOFTWARE_ONLY
+fig02,paper/FIGURES/fig02_model_benchmark_horizons.png,runs/final_phase16/deep_learning/deep_quantum_primary_s0_test.csv,scripts/generate_phase17_artifacts.py,238/236/234,VERIFIED_WITH_PREVALENCE
+fig03,paper/FIGURES/fig03_quantum_vs_classical_comparison.png,runs/final_phase16/quantum_classical/qml_paired_comparisons.csv,scripts/generate_phase17_artifacts.py,238,VERIFIED_NO_EQUIVALENCE_CLAIM
+fig04,paper/FIGURES/fig04_cross_year_and_modality_drop.png,runs/final_phase16/cross_year_validation/year_gen_s0_test.csv; runs/final_phase16/multimodal_fusion/modality_drop_ablations.csv,scripts/generate_phase17_artifacts.py,685; 68,VERIFIED_GROUPED_BARS_FIXED
+fig05,paper/FIGURES/fig05_interpretability_audit.png,data/processed/phase5/results/p5_int01_gradcam_cohort_stats.csv; data/processed/phase5/results/p5_int01_attention_diagnostics.csv,scripts/generate_phase17_artifacts.py,71,VERIFIED
+table01,paper/TABLES/table01_main_results_summary.csv,docs/phase16/FINAL_RESULTS_TABLES.csv,scripts/generate_phase17_artifacts.py,51 rows,VERIFIED_RAW_PARITY
+table02,paper/TABLES/table02_classical_baselines.csv,runs/final_phase16/baselines/tabular_primary_s0_test.csv,scripts/generate_phase17_artifacts.py,57 rows,VERIFIED
+table03,paper/TABLES/table03_qml_paired_comparisons.csv,runs/final_phase16/quantum_classical/qml_paired_comparisons.csv,scripts/generate_phase17_artifacts.py,12 rows (+Holm/BH),VERIFIED_MULTIPLICITY_ADDED
+table04,paper/TABLES/table04_modality_drop_ablations.csv,runs/final_phase16/multimodal_fusion/modality_drop_ablations.csv,scripts/generate_phase17_artifacts.py,72 rows,VERIFIED
+table05,paper/TABLES/table05_cross_year_generalization.csv,runs/final_phase16/cross_year_validation/year_gen_s0_test.csv,scripts/generate_phase17_artifacts.py,30 rows,VERIFIED
+table06,paper/TABLES/table06_zenodo_external_oof.csv,runs/final_phase16/cross_year_validation/zenodo_external_oof.csv,scripts/generate_phase17_artifacts.py,14 rows,VERIFIED
+table07,paper/TABLES/table07_strict_cohort_cv.csv,runs/final_phase16/horizon_experiments/strict_cv_h3_h5_h7.csv,scripts/generate_phase17_artifacts.py,104 rows,VERIFIED

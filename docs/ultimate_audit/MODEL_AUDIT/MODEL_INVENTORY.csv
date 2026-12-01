@@ -1,0 +1,12 @@
+model_id,class_or_estimator,family,source_file,params_sample,output_shape,verification_status
+E0_dummy,DummyClassifier,Classical Baseline,src/models/classical_tabular.py,0,prob (N,),VERIFIED
+E1_E4_logreg,LogisticRegression,Classical Linear,src/models/classical_tabular.py,tabular dim,prob (N,),VERIFIED
+E1_E4_rf,RandomForestClassifier,Classical Ensemble,src/models/classical_tabular.py,200 trees,prob (N,),VERIFIED
+E1_E4_lgbm,LGBMClassifier,Classical GBDT,src/models/classical_tabular.py,GBDT,prob (N,),VERIFIED
+E1_weather_gru,WeatherOnlyNet,Deep Temporal,src/models/deep_models.py,26978,"(B,)",VERIFIED_FORWARD_BACKWARD
+E2_rgb_resnet,RGBPrecomputedNet,Deep Vision Sequence,src/models/deep_models.py,58306,"(B,)",VERIFIED_FORWARD_BACKWARD
+E2_rgb_lightcnn,RGBEndToEndCNNNet,Deep E2E CNN,src/models/deep_models.py,61697,"(B,)",VERIFIED_FORWARD_BACKWARD
+E4_concat,MultimodalConcatNet,Multimodal Concat,src/models/deep_models.py,71971,"(B,)",VERIFIED_FORWARD_BACKWARD
+E5_matched_cattn_4d,MultimodalTokenAttentionNet(use_quantum=False),Classical Attention,src/models/deep_models.py,68507,"(B,), (B,4,4)",VERIFIED_FORWARD_BACKWARD
+E6_quantum_attn_4q,MultimodalTokenAttentionNet(use_quantum=True),Hybrid Quantum Attention,src/models/deep_models.py,68475,"(B,), (B,4,4)",VERIFIED_FORWARD_BACKWARD
+TrackB_QAttn_4q,TrackBSequenceAttentionNet(use_quantum=True),Track B Quantum Attention,src/models/deep_models.py,4341,"(B,), (B,4,4)",VERIFIED_FORWARD_BACKWARD

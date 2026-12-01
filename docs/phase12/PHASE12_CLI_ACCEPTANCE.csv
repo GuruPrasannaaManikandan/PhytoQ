@@ -1,0 +1,17 @@
+subcommand,tested_from_clean_dir,relative_paths_ok,exit_code_ok,status,notes
+--help,yes,yes,yes,PASS,Displays all 15 subcommands
+init-season,yes,yes,yes,PASS,Creates project and season in relative store_dir
+register-field,yes,yes,yes,PASS,Registers field with IANA timezone
+register-plot,yes,yes,yes,PASS,Registers block cultivar treatment and plot
+register-leaf,yes,yes,yes,PASS,Registers plant and focal leaf
+register-sensor,yes,yes,yes,PASS,Registers sensor hardware
+register-deployment,yes,yes,yes,PASS,Links sensor to plot/block
+import-rgb,yes,yes,yes,PARTIAL,Works with --base-dir once camera exists; no CLI register-camera subcommand
+import-weather,yes,yes,yes,FAIL,Omitted variable_units causes UNIT_MISMATCH rejecting canonical air_temp; no register-weather-station subcommand (P12-D5)
+import-iot,yes,yes,yes,PASS,Ingests canonical JSON measurements
+import-biology,yes,yes,yes,PASS,Ingests biological_sample and qpcr_assay replicates
+validate,yes,yes,yes,PASS,Runs recover_interrupted_ingestions and PRAGMA foreign_key_check
+qc,yes,yes,yes,PASS,Executes 9 non-destructive QC checks
+report,yes,yes,yes,PASS,Writes dashboard_plot_completeness.csv dashboard_summary.json dashboard_report.html
+export,yes,yes,yes,PASS,Exports samples.csv sequences_raw.npz scalers.json export_manifest.json
+manifest,yes,yes,yes,PASS,Writes table_counts and db_sha256 manifest JSON

@@ -1,0 +1,18 @@
+stage,target,test_case,expected_behavior,observed_behavior,status,defect_id
+Stage 2,FieldDataStore,Concurrent multi-thread IoT writes (6-8 threads),No SQLite lock errors,0 errors across 6-8 concurrent threads,PASS,
+Stage 2,FieldDataStore,Foreign key violation (orphan plot),Raises IntegrityError,Raises sqlite3.IntegrityError,PASS,
+Stage 2,FieldDataStore,Interrupted batch recovery,Marks IN_PROGRESS as INTERRUPTED,Returned count=1 and updated status,PASS,
+Stage 2,FieldDataStore,Directory cleanup after DB use on Windows,Clean handle release,WinError 32 if connections not explicitly closed,WARN,P12-D7
+Stage 3,RGB Adapter,Unsupported format (BMP) and zero-byte file,Reject both without mutating source,inserted=0 rejected=2 and SHA-256 unchanged,PASS,
+Stage 3,Weather CSV Adapter,Partial invalid batch (valid row then BAD_TS),Insert valid row and reject bad row,OperationalError database is locked,FAIL,P12-D1
+Stage 3,Weather CSV Adapter,Empty 0-byte CSV file,Graceful rejection and FAILED ingestion status,Unhandled pandas.errors.EmptyDataError,FAIL,P12-D7
+Stage 3,Weather CSV Adapter,float('inf') cell in CSV,Reject or mark INVALID,Inserted as OBSERVED with value=inf,FAIL,P12-D2
+Stage 3,IoT Adapter,float('nan') raw_value,Mark MISSING or reject,Stored NULL with observation_state=OBSERVED,FAIL,P12-D3
+Stage 3,IoT Adapter,float('inf') raw_value,Reject non-finite reading,Inserted as OBSERVED with value=inf,FAIL,P12-D2
+Stage 4,Temporal Sync,Nonexistent spring-forward DST (2027-03-28 02:30),Raise or flag nonexistent local time,Silently converted to 2027-03-28T01:30:00Z,WARN,
+Stage 4,Temporal Sync,Ambiguous fall-back DST fold=0 vs fold=1,Distinguish UTC offsets,00:30:00Z vs 01:30:00Z,PASS,
+Stage 5,Calibration,Uncertainty & reference preservation in apply_calibration,Return uncertainty and reference_instrument,Omitted from return dict,FAIL,P12-D4
+Stage 6,Biology qPCR,Single negative sample vs plot absence,Return NEGATIVE_SINGLE_SAMPLE,Returns NEGATIVE_SINGLE_SAMPLE,PASS,
+Stage 6,Biology qPCR,High Ct=42.0 with detection_status=POSITIVE,Enforce LoD Ct cutoff or flag,Accepted as POSITIVE without Ct upper bound,WARN,
+Stage 7,3-Modality Exporter,Inject t>=t0 IoT & weather + perturb future,0.0 diff in tensors and identical scalers.json,max diff=0.0 and scalers identical,PASS,
+Stage 9,CLI,import-weather with canonical air_temp column,Insert canonical variable,Rejected 1 with UNIT_MISMATCH (no variable_units passed),FAIL,P12-D5

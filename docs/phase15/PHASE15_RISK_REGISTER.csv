@@ -1,0 +1,6 @@
+risk_id,severity,category,description,mitigation,status
+P15-R1,HIGH,Hardware,Physical SDI-12 / RS485 / I2C / Analog mV sensor wiring not yet bench-tested,Execute SENSOR_BENCH_VALIDATION_PROTOCOL.md on pilot hardware,OPEN_EXTERNAL
+P15-R2,HIGH,Domain Governance,Wet-lab qPCR Ct cutoffs and surface-sterilization SOP await pathologist & lab approval,Record sign-off via cli.py record-approval before field start,OPEN_EXTERNAL
+P15-R3,HIGH,Statistical Design,Provisional 5-block design requires PI & biostatistician formal approval,Review FACTORIAL_POWER_RESULTS.csv and lock sign-off,OPEN_EXTERNAL
+P15-R4,MEDIUM,Operations,Site MOU GPS survey and inoculation permits pending,Complete site survey and regulatory permits pre-sowing,OPEN_EXTERNAL
+P15-R5,MEDIUM,Procurement,90-plot BOM funding and vendor quotes pending,Obtain formal vendor quotes and stage NAS storage,OPEN_EXTERNAL

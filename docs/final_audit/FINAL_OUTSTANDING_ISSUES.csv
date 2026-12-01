@@ -1,0 +1,4 @@
+issue_id,severity,category,description,resolution_status
+ISS-01,MINOR,Metadata,Author names/affiliations/email/funding/COI placeholders in PHYTOQ_MANUSCRIPT.md and COVER_LETTER.md require user insertion before journal submission,OPEN_MANUAL_METADATA
+ISS-02,MINOR,Historical,reports/dataset_compatibility_matrix.csv line 24 has 20 fields vs 19 header fields (historical Phase 9 file preserved untouched),LOGGED_PRESERVED
+ISS-03,INFO,TestWarning,1 PyTorch UserWarning in test_multimodal_tensor_shapes_and_quantum_output_bounds (requires_grad scalar conversion),DOCUMENTED_NONBLOCKING

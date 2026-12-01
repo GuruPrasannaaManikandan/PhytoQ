@@ -1,0 +1,49 @@
+[
+  {
+    "model": "WeatherOnlyNet (E1)",
+    "in": "(B,336,11)",
+    "encoder_out": "(3, 48)",
+    "w_attn": "(3, 42)",
+    "logits": "(3,)"
+  },
+  {
+    "model": "RGBPrecomputedNet (E2-Seq4)",
+    "in": "(B,4,512)+(B,4)+(B,4)",
+    "logits": "(3,)"
+  },
+  {
+    "model": "RGBEndToEndCNNNet (LightLeafCNN)",
+    "in": "(B,3,96,384)",
+    "fmap": "(3, 48, 6, 24)",
+    "emb": "(3, 48)",
+    "logits": "(3,)"
+  },
+  {
+    "model": "MultimodalConcatNet (E4)",
+    "in": "W(B,336,11)+R(B,4,512)+M(B,22)",
+    "logits": "(3,)"
+  },
+  {
+    "model": "MultimodalTokenAttentionNet (E5 ClassicalAttn4D)",
+    "in": "W(B,336,11)+R(B,4,512)+M(B,22)",
+    "tokens": "(B,4,4)",
+    "q_or_c_transform_out": "(3, 4, 4)",
+    "attn_matrix": "(3, 4, 4)",
+    "logits": "(3,)"
+  },
+  {
+    "model": "MultimodalTokenAttentionNet (E6 QuantumAttn4Q)",
+    "in": "W(B,336,11)+R(B,4,512)+M(B,22)",
+    "tokens": "(B,4,4)",
+    "q_or_c_transform_out": "(3, 4, 4)",
+    "attn_matrix": "(3, 4, 4)",
+    "logits": "(3,)"
+  },
+  {
+    "model": "TrackBSequenceAttentionNet (Agri E6)",
+    "in": "(B,14,9)",
+    "pooled_tokens": "(B,7,4)",
+    "attn_matrix": "(3, 7, 7)",
+    "logits": "(3,)"
+  }
+]

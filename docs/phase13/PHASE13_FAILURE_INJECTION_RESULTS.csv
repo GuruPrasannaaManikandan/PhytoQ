@@ -1,0 +1,10 @@
+defect_id,test_case,phase12_observed,phase13_observed,status
+P12-D1,Weather CSV partial invalid batch (valid row then BAD_TS),OperationalError database is locked,inserted=1 rejected=1 status=COMPLETED,PASS
+P12-D2,Weather CSV float('inf') / -inf / 1e500,Inserted inf as OBSERVED,Rejected non-finite rows and logged NON_FINITE_OR_INVALID_VALUE,PASS
+P12-D3,IoT float('nan') / inf / -inf / bad string,Stored NULL with observation_state=OBSERVED,Rejected non-finite rows; None stored as MISSING,PASS
+P12-D4,apply_calibration return metadata,Omitted uncertainty and reference_instrument,Returns calibration_id uncertainty propagated_uncertainty reference_instrument calibration_valid,PASS
+P12-D5,CLI import-weather & missing camera/station commands,Rejected air_temp with UNIT_MISMATCH; missing commands,17 CLI subcommands pass from clean temp dir; bad explicit unit rejected,PASS
+P12-D6,Statistical power 2x2 interaction (B=4 S=2 eff_int=0.50),Claimed 0.8400 via simple t==2 cultivar test,Corrected block-adjusted OLS 0.5900 +/- 0.0220 matching analytical 0.6814,PASS
+P12-D7a,Zero-byte weather CSV,Unhandled EmptyDataError leaving IN_PROGRESS batch,Raises ValueError and marks batch FAILED,PASS
+P12-D7b,SQL identifier allowlist in register_entity,Unvalidated table/column interpolation,Raises ValueError on unknown or malicious table/column names,PASS
+P12-D7c,Windows SQLite file handle cleanup,WinError 32 on temp dir cleanup,shutil.rmtree succeeds immediately after operations,PASS

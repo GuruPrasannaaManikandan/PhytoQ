@@ -1,0 +1,6 @@
+command,exit_code,outcome,notes
+.venv\Scripts\python.exe -m src.pipeline --stage validate,0,PASSED,1628 samples verified; 0 overlap; 0 causal errors
+.venv\Scripts\python.exe -m src.pipeline --stage smoke,0,PASSED,7.89s Track A (E6/E5/LGBM) + Track B (AgriDataValue/Lecce) raw inference
+.venv\Scripts\python.exe -m src.field_data.cli --help,0,PASSED,All 26 subcommands registered cleanly
+.venv\Scripts\python.exe scripts\generate_phase17_artifacts.py,0,PASSED,Generated 5 PNG figures and 7 CSV tables
+.venv\Scripts\python.exe scripts\build_phase17_docs.py,0,PASSED,Built 8-page PDF (756858 B) and DOCX (475673 B; 2 tables; 5 images)

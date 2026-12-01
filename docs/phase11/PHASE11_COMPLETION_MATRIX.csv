@@ -1,0 +1,18 @@
+component,deliverable_path,status,verification_method
+Canonical Schema JSON,config/phase11/field_data_schema.json,COMPLETE,pytest schema validation (21 entities)
+Schema Validator,src/field_data/schema.py,COMPLETE,pytest UTC & unit validation
+SQLite + JSONL Store,src/field_data/storage/store.py,COMPLETE,pytest FK/WAL/recovery/manifest
+RGB Ingestion Adapter,src/field_data/ingestion/rgb.py,COMPLETE,pytest SHA-256/corrupt/duplicate
+IoT Ingestion Adapter,src/field_data/ingestion/iot.py,COMPLETE,pytest payload decode/unit/idempotency
+Weather CSV Adapter,src/field_data/ingestion/weather.py,COMPLETE,pytest DST & MISSING state
+Biology qPCR Adapter,src/field_data/ingestion/biology.py,COMPLETE,pytest sample & replicate preservation
+Temporal Sync & Cutoffs,src/field_data/temporal/sync.py,COMPLETE,pytest DST/drift/grid/H3-H5-H7
+Linear Calibrator,src/field_data/calibration/calibrator.py,COMPLETE,pytest linear/expired/uncalibrated
+Non-Destructive QC,src/field_data/quality/qc.py,COMPLETE,pytest 9 QC checks & raw preservation
+Biological State Machine,src/field_data/biology/ground_truth.py,COMPLETE,pytest 9 states & interval censoring
+Quality Dashboard,src/field_data/dashboard/report.py,COMPLETE,pytest CSV/JSON/HTML generation
+3-Modality Exporter,src/field_data/export/three_modality_exporter.py,COMPLETE,pytest causal/plot-split/train-scaler
+Monte Carlo Power Suite,src/field_data/statistics/power_revalidation.py,COMPLETE,84 scenarios saved to POWER_SIMULATION_RESULTS.csv
+Field Data CLI,src/field_data/cli.py,COMPLETE,pytest subprocess CLI E2E
+Automated Test Suite,tests/field_data/,COMPLETE,pytest tests/field_data -v
+Phase 11 Documentation,docs/phase11/,COMPLETE,All 14 Phase 11 deliverables created

@@ -1,0 +1,19 @@
+subcommand,clean_temp_dir,relative_paths_ok,exit_code_ok,status,notes
+--help,yes,yes,yes,PASS,Displays all 17 subcommands
+init-season,yes,yes,yes,PASS,Creates project and season
+register-field,yes,yes,yes,PASS,Registers field with IANA timezone
+register-plot,yes,yes,yes,PASS,Registers block cultivar treatment and plot
+register-leaf,yes,yes,yes,PASS,Registers plant and focal leaf
+register-camera,yes,yes,yes,PASS,Added in Phase 13 (P12-D5)
+register-weather-station,yes,yes,yes,PASS,Added in Phase 13 (P12-D5)
+register-sensor,yes,yes,yes,PASS,Registers sensor hardware
+register-deployment,yes,yes,yes,PASS,Links sensor to plot or block
+import-rgb,yes,yes,yes,PASS,Imports RGB images with --base-dir
+import-weather,yes,yes,yes,PASS,Canonical units default + --variable-units validation (P12-D5)
+import-iot,yes,yes,yes,PASS,Ingests canonical JSON measurements
+import-biology,yes,yes,yes,PASS,Ingests biological_sample and qpcr_assay replicates
+validate,yes,yes,yes,PASS,Recovers interrupted batches and checks foreign keys
+qc,yes,yes,yes,PASS,Runs 9 non-destructive QC checks
+report,yes,yes,yes,PASS,Generates CSV JSON HTML and PNG dashboard
+export,yes,yes,yes,PASS,Exports causal 3-modality dataset
+manifest,yes,yes,yes,PASS,Generates table_counts and db_sha256 manifest JSON

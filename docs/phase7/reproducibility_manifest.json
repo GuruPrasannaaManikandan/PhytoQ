@@ -1,0 +1,38 @@
+{
+  "python_version": "3.13.14",
+  "os": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 151 Stepping 2, GenuineIntel",
+  "cpu_count": 20,
+  "cuda_available": false,
+  "packages": {
+    "torch": "2.15.0+cpu",
+    "pennylane": "0.45.1",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "pennylane_simulator": {
+    "device": "default.qubit",
+    "diff_method": "backprop",
+    "interface": "torch",
+    "physical_qpu_used": false
+  },
+  "seeds": [
+    42,
+    1337,
+    2026
+  ],
+  "checksums": {
+    "configs/phase4_base.yaml": "abf1fc9cae9415d9ed2b2f93657396f39aeb94b7166dcbb2efab701d25608fd8",
+    "requirements-phase4.txt": "66f5c4e29a60639fafeb05b267a72492b10021f1764c63b18f764cf8ebb19a5b",
+    "data/processed/metadata/samples.csv": "69bead687bd54fad9095b11a5fbca9434a80ffd7bf608970691de871cd39a3ab",
+    "data/processed/phase4/phase4_sample_manifest.csv": "967c2aea844e6697a2053fac7f558161c451fd2728c98a40fd4111737776d8cf",
+    "data/processed/phase5/phase5_cohort_manifest.csv": "cd8c57bbc7f1c7a392ce0472e2993c5db82971433a69691c0e8861f6e9eacf61",
+    "runs/phase4/primary_plot_grouped_H3_E6_quantum_attn_4q_s42.pt": "ff6b9a9e553baa2d96a54497f4e992411d6dc13184339a1ce6fd59acb56eb1d1",
+    "runs/phase4/primary_plot_grouped_H3_E5_matched_cattn_4d_s42.pt": "a4fc822f1f9735c70779b6c9c04a788c3fdb8d916b5266820282dcb114786965",
+    "runs/phase4/tabular/primary_plot_grouped_H3_E1_weather__lgbm_s42.joblib": "296d77951586d60345e22565bcbcea1babb9f17c806d5021ebd542e85a7887fb"
+  }
+}

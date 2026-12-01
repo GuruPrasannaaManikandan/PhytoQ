@@ -1,0 +1,15 @@
+stage,deliverable,status,notes
+Stage 1,Experimental Design & Governance Registry,COMPLETE,src/field_data/governance.py
+Stage 2,Randomization & SVG/PDF Field Maps,COMPLETE,src/field_data/layout/randomizer.py
+Stage 3,RGB Collection & Quality Subsystem,COMPLETE,src/field_data/operations/rgb_ops.py
+Stage 4,IoT Fleet Monitoring & Maintenance,COMPLETE,src/field_data/operations/iot_ops.py
+Stage 5,Weather Provenance & Outage Detection,COMPLETE,src/field_data/operations/weather_ops.py
+Stage 6,Biological Sample & qPCR Workflow,COMPLETE,src/field_data/operations/biology_ops.py
+Stage 7,Central Experiment Dashboard,COMPLETE,src/field_data/dashboard/central_dashboard.py
+Stage 8,Daily Field Operations Automation,COMPLETE,src/field_data/operations/daily_ops.py
+Stage 9,Cross-Modal Data Quality Engine,COMPLETE,src/field_data/quality/cross_modal_qc.py
+Stage 10,Three-Modality Pipeline & Bio Linkage,COMPLETE,src/field_data/export/three_modality_exporter.py
+Stage 11,Dataset Completeness & Acceptance Engine,COMPLETE,src/field_data/quality/acceptance.py
+Stage 12,Pre-Registered Analysis Framework,COMPLETE,src/field_data/statistics/analysis_framework.py
+Stage 13,Model-Ready Feature Pipeline,COMPLETE,src/field_data/features/pipeline.py
+Stage 14-15,Synthetic Rehearsal & Failure Recovery,COMPLETE,tests/field_data/test_phase15_ecosystem.py

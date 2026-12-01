@@ -1,0 +1,6 @@
+dataset_id,name,source_or_doi,location,records,leaves,plots,years,track,verification_status
+TRK-A-IMG,ETH Zurich SympAtique Wheat RGB & Masks,DOI: 10.3929/ethz-b-000739194,data/processed/phase4/phase4_sample_manifest.csv,1628,260,72,2023-2024,Track A,VERIFIED
+TRK-A-WX,MeteoSwiss KLO & ETH Station Hourly Meteorology,MeteoSwiss / ETH Zurich,data/processed/phase4/ (weather_7d_path / weather_14d_path),1628 x (168 or 336)h,260,72,2023-2024,Track A,VERIFIED
+TRK-EXT-ZEN,Zenodo 22769969 Wheat Stripe Rust Imagery,Zenodo 22769969,data/extracted/longitudinal/zenodo_22769969/,240 unique OOF (2160 pred rows),N/A,N/A,External,Track A External,VERIFIED
+TRK-B-AGRI,AgriDataValue IoT Crop Benchmark,Independent Public Benchmark,data/ (Track B AgriDataValue),Independent,N/A,N/A,Independent,Track B Isolated,VERIFIED_ISOLATED
+TRK-B-LEC,Lecce Soil & Microclimate IoT Benchmark,Independent Public Benchmark,data/ (Track B Lecce),Independent,N/A,N/A,Independent,Track B Isolated,VERIFIED_ISOLATED

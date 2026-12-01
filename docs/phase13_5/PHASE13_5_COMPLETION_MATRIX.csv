@@ -1,0 +1,7 @@
+task,deliverable,status,notes
+1. Reconcile Experimental Design,docs/phase13_5/FINAL_STATISTICAL_DESIGN_RECONCILIATION.md,COMPLETE,Reconciled 6x3 intended RCBD vs Phase 13 1-df 2x2 contrast
+2. Full 6x3 Factorial Power Model,docs/phase13_5/FACTORIAL_POWER_RESULTS.csv,COMPLETE,96 scenarios across 3-6 blocks x 1-2 seasons x rerandomized/reused
+3. Statistical Cross-Validation,docs/phase13_5/FINAL_STATISTICAL_DESIGN_RECONCILIATION.md,COMPLETE,MC Type-III partial F-tests cross-checked against analytical ncf
+4. Audit Phase 13 Source Changes,docs/phase13_5/PHASE13_SOURCE_CHANGE_REVIEW.md,COMPLETE,All 6 modified files and GUM uncertainty propagation verified
+5. Historical Manifest Reconciliation,docs/phase13_5/HISTORICAL_MANIFEST_RECONCILIATION.md,COMPLETE,Phase 7 (8/8) Phase 11 (34/40 + 6 edited) Phase 13 (37/37) reconciled
+6. Final Test Verification,docs/phase13_5/FINAL_ENGINEERING_FREEZE_REPORT.md,COMPLETE,87 passed 0 failed 0 skipped 0 xfailed in 168.20s

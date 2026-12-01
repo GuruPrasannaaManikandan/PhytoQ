@@ -1,0 +1,30 @@
+{
+  "phase": "14",
+  "git_head": "236b99b28fd980d60a67468d7337e3a82da7afd2",
+  "file_count": 23,
+  "files": {
+    "docs/phase14/DAILY_WEEKLY_MONTHLY_CHECKLISTS.md": "cd77358cc65949d8a567f8bddd383c661f8d65a231b2e30c7f543c8660e3e24c",
+    "docs/phase14/DEPLOYMENT_READINESS_MATRIX.csv": "f52bfeb87fcaef5818b2709ac74783abfb2d587ed0faebfb72823be7ab43b77c",
+    "docs/phase14/DEPLOYMENT_REHEARSAL_REPORT.md": "6d2cd23f32603c39fb2f43f34c54b716e7b1745068a125ba55757efbd871a21e",
+    "docs/phase14/FIELD_COLLECTION_SOP.md": "fd4631fdd46ca6f6ff3a601acd6a30f5b85e10e861c4ee756e2bf30b02cde0d1",
+    "docs/phase14/FIELD_LAYOUT_AND_RANDOMIZATION_SPECIFICATION.md": "84ea306b3f94bfc10f619969aa0213f260ef8cccb2e32d5bb53d8f2836a5db3a",
+    "docs/phase14/FIELD_RISK_REGISTER.csv": "6361f58ffdeab19123774f36eb70d5634a2eefa867f832c410b3b4c78be664c8",
+    "docs/phase14/FIELD_STAFF_RESPONSIBILITY_MATRIX.csv": "e29ed6c7f347992bef64cfd094df45973daf1fbf2173dc2f3a07c91b032d3a91",
+    "docs/phase14/FINAL_FIELD_DEPLOYMENT_PROTOCOL.md": "36ff14a2ca6eaae8dd8607a80e3b6ca179691ca61a53db567efd889caf46668f",
+    "docs/phase14/HARDWARE_BOM.csv": "0ae3992cdf30b7ca1e94c26bad1748291d6189504a12be80b7e7944b2d344070",
+    "docs/phase14/HARDWARE_COMPATIBILITY_MATRIX.csv": "b6c3ef42760cebdaf432d6654cc2bbf006a9fa50dab343fcadeb8eb64ccf4f4f",
+    "docs/phase14/IOT_SENSOR_DEPLOYMENT_SPECIFICATION.md": "ea2b2e1826079e64bda77fecd0e06eee3b93dd07c6043e5132087bf9237438e3",
+    "docs/phase14/PHASE14_IMPLEMENTATION_REPORT.md": "817f1cf89d91003608e42570273b146d67612e925e84038504654e777845e278",
+    "docs/phase14/QPCR_AND_BIOLOGICAL_SAMPLING_SOP.md": "dfab88e24bffe750b48f1921845570bf746df91343e6ff791feaae931b5bb745",
+    "docs/phase14/RGB_IMAGING_SOP.md": "7d03d5d3875a8ddb9b5c6f795b420548b1d66175a539cc03aeacc3a7048a32d8",
+    "docs/phase14/SEASON1_RANDOMIZATION.csv": "7d1cb920ac84993b0dcf28645cb6b6ef805f0934b7e2224d0a8f61262c9ceb89",
+    "docs/phase14/SEASON2_RANDOMIZATION.csv": "d1a14dd805463383d3bf54187aec53c6128686238b7a03de0a56f2986ad75209",
+    "docs/phase14/SENSOR_BENCH_VALIDATION_PROTOCOL.md": "5d439e65c3d272aea0554f6a22c0c9f8353bf10eac410e6ffb48e77a8b249e22",
+    "docs/phase14/WEATHER_STATION_SPECIFICATION.md": "d17a5d9352e7446f879e37bf6f00c7f9476504b4ab005d7ad5c2a906057bd68f",
+    "src/field_data/deployment/__init__.py": "799facfd0070ba2225d50a45ff892b58c71bdbc2d7c09b4b5313c5f212e635ff",
+    "src/field_data/deployment/bench.py": "ae455929a5f897f8ea4922e0e9322dced7c91c730217d90ed0120f8ff135a997",
+    "src/field_data/layout/__init__.py": "ba11b2035725c47b034753d66e575b887279c4cec544c56727726d44c61c0a90",
+    "src/field_data/layout/randomizer.py": "581846e4f79b939f978c6061df42bf88400ea4d29aa055e4c8eeaab5bf414bbb",
+    "tests/field_data/test_phase14_deployment.py": "69d8ee30de88c61192981a3b0358ea875b2588fb0767d76897edcaf8eb18b870"
+  }
+}

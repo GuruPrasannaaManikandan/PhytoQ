@@ -1,0 +1,8 @@
+defect_id,severity,category,location,original_behavior,remediation,status
+MDR-01,HIGH,ScientificClaim,paper/PHYTOQ_MANUSCRIPT.md; fig03,Claimed statistical equivalence from nonsignificant p-values,Replaced with non-significance wording + Holm-Bonferroni & BH-FDR; renamed fig03_quantum_vs_classical_comparison.png,FIXED
+MDR-02,HIGH,PublicationArtifact,paper/PHYTOQ_MANUSCRIPT.docx,Minimal 7822-byte DOCX with 0 tables and 0 embedded figures,Upgraded build_phase17_docs.py to embed OOXML tables and 5 PNG figures (475673 bytes),FIXED
+MDR-03,MEDIUM,PlottingBug,scripts/generate_phase17_artifacts.py (fig04),Overlaid 3 models onto 4 x-ticks in Cohort_B subplot,Fixed to grouped bars for E4/E5/E6 with prevalence line,FIXED
+MDR-04,MEDIUM,NumericalReporting,paper/PHYTOQ_MANUSCRIPT.md,Reported Zenodo n=2160/base_rate=0.7355 and mixed H5 logreg unsupp/supp,Corrected to n=240/base_rate=0.7583 and aligned E2_rgb_handcrafted_supp (0.8177),FIXED
+MDR-05,LOW,TestWarning,tests/integration/test_phase7_acceptance.py:44,float(q_out.min()) emitted PyTorch UserWarning on requires_grad=True,Added q_out.detach() before scalar conversion,FIXED
+MDR-06,LOW,ManualMetadata,paper/PHYTOQ_MANUSCRIPT.md; COVER_LETTER.md,Author/affiliation/email/funding/COI placeholders left for user,Documented in FINAL_METADATA_CHECKLIST.md (never fabricated),OPEN_MANUAL
+MDR-07,LOW,HistoricalCSV,reports/dataset_compatibility_matrix.csv:24,Historical Phase 9 CSV line 24 has 20 fields vs 19 header fields,Preserved original historical file untouched and logged,LOGGED_PRESERVED

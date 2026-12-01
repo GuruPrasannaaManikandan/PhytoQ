@@ -1,0 +1,30 @@
+tier,category,item_name,unit_cost_usd,qty,total_usd,pricing_basis,notes
+Low-Cost,Soil IoT,Dragino LSE01/SE01 LoRaWAN Soil VWC/Temp/EC,115,54,6210,Sourced (EU/US distributors $100-$170),1 node per plot; EU868/US915 battery version
+Low-Cost,Leaf Wetness,Resistive Leaf Wetness Probe + Dragino SN50v3 Node,95,18,1710,Estimated (requires vendor quote),Shared 1 per 3 plots (block-treatment sentinel)
+Low-Cost,Canopy Microclimate,Shielded SHT35/SHT45 Probe (bundled w/ SN50v3),45,18,810,Estimated (requires vendor quote),18 sentinel plots across 3 blocks
+Low-Cost,Soil pH,RS485 Soil pH Probe (block-level),140,3,420,Estimated (requires vendor quote),1 per block (3 total); bi-weekly buffer calibration
+Low-Cost,Gateway,RAK7289V2 Outdoor LoRaWAN Gateway (No LTE),382,1,382,Sourced (RAKwireless store $382),Single gateway + local Ethernet/Wi-Fi backhaul
+Low-Cost,Weather Station,Davis Vantage Pro2 (or equivalent),1100,1,1100,Estimated (distributor quote),Co-located <50m from plots
+Low-Cost,RGB Imaging,Used/Entry 24MP APS-C DSLR + 50mm Macro + DIY Hood + ColorChecker,950,1,950,Estimated (retail/DIY build),Manual daily handheld hood capture
+Low-Cost,Power & Mounting,Solar/LiFePO4 spares + fiberglass stakes + shields,45,54,2430,Estimated,Mounting hardware and weatherproofing
+Low-Cost,qPCR Lab Assays,DNA extraction + Z. tritici qPCR (108 sentinel assays/yr x 2 yr),18,216,3888,Estimated (academic core lab quote),Sentinel plots only (18 plots x 6 timepoints x 2 yr)
+Low-Cost,Storage & Spares,NAS/Cloud backup (2TB x 2 yr) + 10% sensor spares,1200,1,1200,Estimated,Local RAID + off-site sync
+Moderate,Soil IoT,Seeed SenseCAP S2105 LoRaWAN Soil VWC/Temp/EC,130,54,7020,Sourced (Seeed/RobotShop $110-$140),IP66 industrial enclosure; replaceable battery
+Moderate,Leaf Wetness,METER PHYTOS 31 Dielectric LWD + LoRaWAN Node,245,54,13230,Sourced ($173 sensor) + Est ($72 node),1 per plot (54 total) at flag-leaf height
+Moderate,Canopy Microclimate,SenseCAP S2101 Air Temp/RH + Radiation Shield,120,54,6480,Estimated ($99 sensor + $21 shield),1 per plot (54 total)
+Moderate,Soil pH,Industrial RS485 Soil pH Probe + LoRaWAN Converter,220,9,1980,Estimated (requires vendor quote),3 per block (9 total)
+Moderate,Gateway,RAK7289CV2 Outdoor LoRaWAN Gateway w/ LTE + Backup,422,2,844,Sourced (RAKwireless $422/unit),Primary + redundant failover gateway
+Moderate,Weather Station,METER ATMOS 41 All-in-One + Logger,2200,1,2200,Estimated (requires vendor quote),10-min rain/rad/wind/pres/temp/RH
+Moderate,RGB Imaging,Canon EOS R10 + RF 50mm + Custom LED Hood + ColorChecker,1850,1,1850,Estimated (retail + custom fabrication),Dual battery grip + calibrated 5500K LED
+Moderate,Power & Mounting,Stakes + UV conduits + 3.6V Li-SOCl2 replacement packs,70,54,3780,Estimated,2-season battery & mounting allowance
+Moderate,qPCR Lab Assays,DNA extraction + qPCR (324 plot assays/yr x 2 yr),22,648,14256,Estimated (university/service lab quote),All 54 plots x 6 timepoints x 2 yr
+Moderate,Installation/Calib/Storage,Field install + calibration standards + cloud/NAS + 15% spares,4500,1,4500,Estimated,Includes pH buffers & gravimetric soil drying
+Research-Grade,Soil IoT,METER TEROS 12 (VWC/T/EC) + Industrial LoRaWAN Node,440,54,23760,Sourced ($299-$365 TEROS 12) + Est node,Research-grade dielectric precision
+Research-Grade,Leaf Wetness,METER PHYTOS 31 + Industrial LoRaWAN Node,270,54,14580,Sourced ($173 PHYTOS 31) + Est node,1 per plot (54 total)
+Research-Grade,Canopy Microclimate,Vaisala/Campbell Aspirated Temp/RH + Node,380,54,20520,Estimated (requires vendor quote),High-accuracy radiation-shielded canopy probes
+Research-Grade,Soil pH,Research-grade Soil pH probes (9 block nodes),320,9,2880,Estimated (requires vendor quote),3 per block with automated temperature comp
+Research-Grade,Gateway,2x RAK7289CV2 + High-Gain Fiberglass Antenna + Surge,650,2,1300,Sourced ($422 base) + Est antenna/surge,Redundant LTE + PoE
+Research-Grade,Weather Station,Research WMO-grade Station (Campbell/Gill/Lufft),5500,1,5500,Estimated (requires vendor quote),Traceable calibration certificates
+Research-Grade,RGB Imaging,Dual Canon EOS R5/Industrial Rig + Motorized Hood + Spares,6500,1,6500,Estimated,Matches SympAtique sub-0.05mm/px fidelity
+Research-Grade,qPCR Lab Assays,Triplicate technical reps + qPCR standards (648 assays x 2),28,648,18144,Estimated (accredited plant pathology lab),Full biological replication + internal controls
+Research-Grade,Install/Calib/Maint/Storage,Field technician labor + 2-yr maintenance + redundant storage,12000,1,12000,Estimated,Includes 20% hardware replacement pool
