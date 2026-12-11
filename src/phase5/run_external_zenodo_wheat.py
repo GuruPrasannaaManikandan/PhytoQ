@@ -120,7 +120,9 @@ def _train_seq_model(
         token_stride=1,
     )
     opt = torch.optim.AdamW(mod.parameters(), lr=2e-3, weight_decay=5e-4)
-    dl = DataLoader(TensorDataset(torch.from_numpy(x_seq_tr), torch.from_numpy(y_tr)), batch_size=32, shuffle=True)
+    # Seeded shuffling: E5 and E6 with the same seed see the same batch order (audit fix Q8)
+    dl = DataLoader(TensorDataset(torch.from_numpy(x_seq_tr), torch.from_numpy(y_tr)), batch_size=32, shuffle=True,
+                    generator=torch.Generator().manual_seed(int(seed)))
     va_t, te_t = torch.from_numpy(x_seq_va), torch.from_numpy(x_seq_te)
 
     best_pr = -1.0
@@ -211,8 +213,8 @@ def run_p5_ext_01_zenodo(base: Path = PROJECT_ROOT) -> pd.DataFrame:
 
     tst_q = paired_cluster_bootstrap_test(y, e6_mean, e5_mean, clusters=None, n_boot=600, seed=42)
     tst_lg = paired_cluster_bootstrap_test(y, e6_mean, oof_preds["lgbm"], clusters=None, n_boot=600, seed=42)
-    summary_rows.append({"p5_id": "P5-EXT-01", "dataset": "Zenodo_22769969_WheatStripeRust", "scope": "paired_test", "model": "COMPARE_E6_vs_E5", "pr_auc": tst_q["delta_pr_auc"], "roc_auc": tst_q["delta_roc_auc"], "brier": tst_q["pr_p_value"]})
-    summary_rows.append({"p5_id": "P5-EXT-01", "dataset": "Zenodo_22769969_WheatStripeRust", "scope": "paired_test", "model": "COMPARE_E6_vs_LGBM", "pr_auc": tst_lg["delta_pr_auc"], "roc_auc": tst_lg["delta_roc_auc"], "brier": tst_lg["pr_p_value"]})
+    summary_rows.append({"p5_id": "P5-EXT-01", "dataset": "Zenodo_22769969_WheatStripeRust", "scope": "paired_test", "model": "COMPARE_E6_vs_E5", "pr_auc": tst_q["delta_pr_auc"], "roc_auc": tst_q["delta_roc_auc"], "pr_p_value": tst_q["pr_p_value"], "roc_p_value": tst_q["roc_p_value"]})
+    summary_rows.append({"p5_id": "P5-EXT-01", "dataset": "Zenodo_22769969_WheatStripeRust", "scope": "paired_test", "model": "COMPARE_E6_vs_LGBM", "pr_auc": tst_lg["delta_pr_auc"], "roc_auc": tst_lg["delta_roc_auc"], "pr_p_value": tst_lg["pr_p_value"], "roc_p_value": tst_lg["roc_p_value"]})
 
     # Include published Zenodo reference benchmarks from fold_level_results.json for transparency
     out_df = pd.DataFrame(summary_rows)

@@ -110,6 +110,7 @@ def run_quantum_ablations(base: Path = PROJECT_ROOT) -> pd.DataFrame:
                     mod, dl_tr, va_t, te_t, y_tr, y_va,
                     lambda m, xs: m(xs[0], xs[1], xs[2], xs[3], xs[4])[0],
                     epochs=26, patience=7, lr=1e-3,
+                    shuffle_seed=sd,
                 )
                 preds_seeds.append(out["p_test"])
                 th = select_validation_threshold(y_va, out["p_val"])

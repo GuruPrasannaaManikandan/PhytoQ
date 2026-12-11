@@ -52,10 +52,12 @@ def _train_track_b_binary(
         token_stride=token_stride,
     )
     opt = torch.optim.AdamW(mod.parameters(), lr=1.5e-3, weight_decay=5e-4)
+    # Seeded shuffling: E5 and E6 with the same seed see the same batch order (audit fix Q8)
     dl_tr = DataLoader(
         TensorDataset(torch.from_numpy(bundle.x_seq_tr), torch.from_numpy(bundle.y_tr)),
         batch_size=32,
         shuffle=True,
+        generator=torch.Generator().manual_seed(int(seed)),
     )
     x_va_t = torch.from_numpy(bundle.x_seq_va)
     x_te_t = torch.from_numpy(bundle.x_seq_te)
@@ -132,6 +134,7 @@ def _train_track_b_regression(
         TensorDataset(torch.from_numpy(bundle.x_seq_tr), torch.from_numpy(y_tr_norm)),
         batch_size=512,
         shuffle=True,
+        generator=torch.Generator().manual_seed(int(seed)),
     )
     x_va_t = torch.from_numpy(bundle.x_seq_va)
     x_te_t = torch.from_numpy(bundle.x_seq_te)
@@ -233,7 +236,8 @@ def run_track_b_experiments(base: Path = PROJECT_ROOT) -> None:
                 "seed": -1,
                 "pr_auc": tst["delta_pr_auc"],
                 "roc_auc": tst["delta_roc_auc"],
-                "val_pr_auc": tst["pr_p_value"],
+                "pr_p_value": tst["pr_p_value"],
+                "roc_p_value": tst["roc_p_value"],
             })
 
     cls_df = pd.DataFrame(cls_rows)

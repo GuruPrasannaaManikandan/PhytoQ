@@ -110,7 +110,7 @@ def main(base: Path = PROJECT_ROOT) -> None:
                     out = _train_binary_model(
                         mod, dl_tr, va_tup, te_tup, y_tr, y_va,
                         lambda m, xs: m(xs[0], xs[1], xs[2], xs[3], xs[4])[0],
-                        epochs=28, patience=7, lr=1e-3, ckpt_path=ckpt,
+                        epochs=28, patience=7, lr=1e-3, ckpt_path=ckpt, shuffle_seed=seed,
                     )
                     p_te = out["p_test"]
                     _record_experiment(

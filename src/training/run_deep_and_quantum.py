@@ -45,6 +45,17 @@ def set_seed(seed: int) -> None:
     torch.manual_seed(seed)
 
 
+def make_seeded_loader(dataset, batch_size: int, seed: int) -> DataLoader:
+    """Shuffling DataLoader with its own RNG, so batch order depends only on `seed`.
+
+    Without this, E5 and E6 runs with the same seed see different batch orders, because
+    their different parameter counts consume the global torch RNG differently at init.
+    """
+    gen = torch.Generator()
+    gen.manual_seed(int(seed))
+    return DataLoader(dataset, batch_size=batch_size, shuffle=True, generator=gen)
+
+
 def _train_binary_model(
     model: nn.Module,
     tr_loader: DataLoader,
@@ -58,7 +69,10 @@ def _train_binary_model(
     lr: float = 1e-3,
     weight_decay: float = 5e-4,
     ckpt_path: Optional[Path] = None,
+    shuffle_seed: Optional[int] = None,
 ) -> Dict[str, object]:
+    if shuffle_seed is not None:
+        tr_loader = make_seeded_loader(tr_loader.dataset, tr_loader.batch_size, shuffle_seed)
     pos = max(1, int((y_tr == 1).sum()))
     neg = max(1, int((y_tr == 0).sum()))
     pos_weight = torch.tensor([neg / pos], dtype=torch.float32)
@@ -406,6 +420,7 @@ def run_deep_and_quantum_suite(base: Path = PROJECT_ROOT) -> None:
                         lambda m, xs: m(xs[0], xs[1], xs[2], xs[3], xs[4])[0],
                         epochs=28, patience=7, lr=1e-3,
                         ckpt_path=runs_dir / f"{protocol}_{horizon}_{exp_tag}_s{seed}.pt",
+                        shuffle_seed=seed,
                     )
                     if exp_tag == "E5_matched_cattn_4d":
                         seed_preds_e5.append(out["p_test"])
@@ -434,6 +449,7 @@ def run_deep_and_quantum_suite(base: Path = PROJECT_ROOT) -> None:
                         mod, dl_tr, va_tup, te_tup, y_tr, y_va,
                         lambda m, xs: m(xs[0], xs[1], xs[2], xs[3], xs[4])[0],
                         epochs=26, patience=7, lr=1e-3,
+                        shuffle_seed=42,
                     )
                     _record_experiment(records, protocol, horizon, exp_tag, exp_tag, 42, out, va_manifest, te_manifest, y_va, y_te)
 

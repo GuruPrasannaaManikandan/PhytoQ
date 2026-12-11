@@ -192,8 +192,12 @@ def run_p5_str_02_and_03_retrained_cv(df: pd.DataFrame, base: Path = PROJECT_ROO
                 yf_tr = y_ser.iloc[ftr_idx].to_numpy(dtype=int)
                 yf_va = y_ser.iloc[fva_idx].to_numpy(dtype=int)
                 if len(np.unique(yf_tr)) < 2 or len(np.unique(yf_va)) < 2:
-                    ftr_idx, fva_idx = tr_idx, te_idx  # fallback only if tiny fold lacks minority class for early-stop
-                    yf_tr, yf_va = y_tr, y_te
+                    # Never fall back to the held-out test fold for early stopping or thresholding
+                    # (that would leak test labels). Skip the fold instead; its OOF entries stay NaN.
+                    # Audit 2026-12-11: this branch was simulated for all 30 cohort/horizon/fold
+                    # combinations used in the published results and never triggered.
+                    print(f"[Part2 CV] {c_name} / {hor} fold {fold_i}: inner validation lacks a class; fold skipped", flush=True)
+                    continue
 
                 oof_probs["dummy_rate"][te_rel] = float(y_tr.mean())
 
@@ -252,12 +256,12 @@ def run_p5_str_02_and_03_retrained_cv(df: pd.DataFrame, base: Path = PROJECT_ROO
                 oof_probs["E4_multimodal_concat"][te_rel] = o_cat["p_test"]
 
                 set_seed(42)
-                o_e5 = _train_binary_model(MultimodalTokenAttentionNet(11, 512, meta_dim, 48, 4, 2, False, True, 0.25), dl_mm, (w_va, r_va, dt_va, mk_va, mt_va), (w_te, r_te, dt_te, mk_te, mt_te), yf_tr, yf_va, lambda m, x: m(x[0], x[1], x[2], x[3], x[4])[0], epochs=22, patience=6, lr=1e-3)
+                o_e5 = _train_binary_model(MultimodalTokenAttentionNet(11, 512, meta_dim, 48, 4, 2, False, True, 0.25), dl_mm, (w_va, r_va, dt_va, mk_va, mt_va), (w_te, r_te, dt_te, mk_te, mt_te), yf_tr, yf_va, lambda m, x: m(x[0], x[1], x[2], x[3], x[4])[0], epochs=22, patience=6, lr=1e-3, shuffle_seed=42)
                 oof_probs["E5_matched_cattn_4d"][te_rel] = o_e5["p_test"]
 
                 if c_name in ("Cohort_B", "Cohort_B_strict_target", "Cohort_C_strict"):
                     set_seed(42)
-                    o_e6 = _train_binary_model(MultimodalTokenAttentionNet(11, 512, meta_dim, 48, 4, 2, True, True, 0.25), dl_mm, (w_va, r_va, dt_va, mk_va, mt_va), (w_te, r_te, dt_te, mk_te, mt_te), yf_tr, yf_va, lambda m, x: m(x[0], x[1], x[2], x[3], x[4])[0], epochs=22, patience=6, lr=1e-3)
+                    o_e6 = _train_binary_model(MultimodalTokenAttentionNet(11, 512, meta_dim, 48, 4, 2, True, True, 0.25), dl_mm, (w_va, r_va, dt_va, mk_va, mt_va), (w_te, r_te, dt_te, mk_te, mt_te), yf_tr, yf_va, lambda m, x: m(x[0], x[1], x[2], x[3], x[4])[0], epochs=22, patience=6, lr=1e-3, shuffle_seed=42)
                     oof_probs["E6_quantum_attn_4q"][te_rel] = o_e6["p_test"]
 
             # Compute pooled OOF metrics + paired E6 vs E5 test
@@ -275,7 +279,8 @@ def run_p5_str_02_and_03_retrained_cv(df: pd.DataFrame, base: Path = PROJECT_ROO
                 rows.append({
                     "p5_id": p5_id, "cohort": c_name, "horizon": hor,
                     "model": "COMPARE_E6_vs_E5_OOF",
-                    "pr_auc": tst["delta_pr_auc"], "roc_auc": tst["delta_roc_auc"], "brier": tst["pr_p_value"],
+                    "pr_auc": tst["delta_pr_auc"], "roc_auc": tst["delta_roc_auc"],
+                    "pr_p_value": tst["pr_p_value"], "roc_p_value": tst["roc_p_value"],
                 })
             pd.DataFrame(rows).to_csv(PHASE5_RESULTS_DIR / "p5_str02_03_strict_retrained_cv.csv", index=False)
             print(f"[Part2 CV] {p5_id} {c_name} / {hor} complete (N={len(idx_sub)}, pos={int(y_sub.sum())})", flush=True)
