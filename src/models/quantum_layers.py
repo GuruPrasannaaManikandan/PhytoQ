@@ -35,9 +35,13 @@ class VariationalQuantumTransform(nn.Module):
         reupload: bool = True,
         entanglement: str = "ring",
         device_name: str = "default.qubit",
+        final_rz: bool = True,
     ) -> None:
         super().__init__()
         self.n_qubits = n_qubits
+        # final_rz=False (recovery v2) skips the last-layer RZ gates, which provably cannot change
+        # PauliZ expectations (diagonal phase followed by CNOT permutations). Default keeps v1 behaviour.
+        self.final_rz = final_rz
         self.n_layers = n_layers
         self.reupload = reupload
         self.entanglement = entanglement
@@ -60,7 +64,8 @@ class VariationalQuantumTransform(nn.Module):
                         qml.RX(angles[..., q], wires=q)
                 for q in range(n_qubits):
                     qml.RY(weights[layer_idx, q, 0], wires=q)
-                    qml.RZ(weights[layer_idx, q, 1], wires=q)
+                    if final_rz or layer_idx < n_layers - 1:
+                        qml.RZ(weights[layer_idx, q, 1], wires=q)
                 if entanglement != "none" and n_qubits > 1:
                     for q in range(n_qubits - 1):
                         qml.CNOT(wires=[q, q + 1])

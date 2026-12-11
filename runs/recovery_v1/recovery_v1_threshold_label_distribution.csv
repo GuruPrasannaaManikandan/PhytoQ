@@ -1,0 +1,10 @@
+threshold,horizon,pos,neg,censored,event_at_or_before_t0
+lesion_ge1,H3,596,1018,14,0
+lesion_ge1,H5,998,609,21,0
+lesion_ge1,H7,1224,378,26,0
+lesion_ge2,H3,355,1251,22,0
+lesion_ge2,H5,763,829,36,0
+lesion_ge2,H7,1054,521,53,0
+pycnidia_ge1,H3,876,748,4,417
+pycnidia_ge1,H5,1161,458,9,417
+pycnidia_ge1,H7,1352,264,12,417

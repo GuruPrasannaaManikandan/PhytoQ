@@ -1,0 +1,10 @@
+{
+  "git_sha": "30c43395f673c5eb9898d268867e3e2a03ede085",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:09:58) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "numpy": "2.4.6",
+  "pandas": "2.3.3",
+  "sklearn": "1.7.2",
+  "seed": 20261211,
+  "n_boot": 2000
+}
