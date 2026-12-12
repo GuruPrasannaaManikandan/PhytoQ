@@ -100,3 +100,6 @@ outputs/
 
 # External cloned repositories (documented in research/source_links/source_registry.md)
 /research/source_links/sympathique-wheat/
+
+# recovery_v2 derived images (regenerable by scripts/recovery_v2/run_image_features.py)
+data/processed/recovery_v2/
