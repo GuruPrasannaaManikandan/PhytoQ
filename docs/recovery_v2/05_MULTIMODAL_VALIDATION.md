@@ -374,3 +374,10 @@ The results above use λ=1, fixed a priori, and are kept as historical. Under th
 **Calibration:** within season, the DR calibration slope improves from 0.63–0.76 to 0.76–0.92.
 
 The frozen classical reference for later comparisons is now the tuned B1_tv DR (doc 07 §B5).
+
+
+> **Correction appended 2026-12-12 (Stage A audit, `STAGE_A_EVIDENCE_AND_REPRODUCIBILITY_AUDIT.md` §A0).** The 34% pycnidia share is the share at the first lesion image of all 1,024 leaves that ever show a lesion. Most of those leaves were already lesioned at their first image, so that image is not an onset. For the onset images of the 461-leaf at-risk cohort that is actually modelled (456 events), the share with `n_pycn > 0` is **76.3%**. The target remains *first segmenter-detected lesion or damage* (pycnidia are also segmenter outputs). Arguments that rely on '34% of onsets' must use 76.3%. The original text above is unchanged.
+
+
+> **Note appended 2026-12-12 (execution audit, doc 15 §3 F3).** The fix applied after the failed first Stage 6e attempt sets the image-predicted *year* probability to 0 whenever the training set holds a single season (both LOYO directions).
+> So in LOYO the DC/DCR covariate carries only the image-predicted day, while in grouped CV it carries day and year. Cross-season DC/DCR results must be read with this difference. All Stage 6e outputs come from the successful rerun; the failed attempt wrote none. Original text unchanged.

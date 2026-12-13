@@ -167,3 +167,6 @@ Every image, weather, deep or quantum component must show incremental value *ove
 2. **Expand the cohort from 260 to all eligible at-risk leaves (461).**
    - The tabular, metadata and weather analyses can use all 461 immediately.
    - The image analyses need the RGB images and masks for the extra 201 leaves, downloaded from the same public ETH 739194 share and licence as the images already on disk. That is 2,018 observations. At the ~1.3 MB per image seen in the first download, this is about 2.6 GB including masks.
+
+
+> **Correction appended 2026-12-12 (Stage A audit, `STAGE_A_EVIDENCE_AND_REPRODUCIBILITY_AUDIT.md` §A0).** The 34% pycnidia share is the share at the first lesion image of all 1,024 leaves that ever show a lesion. Most of those leaves were already lesioned at their first image, so that image is not an onset. For the onset images of the 461-leaf at-risk cohort that is actually modelled (456 events), the share with `n_pycn > 0` is **76.3%**. The target remains *first segmenter-detected lesion or damage* (pycnidia are also segmenter outputs). Arguments that rely on '34% of onsets' must use 76.3%. The original text above is unchanged.

@@ -215,3 +215,13 @@ The v1 quantum attention block is retired from the framework. The v1 R2.3 ablati
   - `stage7_meta.json`
   - `stage7b_*.csv`
 - **Logs:** `runs/recovery_v2/stage7.log`, `runs/recovery_v2/stage7b.log`.
+
+
+> **Correction appended 2026-12-12 (Stage A audit §B1).** The count "significantly worse in 17 of 30 comparisons with lin/DR at matched λ" double-counts.
+> In add mode, the 4-PC linear head is nearly collinear with the full linear RGB term, so VQC-vs-lin|add and VQC-vs-DR are near-duplicates (identical to 3 decimals for A1_tv).
+> The 30-set also shares its 18 linear-head rows with the 66-set.
+> Under a single Holm correction across all 93 VQC comparisons, the VQC is significantly worse than a classical head in 11 and better in 0; worse than lin/DR at matched λ in 12, better in 0.
+> Two further qualifications:
+> - In replace mode, the VQC sees 4 PCs while DR sees all 29 features, so VQC-replace vs DR is not input-matched. The input-matched contrast is VQC vs lin replace.
+> - The ±0.05 equivalence margin was fixed in code before the Stage 7 outputs existed (timestamp evidence only), not in a pre-registration document.
+> The verdict in §6 is unchanged. The original text above is unchanged.

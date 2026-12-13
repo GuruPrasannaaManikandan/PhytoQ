@@ -134,3 +134,6 @@ The true onset lies somewhere in (L, R], from the last lesion-free image to the 
 - **Primary cohort:** full at-risk, 461 leaves. The v1 260 leaves are kept as a sensitivity cohort.
 - **Primary label handling:** interval-aware hazard. The binary readout is kept, together with its ambiguity flag.
 - **Not changed:** the event definition (`n_lesion > 0`). It reproduces exactly and is the dataset's own output; alternative thresholds are sensitivity analyses only.
+
+
+> **Correction appended 2026-12-12 (Stage A audit, `STAGE_A_EVIDENCE_AND_REPRODUCIBILITY_AUDIT.md` §A0).** The 34% pycnidia share is the share at the first lesion image of all 1,024 leaves that ever show a lesion. Most of those leaves were already lesioned at their first image, so that image is not an onset. For the onset images of the 461-leaf at-risk cohort that is actually modelled (456 events), the share with `n_pycn > 0` is **76.3%**. The target remains *first segmenter-detected lesion or damage* (pycnidia are also segmenter outputs). Arguments that rely on '34% of onsets' must use 76.3%. The original text above is unchanged.

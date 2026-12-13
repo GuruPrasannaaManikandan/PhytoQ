@@ -294,3 +294,6 @@ Brier scores in grouped CV are lowest for B1 (0.216 / 0.182 / 0.136).
 | D8 | Preprocess the 395 new images with the historical crop and resize, writing to a recovery_v2 path | Pending; needed before any image experiment |
 
 **Not started, as instructed:** the full survival-model implementation with image and weather covariates.
+
+
+> **Correction appended 2026-12-12 (Stage A audit, `STAGE_A_EVIDENCE_AND_REPRODUCIBILITY_AUDIT.md` §A0).** The 34% pycnidia share is the share at the first lesion image of all 1,024 leaves that ever show a lesion. Most of those leaves were already lesioned at their first image, so that image is not an onset. For the onset images of the 461-leaf at-risk cohort that is actually modelled (456 events), the share with `n_pycn > 0` is **76.3%**. The target remains *first segmenter-detected lesion or damage* (pycnidia are also segmenter outputs). Arguments that rely on '34% of onsets' must use 76.3%. The original text above is unchanged.
