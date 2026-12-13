@@ -1,0 +1,18 @@
+# Environment that produced the recovery_v2 results (Stages A-G), recorded 2026-12-13.
+# Python 3.13.9 (Anaconda, Windows 11). CPU only.
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.7.2
+torch==2.13.0
+joblib==1.5.2
+pillow==12.3.0
+matplotlib==3.10.6
+pytest==8.4.2
+# Data loading / metadata scripts (pre-existing requirements.txt):
+pyreadr
+requests
+urllib3
+openpyxl
+# Optional, legacy Phase 4 code only (not used by any recovery_v2 result):
+# pennylane==0.45.1
