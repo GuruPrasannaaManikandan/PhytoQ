@@ -1,0 +1,141 @@
+{
+ "completeness": {
+  "g1": {
+   "expected": 378,
+   "found": 378,
+   "failed_recorded": [],
+   "bad": [],
+   "ok": true
+  },
+  "g3": {
+   "expected": 31,
+   "found": 26,
+   "failed_recorded": [
+    "g3__2024_154__D.failed.json",
+    "g3__2024_154__DR.failed.json",
+    "g3__2024_154__R.failed.json",
+    "g3__2024_154__R42.failed.json",
+    "g3__2024_154__cal.failed.json"
+   ],
+   "bad": [],
+   "ok": true
+  },
+  "g6": {
+   "expected": 324,
+   "found": 324,
+   "failed_recorded": [],
+   "bad": [],
+   "ok": true
+  },
+  "g4": {
+   "expected": 162,
+   "found": 162,
+   "failed_recorded": [],
+   "bad": [],
+   "ok": true
+  }
+ },
+ "g1_reproduction": {
+  "cal": {
+   "n_fits": 27,
+   "same_pair": 27,
+   "max_abs_leaf_ll_diff": 0.0,
+   "ok": true
+  },
+  "D": {
+   "n_fits": 27,
+   "same_pair": 27,
+   "max_abs_leaf_ll_diff": 0.0,
+   "ok": true
+  },
+  "R": {
+   "n_fits": 27,
+   "same_pair": 27,
+   "max_abs_leaf_ll_diff": 0.0,
+   "ok": true
+  },
+  "DR": {
+   "n_fits": 27,
+   "same_pair": 27,
+   "max_abs_leaf_ll_diff": 0.0,
+   "ok": true
+  },
+  "P": {
+   "n_fits": 27,
+   "same_pair": 27,
+   "max_abs_leaf_ll_diff": 0.0,
+   "ok": true
+  }
+ },
+ "g1_family_recompute": {
+  "max_dev": {
+   "delta": 5.551115123125783e-17,
+   "ci_lo": 6.938893903907228e-17,
+   "ci_hi": 8.326672684688674e-17,
+   "L3_p": 1.1102230246251565e-16
+  },
+  "holm_max_dev": 5.0133508455729725e-16,
+  "ok": true
+ },
+ "g1_pigeonhole_recompute": {
+  "n_intervals": 2018,
+  "n_plots": 81,
+  "n_dates": 45,
+  "unusable_replicates": 0,
+  "same_replicates_all_contrasts": true,
+  "max_dev": {
+   "est": 9.367506770274758e-17,
+   "lo": 9.627715291671279e-17,
+   "hi": 7.632783294297951e-17
+  },
+  "ok": true
+ },
+ "g3": {
+  "window_checks_all_ok": true,
+  "n": 25,
+  "baseline_max_dev": 1.1102230246251565e-16,
+  "brier_max_dev": 1.1102230246251565e-16,
+  "ok": "True"
+ },
+ "g6": {
+  "table_max_dev": 5.551115123125783e-16,
+  "n_stageC_matching_fits": 42,
+  "reproduction_max_leaf_ll_diff": 0.0,
+  "ok": true
+ },
+ "g4": {
+  "rebuilt_counts": {
+   "excl_gt5d": {
+    "leaves": 396,
+    "events": 392,
+    "intervals": 1936,
+    "censored": 4
+   },
+   "excl_gt3d": {
+    "leaves": 389,
+    "events": 385,
+    "intervals": 1863,
+    "censored": 4
+   },
+   "thr100": {
+    "leaves": 286,
+    "events": 284,
+    "intervals": 825,
+    "censored": 2,
+    "excluded": 174
+   }
+  },
+  "counts_match": true,
+  "delta_max_dev": 2.220446049250313e-16,
+  "ok": true
+ },
+ "integrity": {
+  "n_baseline": 16567,
+  "changed": [
+   ".pytest_cache/v/cache/nodeids",
+   "docs/recovery_v2/16_STAGE_G_DIAGNOSTIC_AND_REMEDIATION_PLAN.md",
+   "docs/recovery_v2/MASTER_RECOVERY_TRACKER.md"
+  ],
+  "missing": []
+ }
+}

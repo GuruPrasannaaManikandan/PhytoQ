@@ -1,0 +1,13 @@
+{
+ "feature_cache_unchanged_since_baseline": true,
+ "R_block_equals_cache": true,
+ "P_block_equals_placl": true,
+ "event_definition_rebuilt_intervals_equal": true,
+ "n_fits": 135,
+ "n_ok": 135,
+ "failures": [],
+ "max_train_nll_absdiff": 0.0,
+ "max_leaf_ll_absdiff": 0.0,
+ "max_risk_absdiff": 0.0,
+ "all_ok": true
+}

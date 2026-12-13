@@ -1,0 +1,91 @@
+check,text,found
+GP1 delta,+0.147,True
+GP1 req1 CI,"0.074, 0.215",True
+GP1 req2 CI,"0.001, 0.066",True
+GP1 class,inconclusive,True
+GP2 delta,+0.144,True
+GP2 req1 CI,"0.074, 0.214",True
+GP2 req2 CI,"0.002, 0.065",True
+GP2 class,inconclusive,True
+GP3 delta,+0.108,True
+GP3 req1 CI,"0.039, 0.178",True
+GP3 req2 CI,"-0.002, 0.053",True
+GP3 class,inconclusive,True
+GP4 delta,+0.138,True
+GP4 req1 CI,"0.069, 0.206",True
+GP4 req2 CI,"0.001, 0.063",True
+GP4 class,inconclusive,True
+GP5 delta,+0.130,True
+GP5 req1 CI,"0.060, 0.196",True
+GP5 req2 CI,"0.002, 0.060",True
+GP5 class,inconclusive,True
+GP6 delta,+0.095,True
+GP6 req1 CI,"0.031, 0.160",True
+GP6 req2 CI,"-0.004, 0.047",True
+GP6 class,inconclusive,True
+GP7 delta,+0.075,True
+GP7 req1 CI,"0.018, 0.135",True
+GP7 req2 CI,"-0.004, 0.041",True
+GP7 class,inconclusive,True
+GP8 delta,+0.072,True
+GP8 req1 CI,"0.015, 0.130",True
+GP8 req2 CI,"-0.004, 0.039",True
+GP8 class,inconclusive,True
+GP9 delta,+0.228,True
+GP9 req1 CI,"0.150, 0.304",True
+GP9 req2 CI,"0.018, 0.085",True
+GP9 class,inconclusive,True
+R-R42,"+0.009 (-0.008, 0.024)",True
+DR-DR42,"+0.014 (0.002, 0.024)",True
+Y-cal,"+0.010 (-0.013, 0.028)",True
+season share,"0.02 (95% CI -0.14, 0.15)",True
+subset C0,"(0.017, 0.049)",True
+subset C1,"(-0.022, 0.022)",True
+subset C2,"(-0.015, 0.044)",True
+subset C3,"(0.009, 0.045)",True
+G3 2023_154 BS,| 0.263 | 0.285 | 0.264 |,True
+G3 2023_154 BSS CI,"(-0.342, 0.697)",True
+G3 2023_154 dBS CI,"(0.001, 0.004)",True
+G3 2023_154 prevalence/base,| 0.630 | 0.402 (356),True
+G3 2023_154 slope,/ 11.1,True
+G3 2023_157 BS,| 0.264 | 0.309 | 0.265 |,True
+G3 2023_157 BSS CI,"(0.070, 0.256)",True
+G3 2023_157 dBS CI,"(-0.006, 0.005)",True
+G3 2023_157 prevalence/base,| 0.667 | 0.372 (417),True
+G3 2023_157 slope,/ 7.0,True
+G3 2023_160 BS,| 0.214 | 0.315 | 0.234 |,True
+G3 2023_160 BSS CI,"(-0.176, 0.844)",True
+G3 2023_160 dBS CI,"(-0.018, 0.044)",True
+G3 2023_160 prevalence/base,| 0.703 | 0.377 (469),True
+G3 2023_160 slope,/ 4.7,True
+G3 2024_157 BS,| 0.776 | 0.797 | 0.781 |,True
+G3 2024_157 BSS CI,"(0.027, 0.028)",True
+G3 2024_157 dBS CI,"(0.005, 0.006)",True
+G3 2024_157 prevalence/base,| 0.846 | 0.029 (103),True
+G3 2024_157 slope,/ -8.7,True
+G3 2024_160 BS,| 0.140 | 0.296 | 0.139 |,True
+G3 2024_160 BSS CI,"(0.224, 0.780)",True
+G3 2024_160 dBS CI,"(-0.038, 0.035)",True
+G3 2024_160 prevalence/base,| 0.841 | 0.438 (185),True
+G3 2024_160 slope,/ 0.26,True
+G3 decision,not established,True
+G3 decision json,"{'R': 'not established', 'DR': 'not established', 'R42': 'not established'}",True
+G6 cal loyo_2324 0.01,"(0.22, 0.49)",True
+G6 cal loyo_2423 0.01,"(0.98, 1.93)",True
+G6 cal loyo_2324 1.0,"(0.06, 0.21)",True
+G6 cal loyo_2423 1.0,"(0.17, 0.67)",True
+G6 cal loyo_2324 100.0,"(0.00, 0.10)",True
+G6 cal loyo_2423 100.0,"(-0.18, 0.29)",True
+G6 DR loyo_2324 0.01,"(0.14, 0.61)",True
+G6 DR loyo_2423 0.01,"(0.90, 1.74)",True
+G6 DR loyo_2324 1.0,"(-0.06, 0.21)",True
+G6 DR loyo_2423 1.0,"(0.10, 0.61)",True
+G6 DR loyo_2324 100.0,"(-0.08, 0.10)",True
+G6 DR loyo_2423 100.0,"(-0.31, 0.23)",True
+G6 decision,"{'cal': 'inconclusive', 'DR': 'inconclusive'}",True
+G6 availability,"688 of 1,704",True
+G4 excl_gt5d,"+0.256 (0.170, 0.338)",True
+G4 excl_gt3d,"+0.288 (0.206, 0.361)",True
+G4 thr100,"+0.008 (-0.066, 0.073)",True
+G4 thr100 cohort,286 (284),True
+verify all ok,,True

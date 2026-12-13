@@ -1,0 +1,27 @@
+{
+ "n_checks": 96,
+ "n_ok": 96,
+ "failed": [],
+ "figures": {
+  "figures_recovery_v2/fig1_onset_timing_by_season.png": true,
+  "figures_recovery_v2/fig2_primary_contrasts.png": true,
+  "figures_recovery_v2/fig3_quantum_vs_classical.png": true,
+  "figures_recovery_v2/fig5_sensitivity_RGB_gain.png": true,
+  "figures_recovery_v2/fig4_reliability_H3.png": true
+ },
+ "figures_ok": true,
+ "n_references": 37,
+ "references_failed": [],
+ "restricted_term_counts": {
+  "pre-symptomatic": 4,
+  "early warning": 1,
+  "early-warning": 2,
+  "quantum advantage": 1,
+  "external validation": 5,
+  "infection": 5,
+  "forecast": 13,
+  "first visible": 1,
+  "symptom-free": 0,
+  "lesion-free": 1
+ }
+}

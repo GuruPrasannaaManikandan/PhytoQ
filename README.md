@@ -1,5 +1,13 @@
 # PhytoQ
 
+> **Repository status (2026-12-13): read this first.**
+> This repository went through a full scientific recovery (`docs/recovery_v2/`). The authoritative results are the recovery_v2 analyses, and the current manuscript is `paper/PHYTOQ_MANUSCRIPT_DRAFT.md`, with the supplement `paper/PHYTOQ_SUPPLEMENTARY_DRAFT.md`.
+> - **Outcome:** time to the *first segmenter-counted lesion object (size- and area-gated)* on field wheat leaves. It is not infection onset or the first biological symptom.
+> - **Main findings:** hand-crafted colour features give a within-season estimate of +0.15 nats per leaf, which is not statistically supported under the pre-specified inference rule and is consistent with tracking damage already present. Forward forecasting was not established; cross-season transfer failed; simulated quantum circuits gave no advantage.
+> - **Evidence and claims:** docs 16–23, with the claim-to-evidence matrix in doc 22. Reproduction: docs 13 and 23 and `requirements-recovery_v2.txt`. Data and artifact locations: `docs/recovery_v2/ARTIFACTS_AND_DATA_LOCATIONS.md`.
+> - **Below this box** is the original pre-recovery project description, retained for history. Several of its claims, including the forecasting framing, the strict pre-lesion cohort interpretation and "external" validation, were withdrawn or revised. Superseded materials are listed in `paper/SUPERSEDED.md`.
+
+
 **Hybrid Quantum-Classical Multimodal Temporal Framework for Pre-Lesion-Threshold Foliar Disease Emergence Forecasting**
 
 PhytoQ is a **100% software-only computational research framework** investigating whether longitudinal wheat leaf RGB imagery and strictly causal meteorological dynamics can forecast future foliar disease lesion emergence (`H3`: `+3 d`, `H5`: `+5 d`, `H7`: `+7 d`) before visible necrotic lesions cross an established severity threshold (`class 85`).
