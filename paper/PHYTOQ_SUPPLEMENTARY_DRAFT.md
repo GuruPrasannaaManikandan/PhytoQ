@@ -42,7 +42,7 @@ Damage at the 2,023 origins (`stageG/diag/origin_mask_classes.csv`). `event_H3` 
 | any detected damage class | 1620 | 0.801 | 1306 | 0.593 |
 | no detected damage | 403 | 0.199 | 330 | 0.130 |
 
-## S1. Cohort, events and censoring (source: `stageD/D1_event_censoring_audit.json`)
+## S1. Cohort, events and censoring (source: `stageD/D1_event_censoring_audit.json`; its field `right_censored_leaves` = 5 counts all non-event leaves, including the single-image leaf, as verified at leaf level in doc 32)
 
 | Quantity | Value |
 |---|---|
@@ -50,8 +50,10 @@ Damage at the 2,023 origins (`stageG/diag/origin_mask_classes.csv`). `event_H3` 
 | Excluded: counted lesion object at first image | 568 |
 | At-risk leaves | 461 |
 | Event leaves | 456 |
-| Right-censored leaves | 5 |
-| Leaves without an interval (single image) | 1 |
+| Leaves without an event | 5 |
+| of which right-censored after two or more images | 4 |
+| of which single image, no likelihood interval | 1 |
+| Scored leaves (456 events + 4 right-censored) | 460 |
 | Likelihood intervals | 2018 |
 | Prediction origins | 2023 |
 | Ambiguous labels H3 / H5 / H7 | 372 / 240 / 160 |
@@ -447,7 +449,7 @@ Plot-cluster bootstrap with Holm within each family; descriptive. S4 heading row
 
 **Registered vs post-hoc**
 - The registered B = 2,000 analysis left every comparison "inconclusive" because of a test-resolution defect. This table is the approved post-hoc sensitivity analysis and does not replace the registered result.
-- The linear head's output scale was unpenalised, while the circuit parameters were penalised.
+- Only the readout weights were penalised, for every head. The linear head's unpenalised input scale can absorb that penalty, whereas the bounded circuit outputs cannot, so the comparison favours the linear head.
 
 | protocol | A | mode_A | B | delta | ci_lo | ci_hi | equiv_0p03 | p_holm |
 |---|---|---|---|---|---|---|---|---|
@@ -572,7 +574,9 @@ Plot-cluster bootstrap with Holm within each family; descriptive. S4 heading row
 | loyo_2423 | fx_frozen_wide | replace | fx_rff | -0.0485 | -0.0946 | -0.0059 | False | 1.0000 |
 | loyo_2423 | fx_frozen_wide | replace | fx_poly2 | -0.4321 | -0.5956 | -0.2456 | False | 0.0104 |
 
-## S10. Deviations from pre-registered protocols
+## S10. Deviations from pre-specified analysis plans
+
+"Registered" and "pre-specified" in this supplement refer to analyses fixed in a written, project-internal analysis plan before the corresponding models were fitted. The plans were not lodged in a public registry.
 
 | Stage | ID | Deviation |
 |---|---|---|

@@ -1,0 +1,260 @@
+{
+ "forward": {
+  "n": 96,
+  "n_in_latex": 93,
+  "failed": [
+   {
+    "check": "R-R42 abstract",
+    "numbers": [
+     "0.009",
+     "90",
+     "−0.008",
+     "0.024"
+    ],
+    "in_g10": true,
+    "in_latex": false
+   },
+   {
+    "check": "abstract C1",
+    "numbers": [
+     "−0.000",
+     "95",
+     "−0.022",
+     "0.022"
+    ],
+    "in_g10": true,
+    "in_latex": false
+   },
+   {
+    "check": "abstract thr100",
+    "numbers": [
+     "0.008",
+     "95",
+     "−0.066",
+     "0.073"
+    ],
+    "in_g10": true,
+    "in_latex": false
+   }
+  ]
+ },
+ "net_benefit_check": {
+  "values": {
+   "cal H3": "0.079",
+   "R H3": "0.082",
+   "R H5": "−0.008",
+   "R H7": "−0.027"
+  },
+  "found_in_order": true,
+  "thresholds_saved": [
+   "0.2",
+   "0.3",
+   "0.4",
+   "0.5",
+   "0.6"
+  ]
+ },
+ "pennylane_tolerance_check": true,
+ "reverse": {
+  "numbers_not_in_g10": [],
+  "allowed_exceptions": {
+   "173": "Fig. 1 caption: 2023 event count, shown in the G10 Fig. 1 panel title (source CSV)",
+   "283": "Fig. 1 caption: 2024 event count, shown in the G10 Fig. 1 panel title (source CSV)",
+   "0.05": "Fig. 2/3 captions: Holm p < 0.05 marker rule, from the G10 Fig. 2/3 image text",
+   "10": "Fig. 5 description: 10 equal-count bins (G10 Fig. 4 caption)",
+   "0.082": "net benefit R H3 t=0.4 (stageC_binary_metrics.csv)",
+   "−0.027": "net benefit R H7 t=0.4 (same)",
+   "0.2": "net-benefit threshold range start (nb_t0.2)",
+   "0.4": "net-benefit threshold (nb_t0.4)",
+   "0.6": "net-benefit threshold range end (nb_t0.6)",
+   "−12": "10^-12 PennyLane agreement tolerance (tests/recovery_v2/test_quantum_surv.py)"
+  }
+ },
+ "front_matter": {
+  "abstract_words": 244,
+  "abstract_150_250": true,
+  "abstract_one_paragraph": true,
+  "abstract_abbreviations": [],
+  "abstract_has_cite": false,
+  "abstract_has_display_math": false,
+  "keywords": [
+   "Cross-validation",
+   "image analysis",
+   "interval censoring",
+   "plant phenotyping",
+   "quantum machine learning",
+   "survival analysis"
+  ],
+  "keywords_alphabetical": true,
+  "abstract_keywords_before_maketitle": true,
+  "EOD_before_end_document": true,
+  "titlepgskip": true,
+  "markboth": true,
+  "PARstart": true
+ },
+ "preamble_packages": [
+  "cite",
+  "amsmath,amssymb,amsfonts",
+  "algorithmic",
+  "graphicx",
+  "textcomp"
+ ],
+ "forbidden_commands_in_source": {
+  "\\fontsize": 0,
+  "\\small": 0,
+  "\\footnotesize": 0,
+  "\\scriptsize": 0,
+  "\\vspace*": 0,
+  "\\enlargethispage": 0,
+  "hyperref": 0,
+  "eqnarray": 0,
+  "\\resizebox": 0
+ },
+ "references": {
+  "n_bibitems": 38,
+  "undefined": [],
+  "uncited": [],
+  "bib_in_citation_order": true
+ },
+ "figure_order": [
+  [
+   "fig:timing",
+   "1"
+  ],
+  [
+   "fig:contrasts",
+   "2"
+  ],
+  [
+   "fig:quantum",
+   "3"
+  ],
+  [
+   "fig:sensitivity",
+   "4"
+  ],
+  [
+   "fig:reliability",
+   "5"
+  ]
+ ],
+ "figures_in_citation_order": true,
+ "table_order": [
+  [
+   "tab:damage",
+   "1"
+  ],
+  [
+   "tab:covsets",
+   "2"
+  ],
+  [
+   "tab:registered",
+   "3"
+  ],
+  [
+   "tab:imagefamily",
+   "4"
+  ],
+  [
+   "tab:subsets",
+   "5"
+  ],
+  [
+   "tab:eventdef",
+   "6"
+  ],
+  [
+   "tab:crossseason",
+   "7"
+  ],
+  [
+   "tab:forward",
+   "8"
+  ]
+ ],
+ "tables_in_citation_order": true,
+ "template_files_unchanged": {
+  "ieeeaccess.cls": true,
+  "IEEEtran.cls": true,
+  "logo.png": true,
+  "notaglinelogo.png": true,
+  "bullet.png": true
+ },
+ "pdf_pages": 12,
+ "pdf_page_size": "576 x 782.929 pts",
+ "pdf_fonts_not_embedded": [],
+ "log": {
+  "errors": 0,
+  "undefined_refs": false,
+  "overfull_content": [
+   "Overfull \\hbox (9.2679pt too wide) in paragraph at lines 33--33",
+   "Overfull \\hbox (9.2679pt too wide) in paragraph at lines 33--33"
+  ]
+ },
+ "restricted_terms": {
+  "pre-symptomatic": [
+   "size and by the marked leaf area; it is not infection onset and not a pre-symptomatic event. Of 1,029 imaged leaves, 461 had no counted",
+   "es .  This study began as a ``hybrid quantum multimodal framework for pre-symptomatic disease prediction''. Audits of that work found l",
+   "''. Audits of that work found label and leakage problems; unsupported pre-symptomatic and quantum-benefit claims; a cross-season evalua",
+   "owth.   What the Results Do Not Show  The results are not evidence of pre-symptomatic, early-warning or pathogen-specific detection. Th"
+  ],
+  "early warning": [
+   "most consistent with tracking damage already present rather than with early warning. Forward forecasting within a season was not esta"
+  ],
+  "early-warning": [
+   "thin-season description of time to the event, not as a forecasting or early-warning model (Sections – ).   Design, Embedding and Feat",
+   "Results Do Not Show  The results are not evidence of pre-symptomatic, early-warning or pathogen-specific detection. The event is defi"
+  ],
+  "quantum advantage": [
+   "herefore attribute them to penalty selection, not to the circuits. No quantum advantage is claimed.     Simulated four-qubit circuits ver"
+  ],
+  "external validation": [
+   "-benefit claims; a cross-season evaluation that had been described as external validation; and a forward-forecasting evaluation that used t",
+   " other (leave-one-year-out, LOYO) is a cross-season stress test , not external validation. Forward chaining (Section ) is the temporal eval",
+   "season results are a stress test with n = 2 environments; there is no external validation.  Ground truth and event: There is no molecular o",
+   "rowth-stage models, thermal time); add sites and seasons, for genuine external validation; add pathological ground truth and lesion-level t"
+  ],
+  "infection": [
+   "n object, gated by object size and by the marked leaf area; it is not infection onset and not a pre-symptomatic event. Of 1,029 i",
+   " damage already present at prediction origins and make no claim about infection, pathogen identity or first symptoms.  Model. An ",
+   "is therefore a threshold crossing of an automated detector. It is not infection onset, pathogen detection or the first biological",
+   ", descriptive results are given in Table . C2 is not pathogen-free or infection-free: latent infection and detector false negativ",
+   "re given in Table . C2 is not pathogen-free or infection-free: latent infection and detector false negatives are unmeasured. The ",
+   "event is defined by a segmenter applied to visible RGB images, and no infection or pathogen ground truth exists.   Inference  The"
+  ],
+  "forecast": [
+   "acking damage already present rather than with early warning. Forward forecasting within a season was not established, cross-sea",
+   "luation that had been described as external validation; and a forward-forecasting evaluation that used the test-set prevalence a",
+   "ce of the evaluation sample. That is a descriptive climatology, not a forecast available in advance. Forward chaining uses a tra",
+   " model; and (iii) for 2024, the calendar model fitted on all of 2023. Forecasting was called supported only if, at ≥ 2 evaluable",
+   "trospective, within-season description of time to the event, not as a forecasting or early-warning model (Sections – ).   Design",
+   "met all criteria, in either season, for R, for DR or for R42: forward forecasting is not established . Skill over the base rate ",
+   " with training-only selection showed that early-season data could not forecast later events: base rates and calendar hazards shi",
+   "rossed dependence that plot-level resampling ignores. Fourth, forward-forecasting evaluations must use training-only baselines a",
+   "tion and time: Cross-season transfer failed in one direction. Forward forecasting was not established, one forward-chaining wind",
+   "t read as tracking the progression of damage already present. Forward forecasting within a season was not established, cross-sea"
+  ],
+  "first visible": [],
+  "symptom-free": [],
+  "lesion-free": [
+   "t: interval censoring matters even with near-daily imaging. Second, ``lesion-free'' origins defined by a detector's counting thresh"
+  ],
+  "onset": [
+   "gated by object size and by the marked leaf area; it is not infection onset and not a pre-symptomatic event. Of 1,029 imaged ",
+   "re a threshold crossing of an automated detector. It is not infection onset, pathogen detection or the first biological sympt"
+  ],
+  "significant": []
+ },
+ "boundaries_present": {
+  "outcome definition": true,
+  "not infection onset": true,
+  "not pre-symptomatic": true,
+  "RGB not independent early warning": true,
+  "forecasting not demonstrated": true,
+  "heading inconclusive / 40.4%": true,
+  "no quantum advantage": true,
+  "cross-season not established": true,
+  "R retrospective": true
+ }
+}
