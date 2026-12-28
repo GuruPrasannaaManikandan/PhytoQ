@@ -21,7 +21,7 @@
 {[Surname] \headeretal: Colour Features and Time to Lesion Detection}
 
 \begin{abstract}
-Image sequences of field-grown leaves invite the question of how soon an automated lesion detector will first count a lesion on a leaf. We addressed it with interval-censored survival analysis of a public data set of geometrically aligned wheat leaf image sequences from one site and two seasons. The outcome was the first segmenter-counted lesion object, gated by object size and by the marked leaf area; it is not infection onset and not a pre-symptomatic event. Of 1,029 imaged leaves, 461 had no counted object at their first image and provided 2,023 prediction origins from 81 plots, and 60.8\% of these origins already contained lesion-class pixels and 80.1\% some detected damage. Delayed-entry survival models with a calendar-time spline baseline were compared under plot-grouped cross-validation. Adding hand-crafted colour features gave an estimated within-season gain of 0.147 nats per leaf in held-out log-likelihood (plot-bootstrap 95\% confidence interval 0.074 to 0.215, 2,000 resamples), but the gain was not statistically supported once shared imaging dates and cross-validation overlap were accounted for. The estimate was unchanged when damage-labelled pixels were excluded, indistinguishable from zero on origins without lesion-class pixels, and absent under an earlier 100-pixel event threshold, a pattern most consistent with tracking damage already present rather than with early warning. Forward forecasting within a season was not established, cross-season transfer failed in one direction, a heading-date time scale helped only under flexible baselines and was unavailable at 40.4\% of origins, and within a season no simulated four-qubit circuit outperformed its matched classical control.
+How long before an automated detector counts its first lesion on a tagged leaf? We treat that as a time-to-event question and answer it with interval-censored survival analysis of public, geometrically aligned wheat leaf image sequences from one site over two seasons. The outcome is narrow: the first lesion object the segmenter counts, gated by object size and marked leaf area. It is not infection onset, and not a pre-symptomatic event. Of 1,029 imaged leaves, 461 had no counted object in their first image and supplied 2,023 prediction origins across 81 plots. Few were clean: 60.8\% already held lesion-class pixels, 80.1\% some detected damage. We compared delayed-entry survival models with a calendar-time spline baseline under plot-grouped cross-validation. Hand-crafted colour features raised held-out log-likelihood within a season by an estimated 0.147 nats per leaf (plot-bootstrap 95\% confidence interval 0.074 to 0.215, 2,000 resamples). The gain did not survive scrutiny: once shared imaging dates and cross-validation overlap were accounted for, it was no longer statistically supported. Excluding damage-labelled pixels left it untouched; on origins without lesion-class pixels it was indistinguishable from zero; under an earlier 100-pixel threshold it vanished. That pattern fits a model tracking damage already present rather than one warning early. The rest was negative or inconclusive: forward forecasting within a season was not established, cross-season transfer failed in one direction, a heading-date scale helped only under flexible baselines and was unavailable at 40.4\% of origins, and no simulated four-qubit circuit beat its matched classical control.
 \end{abstract}
 
 \begin{keywords}
@@ -35,55 +35,56 @@ Cross-validation, image analysis, interval censoring, plant phenotyping, quantum
 \section{Introduction}
 \label{sec:introduction}
 
-\PARstart{F}{oliar} diseases of wheat, such as Septoria tritici blotch, cause substantial yield losses \cite{fones2015,savary2019}. Imaging-based phenotyping can quantify symptoms at scale \cite{mahlein2016,karisto2018}, and deep learning now detects and segments foliar lesions in field images \cite{mohanty2016,zenkl2025}.
+\PARstart{F}{oliar} diseases of wheat, Septoria tritici blotch among them, cost growers a great deal of yield \cite{fones2015,savary2019}. Imaging-based phenotyping can measure symptoms at scale \cite{mahlein2016,karisto2018}, and deep networks now find and segment foliar lesions in field photographs \cite{mohanty2016,zenkl2025}.
 
-Image sequences of tagged leaves make it possible to ask \emph{when} an automated detector will first count a lesion on a leaf. Answering this requires an explicit time-to-event formulation; handling of the fact that the event is observed only between imaging dates; validation that respects the clustered, seasonal structure of field trials \cite{roberts2017}; and a precise statement of what the detector's event is, and of what the leaves already show before it.
+Photographing the same tagged leaf day after day allows a sharper question: \emph{when} does an automated detector first count a lesion on it? Answering it honestly takes four things. The question must be posed as a time-to-event problem. The analysis must cope with an event seen only between two imaging dates. Validation must respect the clustered, seasonal structure of a field trial \cite{roberts2017}. And the detector's event must be stated precisely, along with what the leaves already show before it fires.
 
-Quantum machine learning (QML) has been proposed for small-data problems \cite{biamonte2017,havlicek2019,schuld2019}. Careful benchmarks show that claimed advantages often disappear against well-tuned classical baselines \cite{bowles2024}.
+Quantum machine learning (QML) is often put forward for problems with little data \cite{biamonte2017,havlicek2019,schuld2019}. Careful benchmarking deflates such claims: against well-tuned classical baselines, the reported advantages frequently evaporate \cite{bowles2024}.
 
-This study began as a ``hybrid quantum multimodal framework for pre-symptomatic disease prediction''. Audits of that work found label and leakage problems; unsupported pre-symptomatic and quantum-benefit claims; a cross-season evaluation that had been described as external validation; and a forward-forecasting evaluation that used the test-set prevalence as its reference. We report the remediated study. Its contributions are as follows.
+This study began life as a ``hybrid quantum multimodal framework for pre-symptomatic disease prediction''. It did not survive its own audits. Those turned up label and leakage problems, pre-symptomatic and quantum-benefit claims the evidence did not support, a cross-season evaluation misdescribed as external validation, and a forward-forecasting evaluation that scored itself against the prevalence of its own test set. What follows is the remediated study, and its contributions are these.
 \begin{enumerate}
-\item \emph{Target.} A precisely defined event: the first segmenter-counted lesion object (size- and area-gated) on a tagged leaf with no counted object at its first image. We characterise the damage already present at prediction origins and make no claim about infection, pathogen identity or first symptoms.
-\item \emph{Model.} An interval-censored, delayed-entry survival model with a calendar-spline baseline and time-varying covariates, evaluated by held-out log-likelihood, calibration and discrimination.
-\item \emph{What the image signal reflects.} Pre-specified tests of whether colour features add information beyond season, design and existing detected damage, and of whether the signal survives exclusion of damage pixels and alternative event definitions.
-\item \emph{Inference.} A pre-specified three-part rule that accounts for plot clustering, crossed imaging-date dependence and cross-validation overlap.
-\item \emph{Quantum comparison.} A pre-specified comparison of simulated variational circuits against input-matched and frequency-matched classical controls.
-\item \emph{Temporal and cross-season evaluation.} Forward chaining with training-only baselines and a constant-hazard tail, and a heading-date time scale compared at common smoothing. Negative results of these analyses are reported.
+\item \emph{Formulation.} We cast the first automated detection of a lesion on field leaf image sequences as an interval-censored, delayed-entry time-to-event problem, with a calendar-spline baseline and plot-grouped cross-validation.
+\item \emph{What the signal reflects.} We quantify the damage already present at ``lesion-free'' origins, 80.1\% of which carried some, and show by pre-specified tests that the colour signal is consistent with tracking it rather than with early warning.
+\item \emph{Inference.} We apply a rule fixed in advance that accounts for plot clustering, the crossed dependence of shared imaging dates, and overlap between cross-validation training sets; under it the colour estimate is not supported.
+\item \emph{Quantum comparison.} We compare simulated variational circuits against input-matched and frequency-matched classical controls on a survival objective, the comparison fixed in advance, and report the outcome as a negative result.
 \end{enumerate}
 
 \section{Related Work}
 
 \subsection{Wheat Disease Phenotyping}
-Septoria tritici blotch is a major disease of European wheat \cite{fones2015}, and pathogens and pests cause large global yield losses \cite{savary2019}. Automated image analysis of leaves has ranked cultivar resistance to Septoria tritici blotch \cite{karisto2018}. High-resolution canopy imaging combined with deep learning and dynamic modelling separates disease from senescence \cite{anderegg2023}, and deep segmentation detects and quantifies lesions and pycnidia in the field \cite{zenkl2022,zenkl2025}. The image sequences analysed here come from the data set of Anderegg and McDonald \cite{andereggmcdonald2026}; the data record is \cite{anderegg2025}. Imaging-sensor approaches to disease detection are reviewed in \cite{mahlein2016}.
+Septoria tritici blotch ranks among the more serious diseases of European wheat \cite{fones2015}, and pathogens and pests together take a large share of global yield \cite{savary2019}. Automated leaf-image analysis has ranked cultivar resistance to the disease \cite{karisto2018}, and Mahlein \cite{mahlein2016} reviews imaging sensors more broadly. Pairing high-resolution canopy imaging with deep learning and dynamic modelling pulls disease apart from senescence \cite{anderegg2023}, and deep segmentation picks out and quantifies lesions and pycnidia in the field \cite{zenkl2022,zenkl2025}. Our image sequences come from Anderegg and McDonald \cite{andereggmcdonald2026}, the data record being \cite{anderegg2025}.
 
 \subsection{Image-Based Plant Disease Modelling}
-Convolutional networks classify disease from leaf images with high accuracy under laboratory conditions \cite{mohanty2016}. That success does not transfer automatically to field conditions or to time-to-event questions. We use an ImageNet-pretrained ResNet-18 \cite{he2016} as the deep-embedding baseline.
+Under laboratory conditions, convolutional networks classify disease from leaf images very accurately \cite{mohanty2016}. None of that transfers for free to a field, or to a question about timing. Our deep-embedding baseline is an ImageNet-pretrained ResNet-18 \cite{he2016}.
 
 \subsection{Survival Modelling With Interval Censoring}
-Interval-censored data arise whenever an event is detected only at inspection times \cite{turnbull1976,lindsey1998}. Proportional-hazards regression \cite{cox1972} and flexible parametric spline baselines \cite{royston2002} underlie our model. We follow prediction-model reporting guidance \cite{collins2015} and treat calibration as a primary property \cite{vancalster2019}; clinical usefulness is summarised by net benefit \cite{vickers2006}.
+Whenever an event can only be caught at an inspection, the resulting data are interval-censored \cite{turnbull1976,lindsey1998}. Our model rests on proportional-hazards regression \cite{cox1972} and on flexible parametric spline baselines \cite{royston2002}. We follow established reporting guidance for prediction models \cite{collins2015}, and treat calibration as a first-class property rather than an afterthought \cite{vancalster2019}. Net benefit summarises usefulness in a decision \cite{vickers2006}.
 
 \subsection{Multimodal Learning, Generalisation and Inference}
-Multimodal fusion is surveyed in \cite{baltrusaitis2019}. Distribution shift between environments is a central failure mode of applied machine learning \cite{koh2021}. With clustered and temporally structured data, cross-validation must block on the dependence structure \cite{roberts2017}, and repeated cross-validation needs corrected variance estimates \cite{nadeau2003}. Bootstrap inference with clustered data should resample clusters \cite{field2007,efron1993}; for crossed factors, rows and columns can be resampled independently \cite{owen2007}. Multiple comparisons are controlled with Holm's procedure \cite{holm1979}.
+Baltru\v{s}aitis et al. survey multimodal fusion \cite{baltrusaitis2019}. Shift in distribution from one environment to the next remains a central way applied machine learning fails \cite{koh2021}. When data are clustered and ordered in time, cross-validation has to block on that dependence \cite{roberts2017}, and repeated cross-validation needs its variance corrected \cite{nadeau2003}. Bootstrapping clustered data means resampling clusters \cite{field2007,efron1993}; where factors are crossed, rows and columns can be resampled independently \cite{owen2007}. We control multiple comparisons with Holm's procedure \cite{holm1979}.
 
 \subsection{Quantum Machine Learning and Feature Maps}
-Variational circuits and quantum kernels embed data in Hilbert space \cite{havlicek2019,schuld2019,cerezo2021}. Angle-encoded circuits compute truncated Fourier series of their inputs \cite{schuld2021}, which motivates our frequency-matched trigonometric control. Trainability can be limited by barren plateaus \cite{mcclean2018}, and effective dimension has been proposed as a capacity measure \cite{abbas2021}. Classical models trained on data can match quantum models on many tasks \cite{huang2021}, and systematic benchmarks find that classical baselines frequently match or outperform small quantum models \cite{bowles2024}. The benchmark simulations used PyTorch \cite{paszke2019}; the original PhytoQ model used PennyLane \cite{bergholm2018}.
+Variational circuits and quantum kernels embed data in a Hilbert space \cite{havlicek2019,schuld2019,cerezo2021}. An angle-encoded circuit computes a truncated Fourier series of its inputs \cite{schuld2021}, which is what motivates the frequency-matched trigonometric control we use below. Barren plateaus can stall training \cite{mcclean2018}, and effective dimension has been offered as a capacity measure \cite{abbas2021}. On many tasks classical models trained on data match quantum ones \cite{huang2021}, and systematic benchmarking finds classical baselines matching or beating small quantum models more often than not \cite{bowles2024}. We ran the benchmark simulations in PyTorch \cite{paszke2019}; the original PhytoQ model used PennyLane \cite{bergholm2018}.
+
+\subsection{Research Gap}
+Two lines of work bear on this question, and neither answers it. Image-sequence studies of foliar disease model symptoms already present: the growth rate of existing lesions, fitted by random forest on this same imaging programme \cite{anderegg2026growth}; the imaging and tracking method that produced the sequences \cite{sympathique2024}; and spatiotemporal prediction of future symptom images in another species \cite{yao2024}. None is a time-to-event model. Survival analysis has been used in botanical epidemiology for some two decades \cite{scherm2004}, and interval censoring applied to ordinal severity scales \cite{chiang2023}, but event times there are scored by eye rather than taken from images. Quantum circuits have been fitted to clinical survival data \cite{qsurvclin,qsurvarxiv}, though without a frequency-matched classical control. Neither line treats a segmenter's first detection of a lesion as an interval-censored event, and neither asks whether an apparent early signal merely tracks damage already present at the prediction origin.
 
 \section{Dataset}
 
 \subsection{Source}
-We used high-resolution leaf image sequences with geometric alignment (CC BY 4.0) \cite{anderegg2025,andereggmcdonald2026}. Tagged wheat leaves in field plots were photographed repeatedly over two seasons, 2023 and 2024, at one ETH Zurich site. The images come with aligned segmentation masks and per-image lesion counts, lesion area (percentage of leaf area covered by lesions, PLACL) and pycnidia, plus plot-level design (genotype, treatment, block) and heading dates.
+We worked from a published set of high-resolution, geometrically aligned leaf image sequences, released under CC BY 4.0 \cite{anderegg2025,andereggmcdonald2026}. Tagged wheat leaves in field plots were photographed repeatedly across two seasons, 2023 and 2024, at a single ETH Zurich site. Each image arrives with an aligned segmentation mask, per-image counts of lesions and pycnidia, lesion area (percentage of leaf area covered by lesions, PLACL), and the plot-level design variables (genotype, treatment, block) and heading dates.
 
 \subsection{Event}
-The event is the \emph{first segmenter-counted lesion object (size- and area-gated)}. The data set's processing code counts a lesion when a connected component of the lesion class (mask value 85) survives the pipeline's size filters (components below 1,000 pixels after watershed and morphological cleaning are discarded) and lies inside the white-ink marker polygon that delimits the tagged leaf area. We determined this from the published processing code \cite{sympathique}, which the data descriptor \cite{andereggmcdonald2026} identifies as the data set's alignment, segmentation and tracking code (Supplementary Material, Section S0). The event is therefore a threshold crossing of an automated detector. It is not infection onset, pathogen detection or the first biological symptom.
+Our event is the \emph{first segmenter-counted lesion object (size- and area-gated)}. The data set's own processing code registers a lesion when a connected component of the lesion class (mask value 85) gets past the pipeline's size filters, which discard anything under 1,000 pixels after watershed and morphological cleaning, and when it falls inside the white-ink marker polygon bounding the tagged leaf area. We established this from the published processing code \cite{sympathique}, which the data descriptor \cite{andereggmcdonald2026} names as the data set's alignment, segmentation and tracking code (Supplementary Material, Section S0). The event is thus a detector crossing a threshold. It is not infection onset, not pathogen detection, and not the first biological symptom. Nor is it Septoria-specific: the mask vocabulary also covers rust, present at 57.9\% of our origins (Table~\ref{tab:damage}).
 
 \subsection{Mask Classes}
-The aligned masks label each pixel as background (0), healthy-leaf label (42), lesion (85), insect damage (127), powdery mildew (170), pycnidia (212) or rust (255). The class meanings were verified against the published leaf tables for all 2,023 origins: healthy and insect-damage areas match exactly; total leaf area equals the sum of the leaf classes; and PLACL equals (lesion + pycnidia) / (healthy + lesion + pycnidia). No powdery-mildew pixels occur.
+Every pixel in an aligned mask carries one of seven labels: background (0), healthy leaf (42), lesion (85), insect damage (127), powdery mildew (170), pycnidia (212) or rust (255). We checked what these classes mean against the published leaf tables, for all 2,023 origins. Healthy and insect-damage areas matched exactly, total leaf area came out as the sum of the leaf classes, and PLACL reproduced as (lesion + pycnidia) / (healthy + lesion + pycnidia). Powdery mildew never appears.
 
 \subsection{Cohort}
-Of 1,029 imaged leaves, 568 already had a counted lesion object at their first image and were excluded (Supplementary Material, Section S1). The remaining 461 leaves (175 in 2023, 286 in 2024; 81 plots; 14 genotypes; 4 treatments) contribute 2,023 prediction origins, that is, images before the event. In all, 456 leaves reached the event and 5 did not: 4 were right-censored after two or more images, and 1 had a single image and contributes no likelihood interval. The scored cohort is therefore 460 leaves (456 events, 4 right-censored).
+Of the 1,029 imaged leaves, 568 arrived with a counted lesion object already in their first image, and we dropped them (Supplementary Material, Section S1). The remaining 461 (175 in 2023, 286 in 2024; 81 plots, 14 genotypes, 4 treatments) contribute 2,023 prediction origins, meaning images taken before the event. Of these, 456 leaves reached the event and 5 did not: 4 were right-censored after two or more images, and 1 had a single image and so contributes no likelihood interval. The scored cohort is therefore 460 leaves, 456 events and 4 right-censored.
 
 \subsection{Damage Already Present at the Origins}
-A prediction origin has no \emph{counted} lesion object, but it is usually not free of detected damage (Table~\ref{tab:damage}). Lesion-class pixels are a small share of the leaf where present (median 0.011\% of leaf pixels; maximum 0.27\%).
+A prediction origin carries no \emph{counted} lesion object, but is rarely free of detected damage (Table~\ref{tab:damage}). Where lesion-class pixels do occur they take up very little of the leaf: a median of 0.011\% of leaf pixels, at most 0.27\%.
 
 \begin{table}
 \caption{Detected Damage at the 2,023 Prediction Origins, From the Aligned Masks}
@@ -106,18 +107,18 @@ No detected damage & 403 & 19.9\% & 0.130\\
 \end{table}
 
 \subsection{Event Time}
-The event lies in the interval $(L, R]$ between the last image without a counted object and the first image with one: median width 1.02 days (interquartile range 0.89--1.81; maximum 9.91). The first counted object persisted in the next image for 434 leaves and was contradicted for 1; for 21 leaves the event image was the last image. Events occurred later in 2024 than in 2023: the median interval midpoint was day of year 159.0 versus 151.6 (Fig.~\ref{fig:timing}). Mean heading was also later (156.8 versus 148.9).
+The event sits in the interval $(L, R]$ between the last image without a counted object and the first image with one. These intervals are narrow: median width 1.02 days, interquartile range 0.89--1.81, maximum 9.91. For 434 leaves the first counted object was still there in the next image; for 1 it was contradicted; for 21 the event image was the last taken. Events came later in 2024 than in 2023, the median interval midpoint falling on day of year 159.0 against 151.6 (Fig.~\ref{fig:timing}). Heading was later too, 156.8 against 148.9 on average.
 
-\Figure[t!](topskip=0pt, botskip=0pt, midskip=0pt)[width=0.98\columnwidth]{figures/fig_event_timing.pdf}
+\Figure[!htbp](topskip=0pt, botskip=0pt, midskip=0pt)[width=0.98\columnwidth]{figures/fig_event_timing.pdf}
 {Timing of the first segmenter-counted lesion object (midpoint of the event interval) by season: (a) 2023, 173 events; (b) 2024, 283 events. Dashed line: mean plot heading date. Leaves with a counted object at their first image are excluded.\label{fig:timing}}
 
 \subsection{Labels for Discrimination Metrics}
-For horizon $k \in \{3, 5, 7\}$ days, an origin is a certain positive if $R \leq t_0 + k$, and a certain negative if $L \geq t_0 + k$ or the leaf has no event and was followed to at least $t_0 + k$. It is ambiguous if $L < t_0 + k < R$: 372, 240 and 160 origins for $k = 3, 5, 7$. A further 15, 22 and 27 origins have no label, because follow-up ended first. Ambiguous and unlabelled origins are excluded from the primary binary metrics, and bounds with ambiguous $= 0$ and ambiguous $= 1$ are reported.
+Fix a horizon $k \in \{3, 5, 7\}$ days. An origin is a certain positive when $R \leq t_0 + k$, and a certain negative when $L \geq t_0 + k$, or when the leaf never had an event and was followed at least to $t_0 + k$. Anything with $L < t_0 + k < R$ is ambiguous: 372, 240 and 160 origins at $k = 3, 5, 7$. A further 15, 22 and 27 carry no label at all, follow-up having run out first. We leave ambiguous and unlabelled origins out of the primary binary metrics, and report bounds with every ambiguous case set first to 0 and then to 1.
 
 \section{Methods}
 
 \subsection{Survival Model}
-For leaf $i$ with consecutive image times $t_{i0} < t_{i1} < \dots$, each interval $(a_{ij}, b_{ij}]$ carries the covariates $x_{ij}$ observed at its start $a_{ij}$ (a prediction origin). The hazard on the calendar time scale $u$ (fractional day of year) is
+Take leaf $i$, imaged at times $t_{i0} < t_{i1} < \dots$. Each interval $(a_{ij}, b_{ij}]$ between consecutive images carries the covariates $x_{ij}$ as they stood at its start $a_{ij}$, a prediction origin. On the calendar time scale $u$ (fractional day of year) the hazard is
 \begin{align}
 h_i(u) &= \exp\{s(u) + x_{ij}^{\top}\beta\}, \quad u \in (a_{ij}, b_{ij}],\label{eq:hazard}\\
 s(u) &= \sum_{m} b_m B_m(u),\nonumber
@@ -126,22 +127,22 @@ with a cubic B-spline baseline $s$ (6 knots over day of year 140--190). The cumu
 \begin{equation}
 \Lambda_{ij} = e^{x_{ij}^{\top}\beta}\int_{a_{ij}}^{b_{ij}} e^{s(u)}\,du .\label{eq:cumhaz}
 \end{equation}
-It is integrated numerically on a 0.05-day grid, to which image times are rounded (model B1\_tv). In the variant A1\_tv, the baseline is held constant within each interval. Each interval contributes
+We integrate this numerically on a 0.05-day grid, onto which image times are rounded (model B1\_tv). The variant A1\_tv instead holds the baseline fixed inside each interval. Every interval contributes
 \begin{equation}
 \ell_{ij} = -\Lambda_{ij}\,(1-y_{ij}) + y_{ij}\log\{1-e^{-\Lambda_{ij}}\},\label{eq:loglik}
 \end{equation}
-where $y_{ij}=1$ only for the interval in which the event occurred. Leaves enter the risk set at their first image (delayed entry), and censored leaves contribute only $y=0$ intervals. The penalised objective is
+with $y_{ij}=1$ for the one interval containing the event. Leaves join the risk set at their first image (delayed entry), and a censored leaf contributes nothing but $y=0$ intervals. The penalised objective reads
 \begin{equation}
 -\sum_{ij}\ell_{ij} + \lambda_{\mathrm{cov}}\lVert\beta\rVert^2 + \lambda_{\mathrm{spl}}\lVert\Delta^2 b\rVert^2,\label{eq:objective}
 \end{equation}
-with the pair $(\lambda_{\mathrm{cov}}, \lambda_{\mathrm{spl}})$ chosen from a $9 \times 6$ grid by inner plot-grouped 5-fold cross-validation on training plots only. The predicted risk of the event within $k$ days of an origin $t_0$ is
+The pair $(\lambda_{\mathrm{cov}}, \lambda_{\mathrm{spl}})$ comes from a $9 \times 6$ grid by inner plot-grouped 5-fold cross-validation on training plots only. Predicted risk of the event within $k$ days of an origin $t_0$ is then
 \begin{equation}
 \hat r_k(t_0) = 1-\exp\Bigl\{-\int_{t_0}^{t_0+k} h(u)\,du\Bigr\}.\label{eq:risk}
 \end{equation}
 
 \subsection{Covariate Sets}
 \label{sec:covsets}
-The covariate sets are listed in Table~\ref{tab:covsets}; combinations are concatenations (for example, DR $=$ D $+$ R and DDmgR $=$ D $+$ Dmg $+$ R). The 29 hand-crafted RGB features of set R are the channel means and standard deviations, the excess-green mean, standard deviation and 10th percentile, VARI, NGRDI, the yellowness mean and 90th percentile and the foreground fraction at the origin; their changes since the previous origin; and a history indicator. The following were excluded as leakage (Supplementary Material, Section S3): per-leaf sequence length and the number of images before the event; any quantity derived from $L$, $R$ or the label; and heading date as a prediction-time covariate, because it is unknown at 40.4\% of origins (688 of 1,704 with a heading date).
+Table~\ref{tab:covsets} lists the covariate sets; combinations are concatenations (DR $=$ D $+$ R, DDmgR $=$ D $+$ Dmg $+$ R). Set R holds 29 hand-crafted RGB features: the channel means and standard deviations; the excess-green mean, standard deviation and 10th percentile; VARI and NGRDI; the yellowness mean and 90th percentile; the foreground fraction at the origin; how each changed since the previous origin; and a history indicator. Three things we excluded outright as leakage (Supplementary Material, Section S3): per-leaf sequence length with the number of images before the event; anything derived from $L$, $R$ or the label; and heading date as a prediction-time covariate, since heading is unknown at 40.4\% of origins, 688 of the 1,704 that have one.
 
 \begin{table}
 \caption{Covariate Sets}
@@ -166,58 +167,58 @@ Dmg & Existing detected damage at the origin: log1p area fractions of lesion, in
 
 \subsection{Healthy-Pixel Features}
 \label{sec:healthy}
-The historical RGB features use the masked image resized to $96 \times 384$ pixels with bilinear interpolation. A naive class-42 selection on a nearest-neighbour-resized mask would still include resized pixels whose colour mixes in neighbouring damage, and it would change the leaf edge relative to the image foreground. We therefore kept the historical canvas and statistics and changed only which pixels enter the statistics.
+The historical RGB features work on the masked image resized to $96 \times 384$ pixels by bilinear interpolation. Selecting class 42 naively on a nearest-neighbour-resized mask would not do: it would still admit resized pixels with neighbouring damage mixed into their colour, and would shift the leaf edge relative to the image foreground. So we left the historical canvas and statistics alone, changing only which pixels feed the statistics.
 \begin{enumerate}
-\item The damage-class indicator was dilated by 8 pixels at full resolution, to cover JPEG block bleed.
-\item It was then resized onto the canvas with the same geometry and bilinear filter.
-\item Every canvas pixel with a positive value (that is, any damage within its resampling footprint) was excluded. No pixel values were altered.
+\item We dilated the damage-class indicator by 8 pixels at full resolution, covering JPEG block bleed.
+\item We resized it onto the canvas with the same geometry and bilinear filter.
+\item Any canvas pixel coming back positive (any damage within its resampling footprint) was excluded. No pixel value was altered.
 \end{enumerate}
-The features of the 403 origins without detected damage equal the historical features exactly. The excluded share of canvas foreground was a median of 0.34\% (maximum 38.7\%). Under the nearest-neighbour labelling, a median of 0.18\% of class-42 canvas pixels had damage colour mixed in by the resize; all are excluded by this rule. R42 describes pixels the segmenter labels healthy, away from damage; it does not establish healthy tissue.
+For the 403 origins with no detected damage the features equal the historical ones exactly. Across the rest, the rule excluded a median of 0.34\% of canvas foreground, at most 38.7\%. Under nearest-neighbour labelling a median of 0.18\% of class-42 canvas pixels had damage colour mixed in by the resize, and the rule excludes every one. R42 describes pixels the segmenter calls healthy and that lie away from damage. It does not establish that the tissue is healthy.
 
 \subsection{Simulated Quantum Heads}
-The circuit $f_\theta(z) = \langle 0|U^\dagger(z,\theta)\,M\,U(z,\theta)|0\rangle$ acts on the first four principal components $z$ of the RGB block (eight in one variant). It uses four qubits; angle encoding with re-uploading; 1--2 trainable layers; ring, chain or no entanglement; and Pauli-Z or ZZ readout. It enters the log-hazard either \emph{added} to the linear term or \emph{replacing} it. Further variants were frozen random $\theta$, a fixed instantaneous quantum polynomial (IQP) feature map and a fixed wide random circuit.
+The circuit $f_\theta(z) = \langle 0|U^\dagger(z,\theta)\,M\,U(z,\theta)|0\rangle$ acts on the first four principal components $z$ of the RGB block, eight in one variant. It uses four qubits, angle encoding with re-uploading, 1--2 trainable layers, ring, chain or no entanglement, and Pauli-Z or ZZ readout. It reaches the log-hazard either \emph{added} to the linear term or \emph{replacing} it. We also tried frozen random $\theta$, a fixed instantaneous quantum polynomial (IQP) feature map, and a fixed wide random circuit.
 
-These benchmark heads are distinct from the original PhytoQ hybrid model, which placed two four-qubit circuits of 24 trainable parameters each (48 per block, of which the 8 last-layer RZ angles are inert) inside a multimodal attention block simulated with PennyLane default.qubit; that model is not re-evaluated here, and its results are not reported. The benchmark heads reuse its gate sequence without the inert RZ gates. Simulation was exact, noise-free statevector simulation in a purpose-written PyTorch simulator, which matches PennyLane default.qubit to $10^{-12}$ in unit tests. Because angle-encoded circuits compute low-order trigonometric polynomials of $z$ \cite{schuld2021}, each circuit was compared with two controls: an input-matched linear head, and a classical trigonometric head (trig) with the same per-input frequencies (sin and cos of the encoded angle $a_m$ and of $2a_m$, where $a_m = \pi\tanh(s_m z_m + c_m)$ is the angle the circuit receives; 16 features), plus random-Fourier-feature and quadratic controls for the fixed maps. The trig head is separable across inputs: it lacks the cross-frequency terms a circuit can represent, so it is matched in frequency content per input, not in function class. Only the readout weights were penalised, for every head; the linear head's unpenalised input scale can absorb that penalty, whereas the bounded circuit outputs cannot, so the comparison favours the linear head. Circuit unitarity, gradients and the reduction to classical trigonometric polynomials are unit-tested.
+These benchmark heads are not the original PhytoQ hybrid model, which buried two four-qubit circuits of 24 trainable parameters each (48 per block, the 8 last-layer RZ angles inert) inside a multimodal attention block simulated with PennyLane default.qubit. We do not re-evaluate it and report none of its results; the benchmark heads borrow only its gate sequence, minus the inert RZ gates. Simulation was exact, noise-free statevector simulation in a purpose-written PyTorch simulator, matching PennyLane default.qubit to $10^{-12}$ in unit tests. Since angle-encoded circuits amount to low-order trigonometric polynomials of $z$ \cite{schuld2021}, every circuit got two controls: an input-matched linear head, and a classical trigonometric head (trig) with the same per-input frequencies (sin and cos of $a_m$ and $2a_m$, where $a_m = \pi\tanh(s_m z_m + c_m)$; 16 features). The fixed maps got random-Fourier-feature and quadratic controls too. The trig head is separable across inputs and lacks the cross-frequency terms a circuit can represent, so it is matched in per-input frequency content, not function class. We penalised only readout weights, which favours the linear head: its unpenalised input scale absorbs the penalty while bounded circuit outputs cannot. Unit tests cover unitarity, gradients and the reduction to trigonometric polynomials.
 
 \subsection{Validation Design}
-Internal validation used plot-grouped 5-fold cross-validation (CV) repeated 5 times, with each leaf's held-out log-likelihood averaged over repeats. Training on one season and testing on the other (leave-one-year-out, LOYO) is a \emph{cross-season stress test}, not external validation. Forward chaining (Section~\ref{sec:prespec}) is the \emph{temporal evaluation}. No external cohort exists.
+Internal validation was plot-grouped 5-fold cross-validation (CV), repeated 5 times, each leaf's held-out log-likelihood averaged across repeats. Training on one season and testing on the other, leave-one-year-out or LOYO, is a \emph{cross-season stress test}, not external validation. Forward chaining (Section~\ref{sec:prespec}) is the \emph{temporal evaluation}. There is no external cohort.
 
 \subsection{Statistics}
 \label{sec:statistics}
-The primary metric is the held-out log-likelihood per leaf (nats). Contrasts are paired differences between models on identical leaves and folds. ``Registered'' and ``pre-specified'' below refer to analyses fixed in a written, project-internal analysis plan before the corresponding models were fitted; the plans were not lodged in a public registry or independently time-stamped. The stricter three-part rule below was fixed after the registered results were known.
+Our primary metric is held-out log-likelihood per leaf, in nats. Contrasts are paired differences between two models on identical leaves and folds. On terminology: ``registered'' and ``pre-specified'' below mean fixed in a written, project-internal analysis plan before the relevant models were fitted, not lodged in a public registry; the plans carry no independent time stamp. The stricter three-part rule below was fixed after the registered results were known.
 
 \subsubsection{Registered Stage C Family}
-The registered family comprises 13 contrasts (Table~\ref{tab:registered}). A plot-cluster bootstrap ($B = 20{,}000$) with Holm correction was registered. We also report, as a sensitivity of inference, the Nadeau--Bengio corrected resampled $t$-test on the 25 fold-level differences \cite{nadeau2003}, Holm-corrected.
+Thirteen contrasts make up the registered family (Table~\ref{tab:registered}). We registered a plot-cluster bootstrap ($B = 20{,}000$) with Holm correction. As a sensitivity check on the inference, we also report the Nadeau--Bengio corrected resampled $t$-test over the 25 fold-level differences \cite{nadeau2003}, Holm-corrected.
 
 \subsubsection{Pre-Specified Image-Signal Family}
-This family comprises 9 contrasts (Table~\ref{tab:imagefamily}). A contrast is \emph{statistically supported} only if all three requirements reject after Holm correction over the nine contrasts, with the same sign: 1) a plot-cluster bootstrap of per-leaf differences ($B = 2{,}000$); 2) a two-way bootstrap that resamples plots and imaging dates independently with replacement and weights each interval by the product of its plot and date multiplicities (the pigeonhole bootstrap \cite{owen2007}; $B = 2{,}000$; per-interval differences); and 3) the corrected resampled $t$-test. The result is \emph{inconclusive} if the requirements disagree. Equivalence is descriptive: the 90\% plot-bootstrap confidence interval (CI) lies inside $\pm$0.03 nats. The two-way bootstrap accounts for the 45 imaging dates shared by all leaves imaged on the same day. It is mildly conservative \cite{owen2007}: with $\nu = 43.6$ (plots) and 113.5 (dates), its plot and date variance components are inflated by about 5\% and 2\%, and its residual component is tripled.
+Nine contrasts make up this family (Table~\ref{tab:imagefamily}). A contrast is \emph{statistically supported} only when all three requirements reject, with the same sign, after Holm correction across the nine: 1) a plot-cluster bootstrap of per-leaf differences ($B = 2{,}000$); 2) a two-way bootstrap resampling plots and imaging dates independently with replacement, weighting each interval by the product of its plot and date multiplicities (the pigeonhole bootstrap \cite{owen2007}; $B = 2{,}000$); and 3) the corrected resampled $t$-test. Where they disagree, the result is \emph{inconclusive}. Equivalence is descriptive only: the 90\% plot-bootstrap confidence interval (CI) falls inside $\pm$0.03 nats. The two-way bootstrap handles the 45 imaging dates shared by every leaf photographed on a given day. It is mildly conservative \cite{owen2007}: at $\nu = 43.6$ for plots and 113.5 for dates, it inflates the plot and date variance components by roughly 5\% and 2\%, and triples the residual.
 
 \subsubsection{Secondary Analyses}
-The secondary analyses are descriptive. Distinct origin subsets were each evaluated with the same fitted models: C1, no lesion-class or pycnidia pixels at the origin; C2, no detected damage at the origin image; and C3, all origins of leaves whose first image had no detected damage.
+The secondary analyses are descriptive. We evaluated three distinct origin subsets, C1 to C3 as defined below, with the same fitted models.
 
 \subsubsection{Binary Metrics}
-Binary metrics at 3, 5 and 7 days on certain origins comprise discrimination (area under the precision--recall curve, PR-AUC; area under the receiver operating characteristic curve, ROC-AUC; and within-day ROC-AUC, the ranking among origins imaged on the same day), calibration (Brier skill score, BSS; calibration intercept and slope; expected calibration error, ECE) and net benefit, defined relative to the better of acting on all or on no origins at risk thresholds 0.2--0.6. Under grouped CV they use the first repeat; PR-AUC and ROC-AUC are averaged over its folds. In internal and cross-season validation, the BSS reference is the event prevalence of the evaluation sample. That is a descriptive climatology, not a forecast available in advance. Forward chaining uses a training-only reference (Section~\ref{sec:prespec}).
+On certain origins we compute binary metrics at 3, 5 and 7 days: discrimination (area under the precision--recall curve, PR-AUC; area under the receiver operating characteristic curve, ROC-AUC; and within-day ROC-AUC, ranking only among origins imaged on the same day), calibration (Brier skill score, BSS; calibration intercept and slope; expected calibration error, ECE), and net benefit, defined against the better of acting on all origins or none, at risk thresholds 0.2--0.6. Under grouped CV they come from the first repeat, PR-AUC and ROC-AUC averaged over its folds. One caution for internal and cross-season validation: the BSS reference is the evaluation sample's event prevalence, a descriptive climatology rather than a forecast available in advance. Forward chaining uses a training-only reference (Section~\ref{sec:prespec}).
 
 \subsubsection{Final-Model Selection Rule}
-The registered rule selects the covariate set with the best grouped-CV log-likelihood, or the simplest set within 0.03 nats of the best (90\% CI). Sets with PLACL were reported but not eligible, because PLACL comes from the instrument that defines the event; weather was not eligible either (Section~\ref{sec:weather}). Deviations are listed in the Supplementary Material, Section S10.
+The registered rule takes the covariate set with the best grouped-CV log-likelihood, or the simplest set within 0.03 nats of it (90\% CI). Sets containing PLACL we report but treat as ineligible, since PLACL comes from the instrument that defines the event; weather is ineligible too (Section~\ref{sec:weather}). Deviations are listed in the Supplementary Material, Section S10.
 
 \subsection{Forward Chaining, Heading Time and Event Definitions (Pre-Specified)}
 \label{sec:prespec}
 \subsubsection{Forward Chaining}
-Within each season, plots were split 50/50. Training data were the intervals of training plots that end by a cutoff (day of year 154, 157 or 160), and penalties were selected by inner cross-validation inside that training window. Beyond the last training time, the baseline hazard was held at its last fitted value instead of extrapolating the spline (constant-hazard tail). The test set comprised test-plot origins at or after the cutoff. The baselines, all from training data only, were (i) the training base rate of the 3-day label, using labels resolvable from images up to the cutoff; (ii) the calendar-only model; and (iii) for 2024, the calendar model fitted on all of 2023. Forecasting was called supported only if, at $\geq 2$ evaluable cutoffs ($\geq 10$ training events) in each season, all of the following held: BSS against (i) $> 0$ with a test-plot-bootstrap CI above 0; Brier improvement over (ii) $> 0$ with a CI above 0; and a calibration slope between 0.5 and 2.
+We split each season's plots 50/50. Training data were intervals of training plots ending by a cutoff (day of year 154, 157 or 160), with penalties selected by inner cross-validation inside that window. Past the last training time we held the baseline hazard at its last fitted value rather than extrapolating the spline, giving a constant-hazard tail. The test set was every test-plot origin at or after the cutoff. Three training-only baselines served as comparators: (i) the training base rate of the 3-day label, from labels resolvable up to the cutoff; (ii) the calendar-only model; and (iii) for 2024, the calendar model fitted on all of 2023. We agreed in advance to call forecasting supported only if, at $\geq 2$ evaluable cutoffs ($\geq 10$ training events) in each season, three things held at once: BSS against (i) $> 0$ with a test-plot-bootstrap CI above 0; Brier improvement over (ii) $> 0$ with a CI above 0; and a calibration slope between 0.5 and 2.
 
 \subsubsection{Heading Time}
-Calendar time and heading-relative time were compared at three common smoothing penalties ($\lambda_{\mathrm{spl}} = 0.01$, 1 and 100) on the 378 leaves with a recorded heading date. Heading-relative time is retrospective, because heading is future information at 40.4\% of origins.
+We compared calendar time against heading-relative time at three shared smoothing penalties ($\lambda_{\mathrm{spl}} = 0.01$, 1 and 100), on the 378 leaves with a recorded heading date. Heading-relative time is retrospective by construction: at 40.4\% of origins heading still lies in the future.
 
 \subsubsection{Event Definitions}
-These sensitivity-only analyses were evaluated with fixed penalties: excluding leaves whose event interval exceeds 5 or 3 days; and an alternative event, the first image with $\geq 100$ lesion-class pixels on the whole leaf (origin masks). This construct lacks the detector's component-size and marker-area gates, and it changes the cohort as well as the event time.
+These are sensitivity checks only, run at fixed penalties. Two kinds: dropping leaves whose event interval runs past 5 or 3 days, and swapping in an alternative event, the first image carrying $\geq 100$ lesion-class pixels anywhere on the leaf (origin masks). That second construct has neither the detector's component-size gate nor its marker-area gate, and it shifts the cohort as well as the event time.
 
 \section{Results}
 
 \subsection{Covariate Comparison (Internal Validation, Registered Family)}
-Table~\ref{tab:registered} and Fig.~\ref{fig:contrasts} give the registered primary contrasts. Under the registered plot bootstrap, contrasts 3, 4, 5 and 7 had Holm $p < 0.05$; under the corrected $t$-test, no contrast had Holm $p < 0.05$. The directions are consistent, and statistical significance depends on how dependence is handled; Section~\ref{sec:imagesignal} applies the stricter pre-specified rule to the image contrasts.
+The registered primary contrasts appear in Table~\ref{tab:registered}. Under the registered plot bootstrap, contrasts 3, 4, 5 and 7 cleared Holm $p < 0.05$; under the corrected $t$-test, not one of the thirteen did. Directions agree across the two tests; what changes is whether anything reaches significance, and that turns on how dependence is handled. Section~\ref{sec:imagesignal} puts the stricter pre-specified rule to the image contrasts.
 
-\begin{table*}[t!]
+\begin{table*}[!htbp]
 \caption{Registered Primary Contrasts; Grouped CV; B1\_tv; 460 Leaves, 456 Events, 81 Plots, 25 Outer Folds}
 \label{tab:registered}
 \setlength{\tabcolsep}{4pt}
@@ -243,31 +244,28 @@ Table~\ref{tab:registered} and Fig.~\ref{fig:contrasts} give the registered prim
 \end{tabular}
 \end{table*}
 
-\Figure[t!](topskip=0pt, botskip=0pt, midskip=0pt)[width=0.98\columnwidth]{figures/fig_primary_contrasts.pdf}
-{Registered primary contrasts (grouped CV, 460 leaves; plot-cluster bootstrap 95\% CI). Blue squares: Holm-adjusted $p < 0.05$ under the plot bootstrap only; none of these contrasts reaches Holm $p < 0.05$ under the corrected resampled $t$-test (Table~\ref{tab:registered}). Grey band: $\pm$0.03-nat equivalence margin.\label{fig:contrasts}}
-
 \subsubsection{Selection}
-Under the registered rule, the selected model is R (calendar + hand-crafted RGB, B1\_tv), with log-likelihood $-$2.215 per leaf against $-$2.362 for calendar only; R beat the calendar model in 92\% of outer folds. The ineligible sets P ($-$2.212) and RP ($-$2.100) scored higher than R. We interpret it as a retrospective, within-season description of time to the event, not as a forecasting or early-warning model (Sections~\ref{sec:imagesignal}--\ref{sec:forward}).
+The registered rule selects model R, calendar plus hand-crafted RGB under B1\_tv, at $-$2.215 log-likelihood per leaf against $-$2.362 for calendar alone; R beat the calendar model in 92\% of outer folds. Two ineligible sets scored higher, P at $-$2.212 and RP at $-$2.100. We read R as a retrospective, within-season description of time to the event, not a forecasting or early-warning model (Sections~\ref{sec:imagesignal}--\ref{sec:forward}).
 
 \subsubsection{Design, Embedding and Feature Groups}
-Design (D) and layout (X) covariates added nothing detectable.
+Neither the design covariates (D) nor the layout covariates (X) added anything detectable.
 
-The ResNet embedding was worse than the hand-crafted features under the plot bootstrap, but not under the corrected test. A within-fold diagnostic showed that it is strongly associated with season (standardised difference between years 0.94).
+Under the plot bootstrap the ResNet embedding came out worse than the hand-crafted features, though the corrected test did not agree. A within-fold diagnostic suggests why: the embedding is strongly tied to season, standardised difference between years 0.94.
 
-Added to D, the yellowness ($+$0.085) and change-since-previous-image ($+$0.067) groups carried most of the within-season estimate (plot-bootstrap Holm $p = 0.010$ and 0.032).
+Most of the within-season estimate sits in two groups added to D: yellowness ($+$0.085) and change since the previous image ($+$0.067), plot-bootstrap Holm $p = 0.010$ and 0.032.
 
 \subsubsection{Weather (Exploratory)}
 \label{sec:weather}
-In an earlier analysis (one tuned penalty), 76 summaries of the previous 14 days of station weather changed the log-likelihood per leaf relative to cal by $+$0.18 within season (95\% plot-bootstrap CI 0.11, 0.24), but by $-$1.44 (2023$\rightarrow$2024) and $-$0.87 (2024$\rightarrow$2023) across seasons. Leaves imaged together share one weather record (181 distinct vectors in 2,023 origins), so weather can act as a date label. It was excluded from the candidate models.
+An earlier analysis at a single tuned penalty took 76 summaries of the previous 14 days of station weather. Within season these moved log-likelihood per leaf relative to cal by $+$0.18 (95\% plot-bootstrap CI 0.11, 0.24); across seasons, by $-$1.44 (2023$\rightarrow$2024) and $-$0.87 (2024$\rightarrow$2023). The reason is not mysterious: leaves imaged together share one weather record, 181 distinct vectors across 2,023 origins, so weather can stand in for a date label. We excluded it from the candidate models.
 
 \subsubsection{Discrimination and Calibration}
-At the 3-day horizon (1,636 certain origins, prevalence 0.50), PR-AUC rose from 0.724 (cal) to 0.781 (R), or from 0.720 to 0.783 averaged over all five repeats; the lower bound with ambiguous $= 0$ is about 0.13--0.15 lower for both. ROC-AUC rose from 0.728 to 0.787. Within-day ROC-AUC was 0.467 (cal) and 0.553 (R); PLACL reached 0.633. BSS relative to the evaluation-sample prevalence rose from 0.127 to 0.206, the calibration slope moved from 0.93 to 1.04, and ECE fell from 0.118 to 0.072. Calibration intercepts stayed positive (R: $+$0.34, $+$0.65 and $+$0.83 at 3, 5 and 7 days), so risk was systematically under-predicted. The certain-label subset excludes ambiguous origins by an outcome-dependent rule, which can bias calibration. Net benefit at a 0.4 risk threshold and the 3-day horizon was 0.079 (cal) and 0.082 (R); for R it was $-$0.008 and $-$0.027 at 5 and 7 days. No interval was computed, so these values are descriptive and support no claim of practical value.
+At the 3-day horizon, on 1,636 certain origins with prevalence 0.50, PR-AUC rose from 0.724 (cal) to 0.781 (R), or 0.720 to 0.783 averaged over all five repeats; setting ambiguous $= 0$ drops the lower bound by roughly 0.13--0.15 in both. ROC-AUC rose from 0.728 to 0.787. Within-day ROC-AUC was 0.467 (cal) and 0.553 (R), PLACL reaching 0.633. BSS against evaluation-sample prevalence rose from 0.127 to 0.206, the calibration slope shifted from 0.93 to 1.04, and ECE fell from 0.118 to 0.072. Calibration intercepts never turned negative (R: $+$0.34, $+$0.65, $+$0.83 at 3, 5 and 7 days), so risk was under-predicted throughout. The certain-label subset also drops ambiguous origins by an outcome-dependent rule, which can bias calibration. Net benefit at a 0.4 risk threshold and 3 days was 0.079 (cal) and 0.082 (R), falling to $-$0.008 and $-$0.027 at 5 and 7 days. We computed no intervals, so these are descriptive and support no claim of practical value.
 
 \subsection{What the Image Signal Reflects (Pre-Specified Family)}
 \label{sec:imagesignal}
-Table~\ref{tab:imagefamily} gives the nine image contrasts. The refitted R $-$ cal and DR $-$ D reproduce the registered Stage C fits exactly; the plot-bootstrap interval of GP1 (0.074, 0.215; $B = 2{,}000$) differs from that of contrast 3 in Table~\ref{tab:registered} (0.074, 0.217; $B = 20{,}000$) only through the number of bootstrap resamples. Every estimate was positive. Requirement 1 rejected all nine contrasts, requirement 2 rejected none, and requirement 3 rejected only GP9. \emph{No contrast was statistically supported}: the image estimates are estimates, not established effects.
+Table~\ref{tab:imagefamily} collects the nine image contrasts. Refitting R $-$ cal and DR $-$ D reproduced the registered Stage C fits exactly, and the plot-bootstrap interval for GP1 (0.074, 0.215; $B = 2{,}000$) differs from contrast 3 of Table~\ref{tab:registered} (0.074, 0.217; $B = 20{,}000$) only in the number of resamples. Every estimate came out positive. Requirement 1 rejected all nine, requirement 2 none, requirement 3 only GP9. \emph{No contrast was statistically supported}: the image estimates stay estimates, not established effects.
 
-\begin{table*}[t!]
+\begin{table*}[!htbp]
 \caption{Image Contrasts; Grouped CV; 460 Leaves, 2,018 Intervals, 81 Plots, 45 Imaging Dates}
 \label{tab:imagefamily}
 \setlength{\tabcolsep}{4pt}
@@ -290,114 +288,62 @@ GP9 & Dmg $-$ cal & $+$0.228 & 0.150, 0.304 & 0.018, 0.085 & 0.009 / 0.081 / $<$
 \end{table*}
 
 \subsubsection{Descriptive Contrasts}
-These use the 90\% plot-bootstrap CI. Whole-leaf versus healthy-pixel features (R $-$ R42) gave $+$0.009 ($-$0.008, 0.024), equivalent within $\pm$0.03: excluding damage-labelled pixels did not change the estimate. Year versus calendar (Y $-$ cal) gave $+$0.010 ($-$0.013, 0.028), equivalent. The share of the R $-$ cal estimate attributable to season identity was 0.02 (95\% CI $-$0.14, 0.15). Existing detected damage (Dmg) gave the largest single estimate (GP9), but it is circular with the event instrument.
+These rest on the 90\% plot-bootstrap CI. Whole-leaf against healthy-pixel features (R $-$ R42) gave $+$0.009 ($-$0.008, 0.024), equivalent within $\pm$0.03, so excluding damage-labelled pixels left the estimate where it was. Year against calendar (Y $-$ cal) gave $+$0.010 ($-$0.013, 0.028), also equivalent. Season identity accounted for 0.02 of the R $-$ cal estimate (95\% CI $-$0.14, 0.15). The largest single estimate is existing detected damage (Dmg, GP9), but it is circular with the instrument defining the event.
 
 \subsubsection{Distinct Origin Subsets}
-These secondary, descriptive results are given in Table~\ref{tab:subsets}. C2 is not pathogen-free or infection-free: latent infection and detector false negatives are unmeasured. The subsets are smaller than the full cohort, so a null estimate there is not proof of absence.
-
-\begin{table}
-\caption{Distinct Origin Subsets (Secondary, Descriptive)}
-\label{tab:subsets}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{|p{76pt}|p{50pt}|p{40pt}|p{48pt}|}
-\hline
-Subset & Origins / leaves / plots & 3-day events / certain origins & R $-$ cal per interval$^{\mathrm{a}}$\\
-\hline
-All origins & 2,023 / 461 / 81 & 817 / 1,636 & $+$0.034\newline(0.017, 0.049)\\
-C1 no lesion-class or pycnidia pixels & 755 / 268 / 60 & 170 / 598 & $-$0.000\newline($-$0.022, 0.022)\\
-C2 no detected damage at this origin & 403 / 231 / 55 & 43 / 330 & $+$0.012\newline($-$0.015, 0.044)\\
-C3 leaves undamaged at their first image (all their origins) & 1,110 / 212 / 55 & 384 / 897 & $+$0.028\newline(0.009, 0.045)\\
-\hline
-\multicolumn{4}{p{236pt}}{$^{\mathrm{a}}$Held-out interval log-likelihood per interval, 95\% plot-bootstrap CI.}\\
-\end{tabular}
-\end{table}
+These secondary, descriptive results are tabulated in the Supplementary Material. Across all 2,023 origins the R $-$ cal estimate was $+$0.034 per interval (95\% plot-bootstrap CI 0.017, 0.049). On C1, the 755 origins with no lesion-class or pycnidia pixels, it was $-$0.000 ($-$0.022, 0.022); on C2, the 403 with no detected damage at all, $+$0.012 ($-$0.015, 0.044); on C3, the 1,110 origins of leaves undamaged at their first image, $+$0.028 (0.009, 0.045). Two warnings apply. C2 is not pathogen-free or infection-free: latent infection and detector false negatives go unmeasured. And the subsets are smaller than the full cohort, so a null estimate there proves nothing about absence.
 
 \subsubsection{Event Definition}
-The event-definition sensitivity analyses used fixed penalties (Table~\ref{tab:eventdef}). Cross-season columns use penalties chosen on data that include the target season and are read descriptively. For the $\geq$ 100-pixel variant, 174 leaves already had $\geq$ 100 lesion-class pixels at their first image and drop out; the event moved earlier for 200 leaves (median 2.19 days) and was unchanged for 82; and 2 leaves censored in the primary analysis became events.
-
-\begin{table}
-\caption{R $-$ Cal per Leaf (95\% Plot-Bootstrap CI) Under Alternative Event Definitions; Fixed Penalties}
-\label{tab:eventdef}
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{|p{66pt}|p{32pt}|p{54pt}|p{28pt}|p{28pt}|}
-\hline
-Variant & Leaves (events) & Within season & 2023 $\rightarrow$ 2024 & 2024 $\rightarrow$ 2023\\
-\hline
-Primary ($\geq$ 1,000-px object; all intervals) & 460\newline(456) & $+$0.151\newline(0.078, 0.221) & $+$0.574 & $+$0.643\\
-Event intervals $>$ 5 days excluded & 396\newline(392) & $+$0.256\newline(0.170, 0.338) & $+$0.846 & $+$1.961\\
-Event intervals $>$ 3 days excluded & 389\newline(385) & $+$0.288\newline(0.206, 0.361) & $+$1.008 & $+$2.171\\
-$\geq$ 100 lesion-class pixels (whole leaf) & 286\newline(284) & $+$0.008\newline($-$0.066, 0.073) & $-$0.761 & $-$0.138\\
-\hline
-\end{tabular}
-\end{table}
-
-\subsubsection{Summary}
-In summary, the estimate did not depend on damage pixels themselves, and year identity explained little of it. It was not distinguishable from zero on origins without lesion-class pixels. It vanished when the event was moved to an earlier lesion threshold, and grew when imprecisely timed events were removed.
+The event-definition sensitivity analyses ran at fixed penalties, and the full table is in the Supplementary Material; its cross-season columns use penalties chosen on data including the target season, so we read those descriptively. Within season, R $-$ cal was $+$0.151 (95\% plot-bootstrap CI 0.078, 0.221) under the primary event on 460 leaves; it rose to $+$0.256 (0.170, 0.338) when event intervals longer than 5 days were excluded and to $+$0.288 (0.206, 0.361) at 3 days; and it fell to $+$0.008 ($-$0.066, 0.073) under the $\geq$ 100-pixel whole-leaf event on 286 leaves. That last variant reshapes the cohort considerably: 174 leaves already carried $\geq$ 100 lesion-class pixels in their first image and drop out, the event moves earlier for 200 leaves by a median of 2.19 days, stays put for 82, and 2 leaves censored in the primary analysis become events.
 
 \subsection{Simulated Quantum Circuits (Negative Result)}
-The quantum comparison had 1,014 model fits and 291 pre-specified comparisons, all recomputed with a separate verification script. In the registered analysis ($B = 2{,}000$), a test-resolution defect (minimum attainable Holm $p$) left every circuit formally inconclusive.
+The quantum comparison came to 1,014 model fits and 291 pre-specified comparisons, all recomputed by a separate verification script. In the registered analysis ($B = 2{,}000$), a defect in test resolution (the minimum attainable Holm $p$) left every circuit formally inconclusive.
 
-In a post-hoc sensitivity analysis ($B = 20{,}000$; same test and seed), 5 of 7 four-PC circuits in additive mode were worse than the linear head within season: $\Delta = -0.032$ to $-0.045$ nats per leaf, Holm $p = 0.020$--0.048. No circuit was better than or equivalent to the linear head; because the linear head's scale was unpenalised, this comparison is not fully matched. Against the trigonometric control, no circuit differed (all CIs include 0), and equivalence within $\pm$0.03 was shown for 6 of 7. Removing entanglement (Meyer--Wallach entanglement 0) or freezing $\theta$ changed nothing detectable, and eight input principal components did not help. The fixed IQP and wide random circuits matched a random-Fourier-feature classical map. Fig.~\ref{fig:quantum} shows the four-PC circuits in additive mode under grouped CV, with post-hoc 95\% CIs; blue squares mark Holm $p < 0.05$, and the grey band is the $\pm$0.03-nat equivalence margin.
+A post-hoc sensitivity analysis ($B = 20{,}000$, same test and seed) sharpened this. Within season, 5 of the 7 four-PC circuits in additive mode came out worse than the linear head, at $\Delta = -0.032$ to $-0.045$ nats per leaf, Holm $p = 0.020$--0.048. No circuit was better than the linear head or equivalent to it, though the comparison is not fully matched, the linear head's scale being unpenalised. Against the trigonometric control nothing separated them: every CI includes 0, and 6 of 7 showed equivalence within $\pm$0.03. Removing entanglement (Meyer--Wallach entanglement 0) changed nothing detectable, nor did freezing $\theta$ or using eight principal components. The fixed IQP and wide random circuits matched a random-Fourier-feature classical map. Fig.~\ref{fig:quantum} shows the four-PC circuits in additive mode under grouped CV with post-hoc 95\% CIs; blue squares mark Holm $p < 0.05$, the grey band the $\pm$0.03-nat equivalence margin.
 
-Across seasons, in the same post-hoc analysis, two circuits were worse than their classical controls for 2023$\rightarrow$2024. For 2024$\rightarrow$2023, three circuits were better and eight worse; these differences tracked the selected penalty ($\rho = 0.95$ between $\lambda$ and performance), and a classical trigonometric head was the best model in that direction. Penalty selection is therefore the likelier explanation. No quantum advantage is claimed.
+Across seasons, in the same post-hoc analysis, two circuits fell behind their classical controls for 2023$\rightarrow$2024. For 2024$\rightarrow$2023 three came out ahead and eight behind, but these differences tracked the selected penalty closely ($\rho = 0.95$ between $\lambda$ and performance), and the best model in that direction was a classical trigonometric head. Penalty selection is the likelier explanation. We claim no quantum advantage.
 
-\Figure[t!](topskip=0pt, botskip=0pt, midskip=0pt)[width=\textwidth]{figures/fig_quantum_vs_classical.pdf}
+\Figure[!htbp](topskip=0pt, botskip=0pt, midskip=0pt)[width=0.98\columnwidth]{figures/fig_quantum_vs_classical.pdf}
 {Simulated four-qubit circuits versus (a) the input-matched linear head and (b) the frequency-matched trigonometric head.\label{fig:quantum}}
 
 \subsection{Robustness of the Estimate}
 \label{sec:robust}
-In the pre-specified sensitivity analyses (Fig.~\ref{fig:sensitivity}; Supplementary Material, Section S6), with fixed penalties, the within-season R $-$ cal estimate was $+$0.151 nats per leaf (95\% CI 0.078--0.221) at baseline and positive in all 13 analyses, with a plot-bootstrap CI excluding 0 in 12. It was 0.152 after excluding the one contradicted event; 0.166 in the main treatment only; 0.130 with genotype in both models; 0.137--0.174 under 4 or 10 spline knots; 0.133 with half the images removed; and 0.146--0.156 under three alternative fold seeds.
+Across the pre-specified sensitivity analyses at fixed penalties (Supplementary Material, Section S6), the within-season R $-$ cal estimate held up: $+$0.151 nats per leaf at baseline (95\% CI 0.078--0.221), positive in all 13 analyses, with a plot-bootstrap CI clear of 0 in 12. Dropping the one contradicted event gave 0.152; the main treatment only, 0.166; genotype in both models, 0.130; 4 or 10 spline knots, 0.137--0.174; half the images removed, 0.133; and three alternative fold seeds, 0.146--0.156.
 
-Two analyses changed the picture. With the event dated at the first counted image (an exact-time approximation), the estimate fell to $+$0.067 (CI $-$0.007 to 0.139); interval-censored handling is therefore material. With origin-level RGB only (no change features), it was $+$0.093.
+Two analyses did move it. Dating the event at the first counted image (an exact-time approximation) pulled the estimate down to $+$0.067 (CI $-$0.007 to 0.139), so interval-censored handling matters. Origin-level RGB alone, with no change features, gave $+$0.093.
 
-\Figure[t!](topskip=0pt, botskip=0pt, midskip=0pt)[width=0.98\columnwidth]{figures/fig_sensitivity.pdf}
-{Within-season estimate of calendar + RGB over calendar only, under pre-specified sensitivity analyses S0--S10c (fixed penalties; 95\% plot-bootstrap CI). Blue squares: CI excludes 0.\label{fig:sensitivity}}
-
-Within season, R improved discrimination ($\Delta$ROC-AUC $+$0.05 to $+$0.06 across horizons) and BSS relative to the evaluation-sample prevalence ($+$0.07 to $+$0.11). Its within-day ranking gain was smaller ($+$0.03 to $+$0.09). Part of the log-likelihood estimate therefore reflects timing, not ranking of leaves imaged on the same day.
+Within season, R improved discrimination ($\Delta$ROC-AUC $+$0.05 to $+$0.06 across horizons) and BSS against evaluation-sample prevalence ($+$0.07 to $+$0.11). Its within-day ranking gain was smaller, $+$0.03 to $+$0.09. Some of the log-likelihood estimate therefore comes from timing rather than from ranking leaves photographed on the same day.
 
 \subsection{Cross-Season Transfer and Heading-Relative Time (Negative or Inconclusive)}
-Table~\ref{tab:crossseason}(a) gives the cross-season stress test, and Fig.~\ref{fig:reliability} the reliability of predicted 3-day risk (10 equal-count bins, certain origins; dashed line: perfect calibration) within season (grouped CV) and in each cross-season direction. Each direction is a single training fit, and the bootstrap resamples test plots only, so the intervals ignore training and season variability and are read descriptively. For training on 2024 and testing on 2023, every model had negative BSS; calibration intercepts of $+$2.4 to $+$2.7 mean that event risk in 2023 was badly under-predicted; and the constant-within-interval model A1 beat B1 by 0.98 nats per leaf (cal), so the flexible calendar baseline transferred worst. For training on 2023 and testing on 2024, the calendar-only model was anti-ranked (ROC-AUC 0.43); R corrected part of this but was under-dispersed (slope 3.3).
+Table~\ref{tab:crossseason} reports the cross-season stress test, and Fig.~\ref{fig:reliability} the reliability of predicted 3-day risk in 10 equal-count bins over certain origins (dashed line: perfect calibration), within season under grouped CV and in each cross-season direction. Read these intervals descriptively: each rests on a single training fit, and the bootstrap resamples test plots alone, so training and season variability go unrepresented. Training on 2024 and testing on 2023 went badly for every model: BSS was negative throughout, calibration intercepts of $+$2.4 to $+$2.7 say 2023 event risk was severely under-predicted, and the constant-within-interval model A1 beat B1 by 0.98 nats per leaf (cal), so the flexible calendar baseline transferred worst. The other way round, the calendar-only model was anti-ranked at ROC-AUC 0.43; R repaired part of that but came out under-dispersed, slope 3.3.
 
 \begin{table}
-\caption{Cross-Season Stress Test and Heading-Relative Time}
+\caption{Cross-Season Stress Test}
 \label{tab:crossseason}
 \setlength{\tabcolsep}{1.5pt}
 \begin{tabular}{|p{34pt}|p{23pt}|p{25pt}|p{25pt}|p{44pt}|p{45pt}|p{21pt}|}
-\multicolumn{7}{l}{(a) Cross-season stress test (B1\_tv, selected penalties)$^{\mathrm{a}}$}\\
+\multicolumn{7}{l}{Cross-season stress test (B1\_tv, selected penalties)$^{\mathrm{a}}$}\\
 \hline
 Direction & Leaves & ll cal & ll R & $\Delta$ R $-$ cal\newline(95\% CI) & BSS cal / R & Slope R\\
 \hline
 2023 $\rightarrow$ 2024 & 285 & $-$2.703 & $-$2.430 & $+$0.273\newline(0.184, 0.355) & $-$0.039 / 0.134 & 3.27\\
 2024 $\rightarrow$ 2023 & 175 & $-$3.975 & $-$3.950 & $+$0.025\newline($-$0.082, 0.134) & $-$0.429 / $-$0.446 & 0.26\\
 \hline
-\end{tabular}
-
-\vspace{6pt}
-\begin{tabular}{|p{22pt}|p{33pt}|p{52pt}|p{48pt}|p{52pt}|}
-\multicolumn{5}{l}{(b) Heading $-$ calendar time, 378 leaves with a heading date$^{\mathrm{b}}$}\\
-\hline
-Model & Direction & $\lambda_{\mathrm{spl}} = 0.01$ & $\lambda_{\mathrm{spl}} = 1$ & $\lambda_{\mathrm{spl}} = 100$\\
-\hline
-cal & 2023 $\rightarrow$ 2024 & $+$0.37\newline(0.22, 0.49) & $+$0.14\newline(0.06, 0.21) & $+$0.05\newline(0.00, 0.10)\\
-cal & 2024 $\rightarrow$ 2023 & $+$1.43\newline(0.98, 1.93) & $+$0.43\newline(0.17, 0.67) & $+$0.08\newline($-$0.18, 0.29)\\
-DR & 2023 $\rightarrow$ 2024 & $+$0.38\newline(0.14, 0.61) & $+$0.07\newline($-$0.06, 0.21) & $+$0.005\newline($-$0.08, 0.10)\\
-DR & 2024 $\rightarrow$ 2023 & $+$1.32\newline(0.90, 1.74) & $+$0.36\newline(0.10, 0.61) & $-$0.02\newline($-$0.31, 0.23)\\
-\hline
-\multicolumn{5}{p{236pt}}{$^{\mathrm{a}}$Log-likelihood (ll) per leaf; 3-day metrics on certain origins; BSS relative to the test-season prevalence. $^{\mathrm{b}}$$\Delta$ log-likelihood per leaf\newline(95\% plot-bootstrap CI) at three common spline penalties.}\\
+\multicolumn{7}{p{236pt}}{$^{\mathrm{a}}$Log-likelihood (ll) per leaf; 3-day metrics on certain origins; BSS relative to the test-season prevalence.}\\
 \end{tabular}
 \end{table}
 
-\Figure[t!](topskip=0pt, botskip=0pt, midskip=0pt)[width=\textwidth]{figures/fig_reliability_3day.pdf}
+\Figure[!htbp](topskip=0pt, botskip=0pt, midskip=0pt)[width=0.98\columnwidth]{figures/fig_reliability_3day.pdf}
 {Reliability of predicted 3-day event risk: (a) within season; (b) training on 2023, testing on 2024; (c) training on 2024, testing on 2023.\label{fig:reliability}}
 
 \subsubsection{Heading-Relative Time at Common Smoothing}
-Table~\ref{tab:crossseason}(b) gives the results. Replacing calendar time with time relative to plot heading is retrospective, because heading had not yet occurred at 688 of 1,704 origins (40.4\%). The cross-season improvement was large only with a very flexible calendar baseline and largely disappeared with heavy smoothing. Within season it was not measurable at any penalty ($+$0.013 to $+$0.041; all CIs include 0). By the pre-specified rule the result is inconclusive: it does not establish a phenological offset between seasons.
+The full comparison is in the Supplementary Material. Swapping calendar time for time relative to plot heading is retrospective, since heading had not yet happened at 688 of 1,704 origins (40.4\%). Across seasons the gain was large only with a very flexible baseline, reaching $+$0.37 (0.22, 0.49) for 2023$\rightarrow$2024 and $+$1.43 (0.98, 1.93) for 2024$\rightarrow$2023 at $\lambda_{\mathrm{spl}} = 0.01$, but heavy smoothing all but erased it ($+$0.05 and $+$0.08 at $\lambda_{\mathrm{spl}} = 100$). Within season we could not measure it at any penalty ($+$0.013 to $+$0.041; every CI includes 0). Under the pre-specified rule the result is inconclusive: it does not establish a phenological offset between seasons.
 
 \subsection{Forward Chaining Within a Season (Not Established)}
 \label{sec:forward}
-Table~\ref{tab:forward} gives forward chaining for R at the 3-day horizon, with identical test origins for every comparison. No evaluable cutoff met all criteria, in either season, for R, for DR or for R42: forward forecasting is \emph{not established}. Skill over the base rate came from calendar timing: the calendar-only model had almost the same BSS, and image models improved its Brier score by at most 0.019. Calibration failed at every cutoff (R: slopes $-$8.7 to 11.1). At 2024 / 157, the training window saw a 2.9\% base rate while the test period had 84.6\%, and every model predicted about 4\%; the calendar model fitted on 2023 did far better there (Brier 0.244). The 2024 / 154 window (3 training events) was declared non-evaluable in advance and could not be fitted (optimiser divergence). Test windows are small (12--21 leaves in 2023). An earlier forward-chaining analysis that compared against the test-set prevalence, and extrapolated the calendar spline, is withdrawn (Supplementary Material, Section S5).
+Table~\ref{tab:forward} gives forward chaining for R at the 3-day horizon, every comparison sharing identical test origins. No evaluable cutoff met all criteria, in either season, for R, DR or R42: forward forecasting is \emph{not established}. What skill appears over the base rate comes from calendar timing, the calendar-only model reaching almost the same BSS while image models improved its Brier score by at most 0.019. Calibration failed at every cutoff, R giving slopes from $-$8.7 to 11.1. The 2024 / 157 cutoff shows the problem plainly: a 2.9\% training base rate against 84.6\% in the test period, every model duly predicting about 4\%, while the calendar model fitted on 2023 did far better at Brier 0.244. The 2024 / 154 window (3 training events) was declared non-evaluable in advance and could not be fitted anyway, the optimiser having diverged. Test windows are small, 12--21 leaves in 2023. We withdraw an earlier forward-chaining analysis that compared against test-set prevalence and extrapolated the calendar spline (Supplementary Material, Section S5).
 
-\begin{table*}[t!]
+\begin{table*}[!htbp]
 \caption{Forward Chaining for R, 3-Day Horizon, Identical Test Origins for Every Comparison}
 \label{tab:forward}
 \setlength{\tabcolsep}{3pt}
@@ -419,51 +365,51 @@ Season /\newline cutoff & Training\newline events & Test leaves\newline (plots) 
 \section{Discussion}
 
 \subsection{What the Colour Features Capture}
-Within a season, the hand-crafted colour features were associated with how soon the detector counted a lesion object: an estimated 0.15 nats per leaf, with PR-AUC 0.724 $\rightarrow$ 0.781. Four results locate this association in damage already present at the origin rather than in an independent early signal. First, most origins already carried detected damage: lesion-class pixels at 60.8\% and rust at 57.9\%, and the event rate within 3 days rose from 0.130 on undamaged origins to 0.849 where lesion-class pixels already summed to at least 1,000. Second, removing damage-labelled pixels from the feature computation left the estimate unchanged; the colour information is therefore not in the damage pixels themselves, but it may describe the leaf around existing damage (chlorosis, senescence, rust or lesion growth). Third, on origins without lesion-class pixels, the estimate was indistinguishable from zero. Fourth, moving the event to an earlier 100-pixel threshold removed the estimate, whereas excluding imprecisely timed events increased it. Together, these results are most consistent with colour tracking the progression of existing damage towards the detector's object threshold. None of the contrasts was statistically supported, so this is an interpretation of estimates, not an established mechanism, and the data cannot separate chlorosis, senescence, rust and lesion growth.
+Within a season, the hand-crafted colour features were associated with how soon the detector counted a lesion object: an estimated 0.15 nats per leaf, PR-AUC moving 0.724 $\rightarrow$ 0.781. Four results place that association in damage already present rather than in an independent early signal. The first is how much damage was already there: lesion-class pixels at 60.8\% of origins and rust at 57.9\%, with the 3-day event rate climbing from 0.130 on undamaged origins to 0.849 where lesion-class pixels already totalled at least 1,000. The second is that stripping damage-labelled pixels from the feature computation left the estimate unchanged, so the information does not live in those pixels, though it may describe the leaf around them through chlorosis, senescence, rust or lesion growth. The third is that on origins with no lesion-class pixels the estimate was indistinguishable from zero. The fourth is that an earlier 100-pixel threshold removed it, while excluding imprecisely timed events increased it. Together these fit colour tracking existing damage towards the detector's threshold. No contrast was statistically supported, so this interprets estimates rather than establishing a mechanism, and the data cannot pull chlorosis, senescence, rust and lesion growth apart.
 
 \subsection{What the Results Do Not Show}
-The results are not evidence of pre-symptomatic, early-warning or pathogen-specific detection. The event is defined by a segmenter applied to visible RGB images, and no infection or pathogen ground truth exists.
+Nothing here is evidence of pre-symptomatic, early-warning or pathogen-specific detection. A segmenter on visible RGB images defines the event, and no infection or pathogen ground truth exists.
 
 \subsection{Inference}
-The registered plot bootstrap rejected for the main image contrasts. Requirements that account for imaging dates shared across leaves, and for the overlap between cross-validation training sets, did not. With 81 plots and 45 shared imaging dates, the date dimension is a material source of dependence. The two-way bootstrap is mildly conservative \cite{owen2007}, but the corrected $t$-test, which does not share that property, also failed to reject. We therefore report effect estimates with intervals and do not claim statistical superiority.
+The registered plot bootstrap rejected for the main image contrasts. The requirements accounting for imaging dates shared across leaves, and for overlap between cross-validation training sets, did not. With 81 plots and 45 shared imaging dates, the date dimension carries real dependence. The two-way bootstrap is mildly conservative \cite{owen2007}, but the corrected $t$-test does not share that property and it too failed to reject. We therefore report effect estimates with intervals, and claim no statistical superiority.
 
 \subsection{Time}
-Forward chaining with training-only selection showed that early-season data could not forecast later events: base rates and calendar hazards shifted strongly within a season. Across seasons, a heading-relative time scale helped only when the calendar baseline was very flexible. A phenological offset therefore remains a hypothesis that needs prediction-time phenology (growth-stage models, thermal time) and more seasons.
+Forward chaining with training-only selection showed early-season data failing to forecast later events, base rates and calendar hazards both shifting hard inside a season. Across seasons, a heading-relative time scale helped only where the calendar baseline was very flexible. A phenological offset thus remains a hypothesis; testing it needs phenology available at prediction time (growth-stage models, thermal time) and more seasons than we have.
 
 \subsection{Deep Embedding}
-The ImageNet ResNet embedding encoded season and imaging conditions. This is a distribution-shift hazard \cite{koh2021} that grouped CV alone does not reveal.
+The ImageNet ResNet embedding encoded season and imaging conditions. That is a distribution-shift hazard \cite{koh2021}, and grouped CV alone will not reveal it.
 
 \subsection{Quantum Circuits}
-The negative quantum result is consistent with theory: small angle-encoded circuits are trigonometric polynomials of their inputs \cite{schuld2021}. Even a separable classical trigonometric head with the same per-input frequencies matched them within season. This agrees with benchmark studies that find classical baselines competitive \cite{bowles2024,huang2021}. Our results are limited to small, shallow, noise-free simulated circuits.
+The negative quantum result is what theory predicts: small angle-encoded circuits are trigonometric polynomials of their inputs \cite{schuld2021}. Within season, even a separable classical trigonometric head with the same per-input frequencies matched them. That sits comfortably with benchmark studies finding classical baselines competitive \cite{bowles2024,huang2021}. Our results extend no further than small, shallow, noise-free simulated circuits.
 
 \subsection{Methodological Lessons}
-First, treating the event as an exact time at the detecting image roughly halved the estimated image effect: interval censoring matters even with near-daily imaging. Second, ``lesion-free'' origins defined by a detector's counting threshold can carry substantial detected damage, and characterising it is necessary before interpreting image features as predictive. Third, shared imaging dates induce crossed dependence that plot-level resampling ignores. Fourth, forward-forecasting evaluations must use training-only baselines and must not extrapolate flexible time effects.
+Four lessons seem worth carrying forward. Treating the event as an exact time at the detecting image roughly halved the estimated image effect, so interval censoring matters even with near-daily imaging. Origins called ``lesion-free'' by a counting threshold can carry a great deal of detected damage, which must be characterised before image features are read as predictive. Shared imaging dates set up crossed dependence that plot-level resampling ignores. And forward-forecasting evaluations must use training-only baselines and must not extrapolate flexible time effects.
 
 \section{Limitations}
 \begin{itemize}
-\item \emph{Sites and seasons:} The study covers one site and two seasons. Cross-season results are a stress test with $n = 2$ environments; there is no external validation.
-\item \emph{Ground truth and event:} There is no molecular or pathological ground truth. The event is a detector threshold crossing (component size and marked-area gates) and is not tied to a specific pathogen, and detector errors propagate into the labels.
-\item \emph{Damage at origins:} In all, 80.1\% of origins carried detected damage. Mask classes are automated labels, and class 42 (``healthy'') does not establish healthy tissue.
-\item \emph{Segmentation:} Small or early lesions may be missed, and false detections are possible (1 of 435 confirmable events was contradicted by the next image).
-\item \emph{Event-time uncertainty:} The event is interval-censored, and exact-time approximations change the conclusions (Section~\ref{sec:robust}).
-\item \emph{Alternative event construct:} The 100-pixel variant counts whole-leaf lesion-class pixels without the detector's gates, and it changes the cohort. Masks of first-event images were not available in the downloaded data, so their lesion areas were taken from the published tables.
+\item \emph{Sites and seasons:} One site, two seasons. Cross-season results are a stress test across $n = 2$ environments, and there is no external validation.
+\item \emph{Ground truth and event:} No molecular or pathological ground truth exists. The event is a detector threshold crossing (component-size and marked-area gates), tied to no particular pathogen, and detector errors pass straight into the labels.
+\item \emph{Damage at origins:} Detected damage was present at 80.1\% of origins. Mask classes are automated labels; class 42, ``healthy'', does not establish healthy tissue.
+\item \emph{Segmentation:} Small or early lesions can be missed and false detections can occur; 1 of 435 confirmable events was contradicted by the next image.
+\item \emph{Event-time uncertainty:} The event is interval-censored, and approximating it with an exact time changes our conclusions (Section~\ref{sec:robust}).
+\item \emph{Alternative event construct:} The 100-pixel variant counts whole-leaf lesion-class pixels with none of the detector's gates, and changes the cohort. Masks of first-event images were missing from the downloaded data, so lesion areas came from the published tables.
 \item \emph{Generalisation and time:} Cross-season transfer failed in one direction. Forward forecasting was not established, one forward-chaining window could not be fitted, and test windows were small. Heading-relative results are retrospective.
-\item \emph{Inference:} No image contrast met the three-part rule. The two-way bootstrap is mildly conservative, and penalty grids hit boundaries in some fits. The $\pm$0.03-nat equivalence margin has no external justification. BSS in internal and cross-season validation uses the evaluation-sample prevalence as its reference.
-\item \emph{Simulation, not hardware:} Quantum results come from noise-free classical simulation of 4-qubit, at most 2-layer circuits (8 inputs in one variant). The linear control's scale was unpenalised.
-\item \emph{Size and selection:} The study has 461 at-risk leaves; 568 leaves were excluded because they already had a counted object at first imaging; sampling was of tagged leaves; and there were 14 genotypes, several with two or fewer plots.
-\item \emph{Censoring and coverage:} Of the 460 scored leaves, 456 had an event, so censoring is negligible and the imaging window is short (intervals end between day 145.7 and 177.5).
-\item \emph{Design coding:} In cross-season and forward-chaining fits, genotypes absent from training are coded as the reference level (22 and 7 test leaves in the cross-season fits). Heading imputation in an earlier sensitivity analysis used genotype means that include test plots; the heading comparison here used only leaves with a recorded heading date.
-\item \emph{Weather:} Weather was exploratory: a station about 10 km away and pseudo-replicated vectors. It transferred poorly and was excluded.
+\item \emph{Inference:} No image contrast met the three-part rule. The two-way bootstrap is mildly conservative, and some fits ran their penalty grids into the boundaries. Our $\pm$0.03-nat equivalence margin has no external justification. In internal and cross-season validation, BSS uses the evaluation-sample prevalence as reference.
+\item \emph{Simulation, not hardware:} The quantum results come from noise-free classical simulation of 4-qubit circuits of at most 2 layers (8 inputs in one variant). The linear control's scale went unpenalised.
+\item \emph{Size and selection:} There are 461 at-risk leaves; 568 more were excluded for already carrying a counted object at first imaging. Sampling was of tagged leaves, and of the 14 genotypes several have two plots or fewer.
+\item \emph{Censoring and coverage:} Events occurred in 456 of the 460 scored leaves, so censoring is negligible and the imaging window short; intervals end between day 145.7 and 177.5.
+\item \emph{Design coding:} In cross-season and forward-chaining fits, genotypes absent from training are coded as the reference level (22 and 7 test leaves in the cross-season fits). An earlier sensitivity analysis imputed heading from genotype means that include test plots; the heading comparison here uses only leaves with a recorded heading date.
+\item \emph{Weather:} The weather analysis was exploratory only: a station some 10 km away, and pseudo-replicated vectors. It transferred poorly and was excluded.
 \end{itemize}
 
 \section{Conclusion and Future Work}
-In field-grown wheat, hand-crafted colour features computed at a prediction origin were associated, within a season, with the time until an automated detector counted a lesion object (estimate $+$0.15 nats per leaf). The association was not statistically supported once imaging-date dependence and cross-validation overlap were accounted for. It was not distinguishable from zero on origins without lesion-class pixels, and it disappeared under an earlier lesion threshold; it is best read as tracking the progression of damage already present. Forward forecasting within a season was not established, cross-season transfer failed in one direction, and a heading-relative time scale helped only under flexible baselines. Within a season, simulated variational circuits gave no benefit over matched classical models.
+In field-grown wheat, hand-crafted colour features computed at a prediction origin were associated within a season with the time until an automated detector counted a lesion object, the estimate being $+$0.15 nats per leaf. Once imaging-date dependence and cross-validation overlap were accounted for, that association was no longer statistically supported. It could not be distinguished from zero on origins without lesion-class pixels, and an earlier lesion threshold made it disappear. We read it as tracking the progression of damage already present. Forward forecasting within a season was not established. Cross-season transfer failed in one direction. A heading-relative time scale helped only under flexible baselines. And within a season, simulated variational circuits offered nothing over matched classical models.
 
-Future work should add phenology available at prediction time (growth-stage models, thermal time); add sites and seasons, for genuine external validation; add pathological ground truth and lesion-level tracking, to separate disease progression from senescence and to define events before the detector's object threshold; and pre-register any quantum study against frequency-matched classical controls.
+Four directions follow. Bring in phenology available at prediction time (growth-stage models, thermal time). Add sites and seasons, so external validation becomes genuine. Add pathological ground truth and lesion-level tracking, to separate disease progression from senescence and to define events before the detector's object threshold. And pre-register any quantum study against frequency-matched classical controls.
 
 \section*{Data and Code Availability}
 % PLACEHOLDER: code-release wording depends on the authors' decision (doc 30, U8).
-The leaf image data are available from \cite{anderegg2025} (CC BY 4.0). Weather data (MeteoSwiss Open Government Data, station Kloten) were used for exploratory analyses only and are not redistributed; MeteoSwiss publishes its open data under CC BY 4.0 with the attribution ``Source: MeteoSwiss'' (terms of use accessed 13 December 2026). The code, preserved-output checksums and reproduction steps are held in the project repository (branch main, commit ac4dc84), which is currently private; [a public release identifier is to be added before submission]. The analysis environment is specified in requirements-recovery\_v2.txt.
+The leaf image data are available from \cite{anderegg2025} under CC BY 4.0. Weather data (MeteoSwiss Open Government Data, station Kloten) served the exploratory analyses only and are not redistributed; MeteoSwiss publishes its open data under CC BY 4.0 with the attribution ``Source: MeteoSwiss'' (terms of use accessed 13 December 2026). Code, preserved-output checksums and reproduction steps live in the project repository (branch main, commit ac4dc84), private at the time of writing; [a public release identifier is to be added before submission]. The analysis environment is specified in requirements-recovery\_v2.txt.
 
 \section*{Acknowledgment}
 % PLACEHOLDER: acknowledgment and funding text to be supplied by the authors (doc 30, U5--U6).
@@ -546,7 +492,23 @@ The leaf image data are available from \cite{anderegg2025} (CC BY 4.0). Weather 
 
 \bibitem{bergholm2018} V. Bergholm, J. Izaac, M. Schuld, C. Gogolin, S. Ahmed, V. Ajith, M. S. Alam, G. Alonso-Linaje, B. AkashNarayanan, A. Asadi, J. M. Arrazola, U. Azad, S. Banning, C. Blank, T. R. Bromley, B. A. Cordier, J. Ceroni, A. Delgado, O. Di Matteo, A. Dusko, T. Garg, D. Guala, A. Hayes, R. Hill, A. Ijaz, T. Isacsson, D. Ittah, S. Jahangiri, P. Jain, E. Jiang, A. Khandelwal, K. Kottmann, R. A. Lang, C. Lee, T. Loke, A. Lowe, K. McKiernan, J. J. Meyer, J. A. Monta\~{n}ez-Barrera, R. Moyard, Z. Niu, L. J. O'Riordan, S. Oud, A. Panigrahi, C.-Y. Park, D. Polatajko, N. Quesada, C. Roberts, N. S\'{a}, I. Schoch, B. Shi, S. Shu, S. Sim, A. Singh, I. Strandberg, J. Soni, A. Sz\'{a}va, S. Thabet, R. A. Vargas-Hern\'{a}ndez, T. Vincent, N. Vitucci, M. Weber, D. Wierichs, R. Wiersema, M. Willmann, V. Wong, S. Zhang, and N. Killoran, ``PennyLane: Automatic differentiation of hybrid quantum-classical computations,'' 2018, arXiv:1811.04968, DOI: 10.48550/arXiv.1811.04968.
 
-\bibitem{sympathique} J. Anderegg, ``sympathique-wheat,'' software repository, v2.0 (commit d580937d47a0083e177c0f9aa3effe22638ee139), GitHub, Jun. 2, 2025. Accessed: Dec. 13, 2026. [Online]. Available: \underline{https://github.com/and-jonas/sympathique-wheat} \end{thebibliography}
+\bibitem{sympathique} J. Anderegg, ``sympathique-wheat,'' software repository, v2.0 (commit d580937d47a0083e177c0f9aa3effe22638ee139), GitHub, Jun. 2, 2025. Accessed: Dec. 13, 2026. [Online]. Available: \underline{https://github.com/and-jonas/sympathique-wheat}
+
+\bibitem{anderegg2026growth} J. Anderegg, L. Roth, R. Zenkl, and B. A. McDonald, ``Quantifying the predictability of lesion growth and its contribution to quantitative resistance using field phenomics,'' \emph{Phytopathology}, vol. 116, no. 1, pp. 88--101, 2026, DOI: 10.1094/PHYTO-05-25-0187-R.
+
+\bibitem{sympathique2024} J. Anderegg, R. Zenkl, N. Kirchgessner, A. Hund, A. Walter, and B. A. McDonald, ``SYMPATHIQUE: Image-based tracking of symptoms and monitoring of pathogenesis to decompose quantitative disease resistance in the field,'' \emph{Plant Methods}, vol. 20, 2024, Art. no. 170, DOI: 10.1186/s13007-024-01290-4.
+
+\bibitem{yao2024} S. Yao, J. Lin, and H. Bai, ``DPP: A novel disease progression prediction method for ginkgo leaf disease based on image sequences,'' \emph{Information}, vol. 15, no. 7, 2024, Art. no. 411, DOI: 10.3390/info15070411.
+
+\bibitem{scherm2004} H. Scherm and P. S. Ojiambo, ``Applications of survival analysis in botanical epidemiology,'' \emph{Phytopathology}, vol. 94, no. 9, pp. 1022--1026, Sep. 2004, DOI: 10.1094/PHYTO.2004.94.9.1022.
+
+\bibitem{chiang2023} K. S. Chiang, Y. M. Chang, H. I. Liu, J. Y. Lee, M. El Jarroudi, and C. H. Bock, ``Survival analysis as a basis for testing hypotheses when using quantitative ordinal scale disease severity data,'' \emph{Phytopathology}, vol. 114, no. 2, pp. 378--392, Feb. 2024.
+
+\bibitem{qsurvclin} C. Colak, B. Yagin, G. Zorlu, F. Al-Hashem, S. A. Alzakari, A. K. Alkhalifa, and M. Aghaei, ``Quantum computing in a diagnostic-first quantum residual boosting framework for clinical survival analysis in oncology and cardiology,'' \emph{J. Clin. Med.}, vol. 15, no. 14, 2026, Art. no. 5387, DOI: 10.3390/jcm15145387.
+
+\bibitem{qsurvarxiv} V. Nov\'{a}k, I. Zelinka, L. P\v{r}ibylov\'{a}, and L. Mart\'{i}nek, ``Quantum neural networks for propensity score estimation and survival analysis in observational biomedical studies,'' 2025, arXiv:2506.19973, DOI: 10.48550/arXiv.2506.19973.
+
+\end{thebibliography}
 %BIB-END
 
 \EOD
