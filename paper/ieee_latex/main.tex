@@ -109,7 +109,7 @@ No detected damage & 403 & 19.9\% & 0.130\\
 \subsection{Event Time}
 The event sits in the interval $(L, R]$ between the last image without a counted object and the first image with one. These intervals are narrow: median width 1.02 days, interquartile range 0.89--1.81, maximum 9.91. For 434 leaves the first counted object was still there in the next image; for 1 it was contradicted; for 21 the event image was the last taken. Events came later in 2024 than in 2023, the median interval midpoint falling on day of year 159.0 against 151.6 (Fig.~\ref{fig:timing}). Heading was later too, 156.8 against 148.9 on average.
 
-\Figure[!htbp](topskip=0pt, botskip=0pt, midskip=0pt)[width=0.98\columnwidth]{figures/fig_event_timing.pdf}
+\Figure[t!](topskip=0pt, botskip=0pt, midskip=0pt)[width=0.98\columnwidth]{figures/fig_event_timing.pdf}
 {Timing of the first segmenter-counted lesion object (midpoint of the event interval) by season: (a) 2023, 173 events; (b) 2024, 283 events. Dashed line: mean plot heading date. Leaves with a counted object at their first image are excluded.\label{fig:timing}}
 
 \subsection{Labels for Discrimination Metrics}
@@ -218,7 +218,7 @@ These are sensitivity checks only, run at fixed penalties. Two kinds: dropping l
 \subsection{Covariate Comparison (Internal Validation, Registered Family)}
 The registered primary contrasts appear in Table~\ref{tab:registered}. Under the registered plot bootstrap, contrasts 3, 4, 5 and 7 cleared Holm $p < 0.05$; under the corrected $t$-test, not one of the thirteen did. Directions agree across the two tests; what changes is whether anything reaches significance, and that turns on how dependence is handled. Section~\ref{sec:imagesignal} puts the stricter pre-specified rule to the image contrasts.
 
-\begin{table*}[!htbp]
+\begin{table*}[t!]
 \caption{Registered Primary Contrasts; Grouped CV; B1\_tv; 460 Leaves, 456 Events, 81 Plots, 25 Outer Folds}
 \label{tab:registered}
 \setlength{\tabcolsep}{4pt}
@@ -265,7 +265,7 @@ At the 3-day horizon, on 1,636 certain origins with prevalence 0.50, PR-AUC rose
 \label{sec:imagesignal}
 Table~\ref{tab:imagefamily} collects the nine image contrasts. Refitting R $-$ cal and DR $-$ D reproduced the registered Stage C fits exactly, and the plot-bootstrap interval for GP1 (0.074, 0.215; $B = 2{,}000$) differs from contrast 3 of Table~\ref{tab:registered} (0.074, 0.217; $B = 20{,}000$) only in the number of resamples. Every estimate came out positive. Requirement 1 rejected all nine, requirement 2 none, requirement 3 only GP9. \emph{No contrast was statistically supported}: the image estimates stay estimates, not established effects.
 
-\begin{table*}[!htbp]
+\begin{table*}[t!]
 \caption{Image Contrasts; Grouped CV; 460 Leaves, 2,018 Intervals, 81 Plots, 45 Imaging Dates}
 \label{tab:imagefamily}
 \setlength{\tabcolsep}{4pt}
@@ -303,7 +303,7 @@ A post-hoc sensitivity analysis ($B = 20{,}000$, same test and seed) sharpened t
 
 Across seasons, in the same post-hoc analysis, two circuits fell behind their classical controls for 2023$\rightarrow$2024. For 2024$\rightarrow$2023 three came out ahead and eight behind, but these differences tracked the selected penalty closely ($\rho = 0.95$ between $\lambda$ and performance), and the best model in that direction was a classical trigonometric head. Penalty selection is the likelier explanation. We claim no quantum advantage.
 
-\Figure[!htbp](topskip=0pt, botskip=0pt, midskip=0pt)[width=0.98\columnwidth]{figures/fig_quantum_vs_classical.pdf}
+\Figure[t!](topskip=0pt, botskip=0pt, midskip=0pt)[width=0.98\columnwidth]{figures/fig_quantum_vs_classical.pdf}
 {Simulated four-qubit circuits versus (a) the input-matched linear head and (b) the frequency-matched trigonometric head.\label{fig:quantum}}
 
 \subsection{Robustness of the Estimate}
@@ -333,7 +333,7 @@ Direction & Leaves & ll cal & ll R & $\Delta$ R $-$ cal\newline(95\% CI) & BSS c
 \end{tabular}
 \end{table}
 
-\Figure[!htbp](topskip=0pt, botskip=0pt, midskip=0pt)[width=0.98\columnwidth]{figures/fig_reliability_3day.pdf}
+\Figure[t!](topskip=0pt, botskip=0pt, midskip=0pt)[width=0.98\columnwidth]{figures/fig_reliability_3day.pdf}
 {Reliability of predicted 3-day event risk: (a) within season; (b) training on 2023, testing on 2024; (c) training on 2024, testing on 2023.\label{fig:reliability}}
 
 \subsubsection{Heading-Relative Time at Common Smoothing}
@@ -343,7 +343,7 @@ The full comparison is in the Supplementary Material. Swapping calendar time for
 \label{sec:forward}
 Table~\ref{tab:forward} gives forward chaining for R at the 3-day horizon, every comparison sharing identical test origins. No evaluable cutoff met all criteria, in either season, for R, DR or R42: forward forecasting is \emph{not established}. What skill appears over the base rate comes from calendar timing, the calendar-only model reaching almost the same BSS while image models improved its Brier score by at most 0.019. Calibration failed at every cutoff, R giving slopes from $-$8.7 to 11.1. The 2024 / 157 cutoff shows the problem plainly: a 2.9\% training base rate against 84.6\% in the test period, every model duly predicting about 4\%, while the calendar model fitted on 2023 did far better at Brier 0.244. The 2024 / 154 window (3 training events) was declared non-evaluable in advance and could not be fitted anyway, the optimiser having diverged. Test windows are small, 12--21 leaves in 2023. We withdraw an earlier forward-chaining analysis that compared against test-set prevalence and extrapolated the calendar spline (Supplementary Material, Section S5).
 
-\begin{table*}[!htbp]
+\begin{table*}[t!]
 \caption{Forward Chaining for R, 3-Day Horizon, Identical Test Origins for Every Comparison}
 \label{tab:forward}
 \setlength{\tabcolsep}{3pt}
