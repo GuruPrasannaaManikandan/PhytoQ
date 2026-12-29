@@ -385,3 +385,49 @@ Verified afterwards: 12 pages, 0 errors, 0 undefined references, and the same 27
 hboxes as before, so nothing shifted. `Phytopathology`, `Ecography`, `Nature`,
 `Information`, `Plant Methods` and `Plant Phenomics` were deliberately left alone, being
 single words or having no standard IEEE abbreviation.
+
+---
+
+## 10. Structural and content audit
+
+Run against the manuscript after the Tier 3 fixes. These checks test the paper's
+*internal* structure against IEEE conventions, independently of the author-identity items.
+
+### Defect found and fixed
+
+**Reference numbering did not follow citation order.** IEEE numbers references by order of
+first appearance in the text, and the published exemplar does so. Ours diverged from
+position 38: `sympathique` sat at [38] although its first citation is in the Dataset
+section, while the seven Research Gap references, first cited earlier in Related Work,
+were numbered [39]-[45]. Moving the `sympathique` entry to the end of the bibliography
+restores the correct order. Verified afterwards: first-citation order and bibliography
+order are now identical for all 45 entries, and `sympathique` renders as [45].
+
+### Passed
+
+| Check | Result |
+|---|---|
+| All references cited | 45 of 45, no orphan entries |
+| All citations resolve | 45 of 45, no missing entries |
+| Reference numbering order | matches first-citation order exactly (after the fix) |
+| Floats cited before they appear | all 9 (6 tables, 3 figures) |
+| Floats never referenced | none |
+| Equation reference style | 0 uses of "Eq. (n)", which the template forbids |
+| Footnotes | 0 — the template recommends avoiding them |
+| Heading capitalisation | all sections and subsections in Title Case |
+| End-matter order | Data and Code Availability, Acknowledgment, References — correct; no appendix exists, which is where one would go |
+| Abstract replicated as conclusion | no verbatim sentence reuse; 37% content-word overlap is ordinary for a paper describing one study |
+| Stray TODO / FIXME markers | none |
+
+### Observations, no action taken
+
+- **Five numbered equations, none referenced in the text.** `eq:hazard`, `eq:cumhaz`,
+  `eq:loglik`, `eq:objective` and `eq:risk` are all numbered and labelled but never
+  cited as "(1)", "(2)" and so on. This is not a rule violation: IEEE requires that
+  equations *be* numbered consecutively, and they are. But numbering carries an implicit
+  promise of reference. Either pointing to them from the prose, or leaving them
+  unnumbered, would be tidier. Changing this means rewriting sentences, so it is a
+  judgement call for the authors rather than a mechanical fix.
+
+- **Remaining placeholders are confined to the author block** (lines 14-21) and the
+  **Acknowledgment** (lines 423-424). Nothing else in the manuscript is unfinished.
