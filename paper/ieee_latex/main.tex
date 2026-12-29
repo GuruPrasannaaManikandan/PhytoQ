@@ -49,7 +49,10 @@ This study began life as a ``hybrid quantum multimodal framework for pre-symptom
 \item \emph{Quantum comparison.} We compare simulated variational circuits against input-matched and frequency-matched classical controls on a survival objective, the comparison fixed in advance, and report the outcome as a negative result.
 \end{enumerate}
 
+The remainder of this article is organized as follows. Section~\ref{sec:related} reviews prior work and sets out the gap this study addresses. Section~\ref{sec:dataset} describes the image sequences, the event definition and the cohort that survives it. Section~\ref{sec:methods} gives the survival models, the covariate sets, the resampling scheme and the decision rule fixed in advance. Section~\ref{sec:results} reports the estimates and Section~\ref{sec:discussion} interprets them. Section~\ref{sec:limitations} sets out what this design cannot settle, and Section~\ref{sec:conclusion} concludes.
+
 \section{Related Work}
+\label{sec:related}
 
 \subsection{Wheat Disease Phenotyping}
 Septoria tritici blotch ranks among the more serious diseases of European wheat \cite{fones2015}, and pathogens and pests together take a large share of global yield \cite{savary2019}. Automated leaf-image analysis has ranked cultivar resistance to the disease \cite{karisto2018}, and Mahlein \cite{mahlein2016} reviews imaging sensors more broadly. Pairing high-resolution canopy imaging with deep learning and dynamic modeling pulls disease apart from senescence \cite{anderegg2023}, and deep segmentation picks out and quantifies lesions and pycnidia in the field \cite{zenkl2022,zenkl2025}. Our image sequences come from Anderegg and McDonald \cite{andereggmcdonald2026}, the data record being \cite{anderegg2025}.
@@ -70,6 +73,7 @@ Variational circuits and quantum kernels embed data in a Hilbert space \cite{hav
 Two lines of work bear on this question, and neither answers it. Image-sequence studies of foliar disease model symptoms already present: the growth rate of existing lesions, fitted by random forest on this same imaging program \cite{anderegg2026growth}; the imaging and tracking method that produced the sequences \cite{sympathique2024}; and spatiotemporal prediction of future symptom images in another species \cite{yao2024}. None is a time-to-event model. Survival analysis has been used in botanical epidemiology for some two decades \cite{scherm2004}, and interval censoring applied to ordinal severity scales \cite{chiang2023}, but event times there are scored by eye rather than taken from images. Quantum circuits have been fitted to clinical survival data \cite{qsurvclin,qsurvarxiv}, though without a frequency-matched classical control. Neither line treats a segmenter's first detection of a lesion as an interval-censored event, and neither asks whether an apparent early signal merely tracks damage already present at the prediction origin.
 
 \section{Dataset}
+\label{sec:dataset}
 
 \subsection{Source}
 We worked from a published set of high-resolution, geometrically aligned leaf image sequences, released under CC BY 4.0 \cite{anderegg2025,andereggmcdonald2026}. Tagged wheat leaves in field plots were photographed repeatedly across two seasons, 2023 and 2024, at a single ETH Zurich site. Each image arrives with an aligned segmentation mask, per-image counts of lesions and pycnidia, lesion area (percentage of leaf area covered by lesions, PLACL), and the plot-level design variables (genotype, treatment, block) and heading dates.
@@ -116,6 +120,7 @@ The event sits in the interval $(L, R]$ between the last image without a counted
 Fix a horizon $k \in \{3, 5, 7\}$ days. An origin is a certain positive when $R \leq t_0 + k$, and a certain negative when $L \geq t_0 + k$, or when the leaf never had an event and was followed at least to $t_0 + k$. Anything with $L < t_0 + k < R$ is ambiguous: 372, 240 and 160 origins at $k = 3, 5, 7$. A further 15, 22 and 27 carry no label at all, follow-up having run out first. We leave ambiguous and unlabeled origins out of the primary binary metrics, and report bounds with every ambiguous case set first to 0 and then to 1.
 
 \section{Methods}
+\label{sec:methods}
 
 \subsection{Survival Model}
 Take leaf $i$, imaged at times $t_{i0} < t_{i1} < \dots$. Each interval $(a_{ij}, b_{ij}]$ between consecutive images carries the covariates $x_{ij}$ as they stood at its start $a_{ij}$, a prediction origin. On the calendar time scale $u$ (fractional day of year) the hazard is
@@ -214,6 +219,7 @@ We compared calendar time against heading-relative time at three shared smoothin
 These are sensitivity checks only, run at fixed penalties. Two kinds: dropping leaves whose event interval runs past 5 or 3 days, and swapping in an alternative event, the first image carrying $\geq 100$ lesion-class pixels anywhere on the leaf (origin masks). That second construct has neither the detector's component-size gate nor its marker-area gate, and it shifts the cohort as well as the event time.
 
 \section{Results}
+\label{sec:results}
 
 \subsection{Covariate Comparison (Internal Validation, Registered Family)}
 The registered primary contrasts appear in Table~\ref{tab:registered}. Under the registered plot bootstrap, contrasts 3, 4, 5 and 7 cleared Holm $p < 0.05$; under the corrected $t$-test, not one of the thirteen did. Directions agree across the two tests; what changes is whether anything reaches significance, and that turns on how dependence is handled. Section~\ref{sec:imagesignal} puts the stricter pre-specified rule to the image contrasts.
@@ -363,6 +369,7 @@ Season /\newline cutoff & Training\newline events & Test leaves\newline (plots) 
 \end{table*}
 
 \section{Discussion}
+\label{sec:discussion}
 
 \subsection{What the Color Features Capture}
 Within a season, the hand-crafted color features were associated with how soon the detector counted a lesion object: an estimated 0.15 nats per leaf, PR-AUC moving 0.724 $\rightarrow$ 0.781. Four results place that association in damage already present rather than in an independent early signal. The first is how much damage was already there: lesion-class pixels at 60.8\% of origins and rust at 57.9\%, with the 3-day event rate climbing from 0.130 on undamaged origins to 0.849 where lesion-class pixels already totalled at least 1,000. The second is that stripping damage-labeled pixels from the feature computation left the estimate unchanged, so the information does not live in those pixels, though it may describe the leaf around them through chlorosis, senescence, rust or lesion growth. The third is that on origins with no lesion-class pixels the estimate was indistinguishable from zero. The fourth is that an earlier 100-pixel threshold removed it, while excluding imprecisely timed events increased it. Together these fit color tracking existing damage toward the detector's threshold. No contrast was statistically supported, so this interprets estimates rather than establishing a mechanism, and the data cannot pull chlorosis, senescence, rust and lesion growth apart.
@@ -386,6 +393,7 @@ The negative quantum result is what theory predicts: small angle-encoded circuit
 Four lessons seem worth carrying forward. Treating the event as an exact time at the detecting image roughly halved the estimated image effect, so interval censoring matters even with near-daily imaging. Origins called ``lesion-free'' by a counting threshold can carry a great deal of detected damage, which must be characterized before image features are read as predictive. Shared imaging dates set up crossed dependence that plot-level resampling ignores. And forward-forecasting evaluations must use training-only baselines and must not extrapolate flexible time effects.
 
 \section{Limitations}
+\label{sec:limitations}
 \begin{itemize}
 \item \emph{Sites and seasons:} One site, two seasons. Cross-season results are a stress test across $n = 2$ environments, and there is no external validation.
 \item \emph{Ground truth and event:} No molecular or pathological ground truth exists. The event is a detector threshold crossing (component-size and marked-area gates), tied to no particular pathogen, and detector errors pass straight into the labels.
@@ -403,6 +411,7 @@ Four lessons seem worth carrying forward. Treating the event as an exact time at
 \end{itemize}
 
 \section{Conclusion and Future Work}
+\label{sec:conclusion}
 In field-grown wheat, hand-crafted color features computed at a prediction origin were associated within a season with the time until an automated detector counted a lesion object, the estimate being $+$0.15 nats per leaf. Once imaging-date dependence and cross-validation overlap were accounted for, that association was no longer statistically supported. It could not be distinguished from zero on origins without lesion-class pixels, and an earlier lesion threshold made it disappear. We read it as tracking the progression of damage already present. Forward forecasting within a season was not established. Cross-season transfer failed in one direction. A heading-relative time scale helped only under flexible baselines. And within a season, simulated variational circuits offered nothing over matched classical models.
 
 Four directions follow. Bring in phenology available at prediction time (growth-stage models, thermal time). Add sites and seasons, so external validation becomes genuine. Add pathological ground truth and lesion-level tracking, to separate disease progression from senescence and to define events before the detector's object threshold. And pre-register any quantum study against frequency-matched classical controls.

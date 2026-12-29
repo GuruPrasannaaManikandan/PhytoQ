@@ -325,7 +325,7 @@ Its value is that it shows where the official template and actual published prac
 | Conference refs | `in Proc. 23rd Int. Conf. Mach. Learn.` | full name, no `Proc.` | Fix `he2016` |
 | DOI case | `doi:` | `DOI:` | Change |
 | Voice | **0 uses of "we"** — impersonal throughout | **42 uses of "we"** | Permitted either way; see below |
-| Roadmap paragraph | "The rest of this article is organized as follows…" | **absent** | Recommended |
+| Roadmap paragraph | "The rest of this article is organized as follows…" | **DONE** — added at the end of the Introduction, with `\label` added to all seven top-level sections so the cross-references resolve | Matches |
 | Corresponding author line | present with e-mail | **absent** | Blocking (B4) |
 | ORCID | all five authors, icons on page 1 | **none** | Blocking (B6) |
 | Membership grades | "(Student Member, IEEE)", "(Senior Member, IEEE)" | none | Add where applicable |
