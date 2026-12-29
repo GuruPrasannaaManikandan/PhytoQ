@@ -283,3 +283,100 @@ Checked against `paper/ieee_latex/main.tex` at commit `241f86a`.
 - [IEEE Submission and Peer Review Policies](https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/) — AI policy, plagiarism, prior publication, electronic posting
 - [The IEEE Article Submission Process](https://journals.ieeeauthorcenter.ieee.org/submit-your-article-for-peer-review/the-ieee-article-submission-process/) — one-journal-at-a-time rule
 - [IEEE Publishing Portal](https://journals.ieeeauthorcenter.ieee.org/submit-your-article-for-peer-review/ieee-publishing-portal/) — submission system
+
+---
+
+## 9. Comparison against a published TQE article
+
+**Exemplar:** E. Zardini, A. Delilbasic, E. Blanzieri, G. Cavallaro, and D. Pastorello,
+"Local Binary and Multiclass SVMs Trained on a Quantum Annealer," *IEEE Trans. Quantum
+Eng.*, vol. 5, 2024, Art. no. 3103512, doi: 10.1109/TQE.2024.3475875.
+Received 14 June 2024; revised 20 September 2024; accepted 3 October 2024.
+
+This paper was read **only as evidence of TQE house style** — structure, length,
+typography, reference formatting, front and back matter. None of its subject matter,
+claims, data or wording has any bearing on our manuscript, and nothing from it has been
+or should be carried across.
+
+Its value is that it shows where the official template and actual published practice
+**disagree**, which the template alone cannot tell you.
+
+### Where published practice differs from the written template
+
+| Point | Template says | Published article does | What we should do |
+|---|---|---|---|
+| Table numbering | "Tables should be numbered with **Roman Numerals**" | **Arabic** — TABLE 1 … TABLE 11 | Follow the article. Our class already emits Arabic (TABLE 1–6). **No change needed.** |
+| DOI prefix | `DOI. 10.1109…` (with a full stop) | `doi: 10.1109…` lowercase, 21 of 21 | **Change ours.** We use `DOI:` uppercase in all 40 references. |
+| Abstract acronyms | "must be … **without abbreviations**" | Uses SVM, QA, FaLK-SVM, defined on first use | Ours uses **zero** acronyms, so we satisfy both readings. |
+
+### Side-by-side
+
+| Feature | Zardini et al. (published) | Our manuscript | Verdict |
+|---|---|---|---|
+| Page count | 12 | 12 | **Match.** A 12-page TQE paper is entirely normal. |
+| Abstract length | 227 words | 246 words | Both inside 150–250; ours has less headroom. |
+| Abstract citations | none | none | Match |
+| Index terms | 4, alphabetical, **ends with a full stop** | 6, alphabetical, **no full stop** | Add the full stop |
+| Table captions | Title Case, above the table | Title Case, above the table | Match |
+| Figure captions | below, subfigures labelled (a) (b) (c) | below | Match |
+| Table numerals | Arabic | Arabic | Match |
+| References | 32 | 45 | Fine — no limit |
+| Periodical titles | abbreviated throughout (`J. Mach. Learn. Res.`) | **mixed** | Abbreviate ours consistently |
+| Conference refs | `in Proc. 23rd Int. Conf. Mach. Learn.` | full name, no `Proc.` | Fix `he2016` |
+| DOI case | `doi:` | `DOI:` | Change |
+| Voice | **0 uses of "we"** — impersonal throughout | **42 uses of "we"** | Permitted either way; see below |
+| Roadmap paragraph | "The rest of this article is organized as follows…" | **absent** | Recommended |
+| Corresponding author line | present with e-mail | **absent** | Blocking (B4) |
+| ORCID | all five authors, icons on page 1 | **none** | Blocking (B6) |
+| Membership grades | "(Student Member, IEEE)", "(Senior Member, IEEE)" | none | Add where applicable |
+| Funding | first-page footnote | **absent** | Blocking (B7) |
+| Code availability | **first-page footnote**, plus nothing at the back | back section only | Add the footnote too |
+| Author biographies | all five, 2–3 paragraphs each | **none** | Needed (S1) |
+| Author photos | all five, head and shoulders | **none** | Needed (S2) |
+| Acknowledgment | thanks MUR for computational resources | `[To be supplied by the authors.]` | Blocking (B1) |
+| AI disclosure | none — 2024 article | **none** | **Required for ours** |
+
+### Applied by IEEE at production, not by us
+
+Do not try to reproduce these; they are added during typesetting:
+
+- The subject-category banner on page 1 ("Quantum Computing"). `ieeeaccess.cls` defines no
+  macro for it — confirmed by inspecting the class file.
+- The TQE masthead in the running head.
+- The received/revised/accepted/published date line (our `\history{}` placeholder is correct).
+- The CC BY licence line in the page-1 footer and the article number (3103512).
+- Running-head capitalisation: the published article shows the title in full caps; ours
+  renders in title case. IEEE normalises this.
+
+### On voice — a judgement call, not a rule
+
+The exemplar never once writes "we": *"In this article, the local application of
+quantum-trained SVM models is proposed and empirically assessed."* Ours writes "we" 42
+times.
+
+The template explicitly permits ours: *"If you wish, you may write in the first person
+singular or plural and use the active voice."* So this is **not** a compliance problem,
+and the first-person voice is a large part of what makes our prose readable. One data
+point is not a house rule either. Worth a deliberate decision rather than a drift, but
+I would keep it.
+
+### What the exemplar confirms is already right
+
+Our 12-page length, Arabic table numbering, Title Case table captions above tables,
+figure captions below, alphabetical index terms, an abstract free of citations, vector
+figures, and the overall section organisation all match published TQE practice.
+
+### Revised reference-style fixes
+
+Combining the template with observed practice, three mechanical reference changes:
+
+1. `DOI:` → `doi:` in all 40 references.
+2. Abbreviate periodical titles that are currently spelled out: *Phytopathology*,
+   *Plant Disease*, *Fungal Genetics and Biology*, *Computers and Electronics in
+   Agriculture*, *Ecography*, *Scandinavian Journal of Statistics*, *Advances in Neural
+   Information Processing Systems*.
+3. `he2016`: "in *2016 IEEE Conference on Computer Vision and Pattern Recognition
+   (CVPR)*" → "in *Proc. IEEE Conf. Comput. Vis. Pattern Recognit.*".
+
+All three are mechanical, touch no numbers or claims, and can be done in one pass once
+you approve.
