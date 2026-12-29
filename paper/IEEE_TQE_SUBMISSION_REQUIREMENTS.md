@@ -261,7 +261,7 @@ Checked against `paper/ieee_latex/main.tex` at commit `241f86a`.
 | S4 | Conference reference | **DONE (commit below).** `he2016` read "in *2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*". IEEE style wants "in *Proc. IEEE Conf. Comput. Vis. Pattern Recognit.*". |
 | S5 | Separate figure files | Figures must also be uploaded individually at submission, renamed to the IEEE convention (`<first5ofsurname><n>.pdf`). Cannot be done until B2 fixes the surname. |
 | S6 | Graphics Analyzer | Run all five figures through `graphicsqc.ieee.org` before submitting. |
-| S7 | British spelling | The paper uses "colour", "generalisation", "modelled" throughout, including in the title. IEEE house style is American English. Not a stated hard rule, and IEEE copy-editing often lets it stand, but it is a visible choice — worth a decision rather than an accident. |
+| S7 | Spelling convention | **DONE.** Converted to American spelling: 38 replacements in the body (color, neighbor, favor, program, gray, modeling, labeled/labeling, penalized/unpenalized, normalized, standardized, characterized, Generalization, toward). Evidence for the decision: the published exemplar is uniformly American, 21 American forms to 0 British across ten word pairs, by Italian authors, so it reflects IEEE house style rather than author habit. The quoted reference title in `rizopoulos`-style entries keeps its original "modelling", and "characteristic" (ROC) was explicitly protected. |
 | S8 | Supplement file | `supplementary.pdf` now exists and is referenced by section (S0–S18). Check whether TQE wants it uploaded as "Supplementary Material" or as an appendix. |
 
 ### Open questions for your faculty
