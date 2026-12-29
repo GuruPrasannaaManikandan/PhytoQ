@@ -25,7 +25,7 @@ How long before an automated detector counts its first lesion on a tagged leaf? 
 \end{abstract}
 
 \begin{keywords}
-Cross-validation, image analysis, interval censoring, plant phenotyping, quantum machine learning, survival analysis
+Cross-validation, image analysis, interval censoring, plant phenotyping, quantum machine learning, survival analysis.
 \end{keywords}
 
 \titlepgskip=-15pt
@@ -142,7 +142,7 @@ The pair $(\lambda_{\mathrm{cov}}, \lambda_{\mathrm{spl}})$ comes from a $9 \tim
 
 \subsection{Covariate Sets}
 \label{sec:covsets}
-Table~\ref{tab:covsets} lists the covariate sets; combinations are concatenations (DR $=$ D $+$ R, DDmgR $=$ D $+$ Dmg $+$ R). Set R holds 29 hand-crafted RGB features: the channel means and standard deviations; the excess-green mean, standard deviation and 10th percentile; VARI and NGRDI; the yellowness mean and 90th percentile; the foreground fraction at the origin; how each changed since the previous origin; and a history indicator. Three things we excluded outright as leakage (Supplementary Material, Section S3): per-leaf sequence length with the number of images before the event; anything derived from $L$, $R$ or the label; and heading date as a prediction-time covariate, since heading is unknown at 40.4\% of origins, 688 of the 1,704 that have one.
+Table~\ref{tab:covsets} lists the covariate sets; combinations are concatenations (DR $=$ D $+$ R, DDmgR $=$ D $+$ Dmg $+$ R). Set R holds 29 hand-crafted RGB features: the channel means and standard deviations; the excess-green mean, standard deviation and 10th percentile; the visible atmospherically resistant index (VARI) and the normalised green-red difference index (NGRDI); the yellowness mean and 90th percentile; the foreground fraction at the origin; how each changed since the previous origin; and a history indicator. Three things we excluded outright as leakage (Supplementary Material, Section S3): per-leaf sequence length with the number of images before the event; anything derived from $L$, $R$ or the label; and heading date as a prediction-time covariate, since heading is unknown at 40.4\% of origins, 688 of the 1,704 that have one.
 
 \begin{table}
 \caption{Covariate Sets}
@@ -417,95 +417,95 @@ The leaf image data are available from \cite{anderegg2025} under CC BY 4.0. Weat
 %BIB-START
 \begin{thebibliography}{00}
 
-\bibitem{fones2015} H. Fones and S. Gurr, ``The impact of Septoria tritici blotch disease on wheat: An EU perspective,'' \emph{Fungal Genetics and Biology}, vol. 79, pp. 3--7, Jun. 2015, DOI: 10.1016/j.fgb.2015.04.004.
+\bibitem{fones2015} H. Fones and S. Gurr, ``The impact of Septoria tritici blotch disease on wheat: An EU perspective,'' \emph{Fungal Genet. Biol.}, vol. 79, pp. 3--7, Jun. 2015, doi: 10.1016/j.fgb.2015.04.004.
 
-\bibitem{savary2019} S. Savary, L. Willocquet, S. J. Pethybridge, P. Esker, N. McRoberts, and A. Nelson, ``The global burden of pathogens and pests on major food crops,'' \emph{Nat. Ecol. Evol.}, vol. 3, no. 3, pp. 430--439, 2019, DOI: 10.1038/s41559-018-0793-y.
+\bibitem{savary2019} S. Savary, L. Willocquet, S. J. Pethybridge, P. Esker, N. McRoberts, and A. Nelson, ``The global burden of pathogens and pests on major food crops,'' \emph{Nat. Ecol. Evol.}, vol. 3, no. 3, pp. 430--439, 2019, doi: 10.1038/s41559-018-0793-y.
 
-\bibitem{mahlein2016} A.-K. Mahlein, ``Plant disease detection by imaging sensors -- Parallels and specific demands for precision agriculture and plant phenotyping,'' \emph{Plant Disease}, vol. 100, no. 2, pp. 241--251, Feb. 2016, DOI: 10.1094/PDIS-03-15-0340-FE.
+\bibitem{mahlein2016} A.-K. Mahlein, ``Plant disease detection by imaging sensors -- Parallels and specific demands for precision agriculture and plant phenotyping,'' \emph{Plant Dis.}, vol. 100, no. 2, pp. 241--251, Feb. 2016, doi: 10.1094/PDIS-03-15-0340-FE.
 
-\bibitem{karisto2018} P. Karisto, A. Hund, K. Yu, J. Anderegg, A. Walter, F. Mascher, B. A. McDonald, and A. Mikaberidze, ``Ranking quantitative resistance to Septoria tritici blotch in elite wheat cultivars using automated image analysis,'' \emph{Phytopathology}, vol. 108, no. 5, pp. 568--581, May 2018, DOI: 10.1094/PHYTO-04-17-0163-R.
+\bibitem{karisto2018} P. Karisto, A. Hund, K. Yu, J. Anderegg, A. Walter, F. Mascher, B. A. McDonald, and A. Mikaberidze, ``Ranking quantitative resistance to Septoria tritici blotch in elite wheat cultivars using automated image analysis,'' \emph{Phytopathology}, vol. 108, no. 5, pp. 568--581, May 2018, doi: 10.1094/PHYTO-04-17-0163-R.
 
-\bibitem{mohanty2016} S. P. Mohanty, D. P. Hughes, and M. Salath\'{e}, ``Using deep learning for image-based plant disease detection,'' \emph{Front. Plant Sci.}, vol. 7, 2016, Art. no. 1419, DOI: 10.3389/fpls.2016.01419.
+\bibitem{mohanty2016} S. P. Mohanty, D. P. Hughes, and M. Salath\'{e}, ``Using deep learning for image-based plant disease detection,'' \emph{Front. Plant Sci.}, vol. 7, 2016, Art. no. 1419, doi: 10.3389/fpls.2016.01419.
 
-\bibitem{zenkl2025} R. Zenkl, B. A. McDonald, A. Walter, and J. Anderegg, ``Towards high throughput in-field detection and quantification of wheat foliar diseases using deep learning,'' \emph{Computers and Electronics in Agriculture}, vol. 232, May 2025, Art. no. 109854, DOI: 10.1016/j.compag.2024.109854.
+\bibitem{zenkl2025} R. Zenkl, B. A. McDonald, A. Walter, and J. Anderegg, ``Towards high throughput in-field detection and quantification of wheat foliar diseases using deep learning,'' \emph{Comput. Electron. Agric.}, vol. 232, May 2025, Art. no. 109854, doi: 10.1016/j.compag.2024.109854.
 
-\bibitem{roberts2017} D. R. Roberts, V. Bahn, S. Ciuti, M. S. Boyce, J. Elith, G. Guillera-Arroita, S. Hauenstein, J. J. Lahoz-Monfort, B. Schr\"{o}der, W. Thuiller, D. I. Warton, B. A. Wintle, F. Hartig, and C. F. Dormann, ``Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,'' \emph{Ecography}, vol. 40, no. 8, pp. 913--929, Aug. 2017, DOI: 10.1111/ecog.02881.
+\bibitem{roberts2017} D. R. Roberts, V. Bahn, S. Ciuti, M. S. Boyce, J. Elith, G. Guillera-Arroita, S. Hauenstein, J. J. Lahoz-Monfort, B. Schr\"{o}der, W. Thuiller, D. I. Warton, B. A. Wintle, F. Hartig, and C. F. Dormann, ``Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,'' \emph{Ecography}, vol. 40, no. 8, pp. 913--929, Aug. 2017, doi: 10.1111/ecog.02881.
 
-\bibitem{biamonte2017} J. Biamonte, P. Wittek, N. Pancotti, P. Rebentrost, N. Wiebe, and S. Lloyd, ``Quantum machine learning,'' \emph{Nature}, vol. 549, no. 7671, pp. 195--202, Sep. 2017, DOI: 10.1038/nature23474.
+\bibitem{biamonte2017} J. Biamonte, P. Wittek, N. Pancotti, P. Rebentrost, N. Wiebe, and S. Lloyd, ``Quantum machine learning,'' \emph{Nature}, vol. 549, no. 7671, pp. 195--202, Sep. 2017, doi: 10.1038/nature23474.
 
-\bibitem{havlicek2019} V. Havl\'{\i}\v{c}ek, A. D. C\'{o}rcoles, K. Temme, A. W. Harrow, A. Kandala, J. M. Chow, and J. M. Gambetta, ``Supervised learning with quantum-enhanced feature spaces,'' \emph{Nature}, vol. 567, no. 7747, pp. 209--212, Mar. 2019, DOI: 10.1038/s41586-019-0980-2.
+\bibitem{havlicek2019} V. Havl\'{\i}\v{c}ek, A. D. C\'{o}rcoles, K. Temme, A. W. Harrow, A. Kandala, J. M. Chow, and J. M. Gambetta, ``Supervised learning with quantum-enhanced feature spaces,'' \emph{Nature}, vol. 567, no. 7747, pp. 209--212, Mar. 2019, doi: 10.1038/s41586-019-0980-2.
 
-\bibitem{schuld2019} M. Schuld and N. Killoran, ``Quantum machine learning in feature Hilbert spaces,'' \emph{Phys. Rev. Lett.}, vol. 122, no. 4, Feb. 2019, Art. no. 040504, DOI: 10.1103/PhysRevLett.122.040504.
+\bibitem{schuld2019} M. Schuld and N. Killoran, ``Quantum machine learning in feature Hilbert spaces,'' \emph{Phys. Rev. Lett.}, vol. 122, no. 4, Feb. 2019, Art. no. 040504, doi: 10.1103/PhysRevLett.122.040504.
 
-\bibitem{bowles2024} J. Bowles, S. Ahmed, and M. Schuld, ``Better than classical? The subtle art of benchmarking quantum machine learning models,'' 2024, arXiv:2403.07059, DOI: 10.48550/arXiv.2403.07059.
+\bibitem{bowles2024} J. Bowles, S. Ahmed, and M. Schuld, ``Better than classical? The subtle art of benchmarking quantum machine learning models,'' 2024, arXiv:2403.07059, doi: 10.48550/arXiv.2403.07059.
 
-\bibitem{anderegg2023} J. Anderegg, R. Zenkl, A. Walter, A. Hund, and B. A. McDonald, ``Combining high-resolution imaging, deep learning, and dynamic modeling to separate disease and senescence in wheat canopies,'' \emph{Plant Phenomics}, vol. 5, 2023, Art. no. 0053, DOI: 10.34133/plantphenomics.0053.
+\bibitem{anderegg2023} J. Anderegg, R. Zenkl, A. Walter, A. Hund, and B. A. McDonald, ``Combining high-resolution imaging, deep learning, and dynamic modeling to separate disease and senescence in wheat canopies,'' \emph{Plant Phenomics}, vol. 5, 2023, Art. no. 0053, doi: 10.34133/plantphenomics.0053.
 
-\bibitem{zenkl2022} R. Zenkl, R. Timofte, N. Kirchgessner, L. Roth, A. Hund, L. Van Gool, A. Walter, and H. Aasen, ``Outdoor plant segmentation with deep learning for high-throughput field phenotyping on a diverse wheat dataset,'' \emph{Front. Plant Sci.}, vol. 12, 2022, Art. no. 774068, DOI: 10.3389/fpls.2021.774068.
+\bibitem{zenkl2022} R. Zenkl, R. Timofte, N. Kirchgessner, L. Roth, A. Hund, L. Van Gool, A. Walter, and H. Aasen, ``Outdoor plant segmentation with deep learning for high-throughput field phenotyping on a diverse wheat dataset,'' \emph{Front. Plant Sci.}, vol. 12, 2022, Art. no. 774068, doi: 10.3389/fpls.2021.774068.
 
-\bibitem{andereggmcdonald2026} J. Anderegg and B. A. McDonald, ``High-resolution leaf image sequences with geometric alignment for dynamic phenotyping of foliar diseases,'' \emph{Sci. Data}, vol. 13, no. 1, 2026, Art. no. 247, DOI: 10.1038/s41597-026-06567-y.
+\bibitem{andereggmcdonald2026} J. Anderegg and B. A. McDonald, ``High-resolution leaf image sequences with geometric alignment for dynamic phenotyping of foliar diseases,'' \emph{Sci. Data}, vol. 13, no. 1, 2026, Art. no. 247, doi: 10.1038/s41597-026-06567-y.
 
-\bibitem{anderegg2025} J. Anderegg, ``High-resolution leaf image sequences with geometric alignment for dynamic trait extraction,'' ETH Zurich, 2025, [Data set], DOI: 10.3929/ethz-b-000739194.
+\bibitem{anderegg2025} J. Anderegg, ``High-resolution leaf image sequences with geometric alignment for dynamic trait extraction,'' ETH Zurich, 2025, [Data set], doi: 10.3929/ethz-b-000739194.
 
-\bibitem{he2016} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \emph{2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)}, Las Vegas, NV, USA, 2016, pp. 770--778, DOI: 10.1109/CVPR.2016.90.
+\bibitem{he2016} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, Las Vegas, NV, USA, 2016, pp. 770--778, doi: 10.1109/CVPR.2016.90.
 
-\bibitem{turnbull1976} B. W. Turnbull, ``The empirical distribution function with arbitrarily grouped, censored and truncated data,'' \emph{Journal of the Royal Statistical Society: Series B (Methodological)}, vol. 38, no. 3, pp. 290--295, Jul. 1976, DOI: 10.1111/j.2517-6161.1976.tb01597.x.
+\bibitem{turnbull1976} B. W. Turnbull, ``The empirical distribution function with arbitrarily grouped, censored and truncated data,'' \emph{J. Roy. Statist. Soc. B (Methodol.)}, vol. 38, no. 3, pp. 290--295, Jul. 1976, doi: 10.1111/j.2517-6161.1976.tb01597.x.
 
-\bibitem{lindsey1998} J. C. Lindsey and L. M. Ryan, ``Methods for interval-censored data,'' \emph{Statist. Med.}, vol. 17, no. 2, pp. 219--238, Jan. 1998, DOI: 10.1002/(SICI)1097-0258(19980130)17:2$<$219::AID-SIM735$>$3.0.CO;2-O. [Online]. Available: \underline{https://doi.org/10.1002/\%28SICI\%291097-0258\%2819980130\%29}\break\underline{17\%3A2\%3C219\%3A\%3AAID-SIM735\%3E3.0.CO\%3B2-O}
+\bibitem{lindsey1998} J. C. Lindsey and L. M. Ryan, ``Methods for interval-censored data,'' \emph{Statist. Med.}, vol. 17, no. 2, pp. 219--238, Jan. 1998, doi: 10.1002/(SICI)1097-0258(19980130)17:2$<$219::AID-SIM735$>$3.0.CO;2-O. [Online]. Available: \underline{https://doi.org/10.1002/\%28SICI\%291097-0258\%2819980130\%29}\break\underline{17\%3A2\%3C219\%3A\%3AAID-SIM735\%3E3.0.CO\%3B2-O}
 
-\bibitem{cox1972} D. R. Cox, ``Regression models and life-tables,'' \emph{Journal of the Royal Statistical Society: Series B (Methodological)}, vol. 34, no. 2, pp. 187--202, 1972, DOI: 10.1111/j.2517-6161.1972.tb00899.x.
+\bibitem{cox1972} D. R. Cox, ``Regression models and life-tables,'' \emph{J. Roy. Statist. Soc. B (Methodol.)}, vol. 34, no. 2, pp. 187--202, 1972, doi: 10.1111/j.2517-6161.1972.tb00899.x.
 
-\bibitem{royston2002} P. Royston and M. K. B. Parmar, ``Flexible parametric proportional-hazards and proportional-odds models for censored survival data, with application to prognostic modelling and estimation of treatment effects,'' \emph{Statist. Med.}, vol. 21, no. 15, pp. 2175--2197, Aug. 2002, DOI: 10.1002/sim.1203.
+\bibitem{royston2002} P. Royston and M. K. B. Parmar, ``Flexible parametric proportional-hazards and proportional-odds models for censored survival data, with application to prognostic modelling and estimation of treatment effects,'' \emph{Statist. Med.}, vol. 21, no. 15, pp. 2175--2197, Aug. 2002, doi: 10.1002/sim.1203.
 
-\bibitem{collins2015} G. S. Collins, J. B. Reitsma, D. G. Altman, and K. G. M. Moons, ``Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): The TRIPOD statement,'' \emph{Ann. Intern. Med.}, vol. 162, no. 1, pp. 55--63, Jan. 2015, DOI: 10.7326/M14-0697.
+\bibitem{collins2015} G. S. Collins, J. B. Reitsma, D. G. Altman, and K. G. M. Moons, ``Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): The TRIPOD statement,'' \emph{Ann. Intern. Med.}, vol. 162, no. 1, pp. 55--63, Jan. 2015, doi: 10.7326/M14-0697.
 
-\bibitem{vancalster2019} B. Van Calster, D. J. McLernon, M. van Smeden, L. Wynants, E. W. Steyerberg, and Topic Group `Evaluating diagnostic tests and prediction models' of the STRATOS initiative, ``Calibration: The Achilles heel of predictive analytics,'' \emph{BMC Med.}, vol. 17, no. 1, Dec. 2019, Art. no. 230, DOI: 10.1186/s12916-019-1466-7.
+\bibitem{vancalster2019} B. Van Calster, D. J. McLernon, M. van Smeden, L. Wynants, E. W. Steyerberg, and Topic Group `Evaluating diagnostic tests and prediction models' of the STRATOS initiative, ``Calibration: The Achilles heel of predictive analytics,'' \emph{BMC Med.}, vol. 17, no. 1, Dec. 2019, Art. no. 230, doi: 10.1186/s12916-019-1466-7.
 
-\bibitem{vickers2006} A. J. Vickers and E. B. Elkin, ``Decision curve analysis: A novel method for evaluating prediction models,'' \emph{Med. Decis. Making}, vol. 26, no. 6, pp. 565--574, Nov. 2006, DOI: 10.1177/0272989X06295361.
+\bibitem{vickers2006} A. J. Vickers and E. B. Elkin, ``Decision curve analysis: A novel method for evaluating prediction models,'' \emph{Med. Decis. Making}, vol. 26, no. 6, pp. 565--574, Nov. 2006, doi: 10.1177/0272989X06295361.
 
-\bibitem{baltrusaitis2019} T. Baltru\v{s}aitis, C. Ahuja, and L.-P. Morency, ``Multimodal machine learning: A survey and taxonomy,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol. 41, no. 2, pp. 423--443, Feb. 2019, DOI: 10.1109/TPAMI.2018.2798607.
+\bibitem{baltrusaitis2019} T. Baltru\v{s}aitis, C. Ahuja, and L.-P. Morency, ``Multimodal machine learning: A survey and taxonomy,'' \emph{IEEE Trans. Pattern Anal. Mach. Intell.}, vol. 41, no. 2, pp. 423--443, Feb. 2019, doi: 10.1109/TPAMI.2018.2798607.
 
-\bibitem{koh2021} P. W. Koh, S. Sagawa, H. Marklund, S. M. Xie, M. Zhang, A. Balsubramani, W. Hu, M. Yasunaga, R. L. Phillips, I. Gao, T. Lee, E. David, I. Stavness, W. Guo, B. Earnshaw, I. Haque, S. M. Beery, J. Leskovec, A. Kundaje, E. Pierson, S. Levine, C. Finn, and P. Liang, ``WILDS: A benchmark of in-the-wild distribution shifts,'' in \emph{Proceedings of the 38th International Conference on Machine Learning}, ser. Proceedings of Machine Learning Research, vol. 139, 2021, pp. 5637--5664. [Online]. Available: \underline{https://proceedings.mlr.press/v139/koh21a.html}
+\bibitem{koh2021} P. W. Koh, S. Sagawa, H. Marklund, S. M. Xie, M. Zhang, A. Balsubramani, W. Hu, M. Yasunaga, R. L. Phillips, I. Gao, T. Lee, E. David, I. Stavness, W. Guo, B. Earnshaw, I. Haque, S. M. Beery, J. Leskovec, A. Kundaje, E. Pierson, S. Levine, C. Finn, and P. Liang, ``WILDS: A benchmark of in-the-wild distribution shifts,'' in \emph{Proc. 38th Int. Conf. Mach. Learn.}, ser. Proc. Mach. Learn. Res., vol. 139, 2021, pp. 5637--5664. [Online]. Available: \underline{https://proceedings.mlr.press/v139/koh21a.html}
 
-\bibitem{nadeau2003} C. Nadeau and Y. Bengio, ``Inference for the generalization error,'' \emph{Machine Learning}, vol. 52, no. 3, pp. 239--281, Sep. 2003, DOI: 10.1023/A:1024068626366.
+\bibitem{nadeau2003} C. Nadeau and Y. Bengio, ``Inference for the generalization error,'' \emph{Mach. Learn.}, vol. 52, no. 3, pp. 239--281, Sep. 2003, doi: 10.1023/A:1024068626366.
 
-\bibitem{field2007} C. A. Field and A. H. Welsh, ``Bootstrapping clustered data,'' \emph{Journal of the Royal Statistical Society: Series B (Statistical Methodology)}, vol. 69, no. 3, pp. 369--390, Jun. 2007, DOI: 10.1111/j.1467-9868.2007.00593.x.
+\bibitem{field2007} C. A. Field and A. H. Welsh, ``Bootstrapping clustered data,'' \emph{J. Roy. Statist. Soc. B (Statist. Methodol.)}, vol. 69, no. 3, pp. 369--390, Jun. 2007, doi: 10.1111/j.1467-9868.2007.00593.x.
 
-\bibitem{efron1993} B. Efron and R. J. Tibshirani, \emph{An Introduction to the Bootstrap}. Boston, MA, USA: Springer US, 1993, DOI: 10.1007/978-1-4899-4541-9.
+\bibitem{efron1993} B. Efron and R. J. Tibshirani, \emph{An Introduction to the Bootstrap}. Boston, MA, USA: Springer US, 1993, doi: 10.1007/978-1-4899-4541-9.
 
-\bibitem{owen2007} A. B. Owen, ``The pigeonhole bootstrap,'' \emph{Ann. Appl. Stat.}, vol. 1, no. 2, pp. 386--411, Dec. 2007, DOI: 10.1214/07-AOAS122.
+\bibitem{owen2007} A. B. Owen, ``The pigeonhole bootstrap,'' \emph{Ann. Appl. Stat.}, vol. 1, no. 2, pp. 386--411, Dec. 2007, doi: 10.1214/07-AOAS122.
 
-\bibitem{holm1979} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scandinavian Journal of Statistics}, vol. 6, no. 2, pp. 65--70, 1979. [Online]. Available: \underline{https://www.jstor.org/stable/4615733}
+\bibitem{holm1979} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol. 6, no. 2, pp. 65--70, 1979. [Online]. Available: \underline{https://www.jstor.org/stable/4615733}
 
-\bibitem{cerezo2021} M. Cerezo, A. Arrasmith, R. Babbush, S. C. Benjamin, S. Endo, K. Fujii, J. R. McClean, K. Mitarai, X. Yuan, L. Cincio, and P. J. Coles, ``Variational quantum algorithms,'' \emph{Nat. Rev. Phys.}, vol. 3, no. 9, pp. 625--644, 2021, DOI: 10.1038/s42254-021-00348-9.
+\bibitem{cerezo2021} M. Cerezo, A. Arrasmith, R. Babbush, S. C. Benjamin, S. Endo, K. Fujii, J. R. McClean, K. Mitarai, X. Yuan, L. Cincio, and P. J. Coles, ``Variational quantum algorithms,'' \emph{Nat. Rev. Phys.}, vol. 3, no. 9, pp. 625--644, 2021, doi: 10.1038/s42254-021-00348-9.
 
-\bibitem{schuld2021} M. Schuld, R. Sweke, and J. J. Meyer, ``Effect of data encoding on the expressive power of variational quantum-machine-learning models,'' \emph{Phys. Rev. A}, vol. 103, no. 3, Mar. 2021, Art. no. 032430, DOI: 10.1103/PhysRevA.103.032430.
+\bibitem{schuld2021} M. Schuld, R. Sweke, and J. J. Meyer, ``Effect of data encoding on the expressive power of variational quantum-machine-learning models,'' \emph{Phys. Rev. A}, vol. 103, no. 3, Mar. 2021, Art. no. 032430, doi: 10.1103/PhysRevA.103.032430.
 
-\bibitem{mcclean2018} J. R. McClean, S. Boixo, V. N. Smelyanskiy, R. Babbush, and H. Neven, ``Barren plateaus in quantum neural network training landscapes,'' \emph{Nat. Commun.}, vol. 9, no. 1, 2018, Art. no. 4812, DOI: 10.1038/s41467-018-07090-4.
+\bibitem{mcclean2018} J. R. McClean, S. Boixo, V. N. Smelyanskiy, R. Babbush, and H. Neven, ``Barren plateaus in quantum neural network training landscapes,'' \emph{Nat. Commun.}, vol. 9, no. 1, 2018, Art. no. 4812, doi: 10.1038/s41467-018-07090-4.
 
-\bibitem{abbas2021} A. Abbas, D. Sutter, C. Zoufal, A. Lucchi, A. Figalli, and S. Woerner, ``The power of quantum neural networks,'' \emph{Nat. Comput. Sci.}, vol. 1, no. 6, pp. 403--409, 2021, DOI: 10.1038/s43588-021-00084-1.
+\bibitem{abbas2021} A. Abbas, D. Sutter, C. Zoufal, A. Lucchi, A. Figalli, and S. Woerner, ``The power of quantum neural networks,'' \emph{Nat. Comput. Sci.}, vol. 1, no. 6, pp. 403--409, 2021, doi: 10.1038/s43588-021-00084-1.
 
-\bibitem{huang2021} H.-Y. Huang, M. Broughton, M. Mohseni, R. Babbush, S. Boixo, H. Neven, and J. R. McClean, ``Power of data in quantum machine learning,'' \emph{Nat. Commun.}, vol. 12, no. 1, 2021, Art. no. 2631, DOI: 10.1038/s41467-021-22539-9.
+\bibitem{huang2021} H.-Y. Huang, M. Broughton, M. Mohseni, R. Babbush, S. Boixo, H. Neven, and J. R. McClean, ``Power of data in quantum machine learning,'' \emph{Nat. Commun.}, vol. 12, no. 1, 2021, Art. no. 2631, doi: 10.1038/s41467-021-22539-9.
 
-\bibitem{paszke2019} A. Paszke, S. Gross, F. Massa, A. Lerer, J. Bradbury, G. Chanan, T. Killeen, Z. Lin, N. Gimelshein, L. Antiga, A. Desmaison, A. Kopf, E. Yang, Z. DeVito, M. Raison, A. Tejani, S. Chilamkurthy, B. Steiner, L. Fang, J. Bai, and S. Chintala, ``PyTorch: An imperative style, high-performance deep learning library,'' in \emph{Advances in Neural Information Processing Systems}, vol. 32, 2019. [Online]. Available: \underline{https://proceedings.neurips.cc/paper\_files/paper/2019/file/}\break\underline{bdbca288fee7f92f2bfa9f7012727740-Paper.pdf}
+\bibitem{paszke2019} A. Paszke, S. Gross, F. Massa, A. Lerer, J. Bradbury, G. Chanan, T. Killeen, Z. Lin, N. Gimelshein, L. Antiga, A. Desmaison, A. Kopf, E. Yang, Z. DeVito, M. Raison, A. Tejani, S. Chilamkurthy, B. Steiner, L. Fang, J. Bai, and S. Chintala, ``PyTorch: An imperative style, high-performance deep learning library,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 32, 2019. [Online]. Available: \underline{https://proceedings.neurips.cc/paper\_files/paper/2019/file/}\break\underline{bdbca288fee7f92f2bfa9f7012727740-Paper.pdf}
 
-\bibitem{bergholm2018} V. Bergholm, J. Izaac, M. Schuld, C. Gogolin, S. Ahmed, V. Ajith, M. S. Alam, G. Alonso-Linaje, B. AkashNarayanan, A. Asadi, J. M. Arrazola, U. Azad, S. Banning, C. Blank, T. R. Bromley, B. A. Cordier, J. Ceroni, A. Delgado, O. Di Matteo, A. Dusko, T. Garg, D. Guala, A. Hayes, R. Hill, A. Ijaz, T. Isacsson, D. Ittah, S. Jahangiri, P. Jain, E. Jiang, A. Khandelwal, K. Kottmann, R. A. Lang, C. Lee, T. Loke, A. Lowe, K. McKiernan, J. J. Meyer, J. A. Monta\~{n}ez-Barrera, R. Moyard, Z. Niu, L. J. O'Riordan, S. Oud, A. Panigrahi, C.-Y. Park, D. Polatajko, N. Quesada, C. Roberts, N. S\'{a}, I. Schoch, B. Shi, S. Shu, S. Sim, A. Singh, I. Strandberg, J. Soni, A. Sz\'{a}va, S. Thabet, R. A. Vargas-Hern\'{a}ndez, T. Vincent, N. Vitucci, M. Weber, D. Wierichs, R. Wiersema, M. Willmann, V. Wong, S. Zhang, and N. Killoran, ``PennyLane: Automatic differentiation of hybrid quantum-classical computations,'' 2018, arXiv:1811.04968, DOI: 10.48550/arXiv.1811.04968.
+\bibitem{bergholm2018} V. Bergholm, J. Izaac, M. Schuld, C. Gogolin, S. Ahmed, V. Ajith, M. S. Alam, G. Alonso-Linaje, B. AkashNarayanan, A. Asadi, J. M. Arrazola, U. Azad, S. Banning, C. Blank, T. R. Bromley, B. A. Cordier, J. Ceroni, A. Delgado, O. Di Matteo, A. Dusko, T. Garg, D. Guala, A. Hayes, R. Hill, A. Ijaz, T. Isacsson, D. Ittah, S. Jahangiri, P. Jain, E. Jiang, A. Khandelwal, K. Kottmann, R. A. Lang, C. Lee, T. Loke, A. Lowe, K. McKiernan, J. J. Meyer, J. A. Monta\~{n}ez-Barrera, R. Moyard, Z. Niu, L. J. O'Riordan, S. Oud, A. Panigrahi, C.-Y. Park, D. Polatajko, N. Quesada, C. Roberts, N. S\'{a}, I. Schoch, B. Shi, S. Shu, S. Sim, A. Singh, I. Strandberg, J. Soni, A. Sz\'{a}va, S. Thabet, R. A. Vargas-Hern\'{a}ndez, T. Vincent, N. Vitucci, M. Weber, D. Wierichs, R. Wiersema, M. Willmann, V. Wong, S. Zhang, and N. Killoran, ``PennyLane: Automatic differentiation of hybrid quantum-classical computations,'' 2018, arXiv:1811.04968, doi: 10.48550/arXiv.1811.04968.
 
 \bibitem{sympathique} J. Anderegg, ``sympathique-wheat,'' software repository, v2.0 (commit d580937d47a0083e177c0f9aa3effe22638ee139), GitHub, Jun. 2, 2025. Accessed: Dec. 13, 2026. [Online]. Available: \underline{https://github.com/and-jonas/sympathique-wheat}
 
-\bibitem{anderegg2026growth} J. Anderegg, L. Roth, R. Zenkl, and B. A. McDonald, ``Quantifying the predictability of lesion growth and its contribution to quantitative resistance using field phenomics,'' \emph{Phytopathology}, vol. 116, no. 1, pp. 88--101, 2026, DOI: 10.1094/PHYTO-05-25-0187-R.
+\bibitem{anderegg2026growth} J. Anderegg, L. Roth, R. Zenkl, and B. A. McDonald, ``Quantifying the predictability of lesion growth and its contribution to quantitative resistance using field phenomics,'' \emph{Phytopathology}, vol. 116, no. 1, pp. 88--101, 2026, doi: 10.1094/PHYTO-05-25-0187-R.
 
-\bibitem{sympathique2024} J. Anderegg, R. Zenkl, N. Kirchgessner, A. Hund, A. Walter, and B. A. McDonald, ``SYMPATHIQUE: Image-based tracking of symptoms and monitoring of pathogenesis to decompose quantitative disease resistance in the field,'' \emph{Plant Methods}, vol. 20, 2024, Art. no. 170, DOI: 10.1186/s13007-024-01290-4.
+\bibitem{sympathique2024} J. Anderegg, R. Zenkl, N. Kirchgessner, A. Hund, A. Walter, and B. A. McDonald, ``SYMPATHIQUE: Image-based tracking of symptoms and monitoring of pathogenesis to decompose quantitative disease resistance in the field,'' \emph{Plant Methods}, vol. 20, 2024, Art. no. 170, doi: 10.1186/s13007-024-01290-4.
 
-\bibitem{yao2024} S. Yao, J. Lin, and H. Bai, ``DPP: A novel disease progression prediction method for ginkgo leaf disease based on image sequences,'' \emph{Information}, vol. 15, no. 7, 2024, Art. no. 411, DOI: 10.3390/info15070411.
+\bibitem{yao2024} S. Yao, J. Lin, and H. Bai, ``DPP: A novel disease progression prediction method for ginkgo leaf disease based on image sequences,'' \emph{Information}, vol. 15, no. 7, 2024, Art. no. 411, doi: 10.3390/info15070411.
 
-\bibitem{scherm2004} H. Scherm and P. S. Ojiambo, ``Applications of survival analysis in botanical epidemiology,'' \emph{Phytopathology}, vol. 94, no. 9, pp. 1022--1026, Sep. 2004, DOI: 10.1094/PHYTO.2004.94.9.1022.
+\bibitem{scherm2004} H. Scherm and P. S. Ojiambo, ``Applications of survival analysis in botanical epidemiology,'' \emph{Phytopathology}, vol. 94, no. 9, pp. 1022--1026, Sep. 2004, doi: 10.1094/PHYTO.2004.94.9.1022.
 
 \bibitem{chiang2023} K. S. Chiang, Y. M. Chang, H. I. Liu, J. Y. Lee, M. El Jarroudi, and C. H. Bock, ``Survival analysis as a basis for testing hypotheses when using quantitative ordinal scale disease severity data,'' \emph{Phytopathology}, vol. 114, no. 2, pp. 378--392, Feb. 2024.
 
-\bibitem{qsurvclin} C. Colak, B. Yagin, G. Zorlu, F. Al-Hashem, S. A. Alzakari, A. K. Alkhalifa, and M. Aghaei, ``Quantum computing in a diagnostic-first quantum residual boosting framework for clinical survival analysis in oncology and cardiology,'' \emph{J. Clin. Med.}, vol. 15, no. 14, 2026, Art. no. 5387, DOI: 10.3390/jcm15145387.
+\bibitem{qsurvclin} C. Colak, B. Yagin, G. Zorlu, F. Al-Hashem, S. A. Alzakari, A. K. Alkhalifa, and M. Aghaei, ``Quantum computing in a diagnostic-first quantum residual boosting framework for clinical survival analysis in oncology and cardiology,'' \emph{J. Clin. Med.}, vol. 15, no. 14, 2026, Art. no. 5387, doi: 10.3390/jcm15145387.
 
-\bibitem{qsurvarxiv} V. Nov\'{a}k, I. Zelinka, L. P\v{r}ibylov\'{a}, and L. Mart\'{i}nek, ``Quantum neural networks for propensity score estimation and survival analysis in observational biomedical studies,'' 2025, arXiv:2506.19973, DOI: 10.48550/arXiv.2506.19973.
+\bibitem{qsurvarxiv} V. Nov\'{a}k, I. Zelinka, L. P\v{r}ibylov\'{a}, and L. Mart\'{i}nek, ``Quantum neural networks for propensity score estimation and survival analysis in observational biomedical studies,'' 2025, arXiv:2506.19973, doi: 10.48550/arXiv.2506.19973.
 
 \end{thebibliography}
 %BIB-END

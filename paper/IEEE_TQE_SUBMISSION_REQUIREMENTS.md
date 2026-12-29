@@ -257,8 +257,8 @@ Checked against `paper/ieee_latex/main.tex` at commit `241f86a`.
 |---|---|---|
 | S1 | Author biographies | None present. Expected for a Transactions paper. Three-paragraph format above. |
 | S2 | Author photos | None. 1 in × 1.25 in, ≥ 300 dpi, named by surname. (You deferred these — they are still needed.) |
-| S3 | Periodical abbreviation | Mixed. "Nat. Ecol. Evol." and "Front. Plant Sci." are abbreviated; "Phytopathology", "Plant Disease", "Fungal Genetics and Biology", "Computers and Electronics in Agriculture", "Ecography" are not. IEEE style abbreviates all of them. |
-| S4 | Conference reference | `he2016` reads "in *2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*". IEEE style wants "in *Proc. IEEE Conf. Comput. Vis. Pattern Recognit.*". |
+| S3 | Periodical abbreviation | **DONE (commit below).** Was mixed. "Nat. Ecol. Evol." and "Front. Plant Sci." are abbreviated; "Phytopathology", "Plant Disease", "Fungal Genetics and Biology", "Computers and Electronics in Agriculture", "Ecography" are not. IEEE style abbreviates all of them. |
+| S4 | Conference reference | **DONE (commit below).** `he2016` read "in *2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)*". IEEE style wants "in *Proc. IEEE Conf. Comput. Vis. Pattern Recognit.*". |
 | S5 | Separate figure files | Figures must also be uploaded individually at submission, renamed to the IEEE convention (`<first5ofsurname><n>.pdf`). Cannot be done until B2 fixes the surname. |
 | S6 | Graphics Analyzer | Run all five figures through `graphicsqc.ieee.org` before submitting. |
 | S7 | British spelling | The paper uses "colour", "generalisation", "modelled" throughout, including in the title. IEEE house style is American English. Not a stated hard rule, and IEEE copy-editing often lets it stand, but it is a visible choice — worth a decision rather than an accident. |
@@ -378,5 +378,10 @@ Combining the template with observed practice, three mechanical reference change
 3. `he2016`: "in *2016 IEEE Conference on Computer Vision and Pattern Recognition
    (CVPR)*" → "in *Proc. IEEE Conf. Comput. Vis. Pattern Recognit.*".
 
-All three are mechanical, touch no numbers or claims, and can be done in one pass once
-you approve.
+**All three applied**, together with two further items found while checking: the index
+terms now end with a full stop (matching the exemplar), and VARI and NGRDI are now spelled
+out on first use, which were the only two acronyms in the paper lacking a definition.
+Verified afterwards: 12 pages, 0 errors, 0 undefined references, and the same 27 overfull
+hboxes as before, so nothing shifted. `Phytopathology`, `Ecography`, `Nature`,
+`Information`, `Plant Methods` and `Plant Phenomics` were deliberately left alone, being
+single words or having no standard IEEE abbreviation.
