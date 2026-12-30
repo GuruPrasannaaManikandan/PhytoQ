@@ -9,6 +9,12 @@
 % ieeeaccess.cls sets text in series "n", for which T1/ptm has no italic shape, so \emph printed upright.
 \input{t1ptm.fd}
 \DeclareFontShape{T1}{ptm}{n}{it}{<->ssub*ptm/m/it}{}
+% Gap above each author biography: about 1.5 lines, as in published TQE articles (the class default is 4 lines).
+\makeatletter\AtBeginDocument{\def\@IEEEBIOskipN{1.5\baselineskip}}\makeatother
+% DOIs in the reference list: clickable, in blue, as in published TQE articles.
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+\definecolor{doiblue}{rgb}{0,0,0.85}
+\newcommand{\doiref}[1]{\href{https://doi.org/#1}{\textcolor{doiblue}{#1}}}
 \begin{document}
 \history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
 \doi{10.1109/TQE.2020.DOI}
@@ -24,7 +30,7 @@
 {Vijayakumar \headeretal: Benchmarking Simulated Quantum Circuits for Survival Analysis}
 
 \begin{abstract}
-Variational quantum circuits are often put forward for small data sets, but a fair test of that idea needs real data and classical models that receive the same inputs. We present, to our knowledge, the first frequency-matched benchmark of simulated four-qubit circuits as the image component of a survival model. The task is to estimate when an automated detector first counts a lesion on a tagged wheat leaf, using public image sequences from one site and two seasons; the event is a detector threshold crossing, not infection onset. Ten circuits differing in depth, data re-uploading, entanglement, and readout were compared with linear, trigonometric, and fixed-feature classical models under identical tuning and validation. Within a season, no circuit significantly outperformed its matched classical models. All seven main circuits had lower estimates than a linear model, although these deficits were not robust to a test that allows for overlapping training sets. Six were equivalent to a trigonometric model with the same input frequencies, and that model in turn scored below the linear one. Removing entanglement or freezing the circuit angles made no detectable difference. On the task itself, color features improved the held-out likelihood within a season, yet stricter tests did not support the gain, which may reflect damage already present on the leaf. Forecasting within a season was not established, and transfer between seasons failed in one direction. We claim no quantum advantage. The study shows how matched controls and dependence-aware inference limit what a small quantum learning experiment can conclude.
+Variational quantum circuits are often put forward for small data sets, but a fair test of that idea needs real data and classical models that receive the same inputs. To the authors' knowledge, this is the first frequency-matched benchmark of simulated four-qubit circuits as the image component of a survival model. The task is to estimate when an automated detector first counts a lesion on a tagged wheat leaf, using public image sequences from one site and two seasons; the event is a detector threshold crossing, not infection onset. Ten circuits differing in depth, data re-uploading, entanglement, and readout were compared with linear, trigonometric, and fixed-feature classical models under identical tuning and validation. Within a season, no circuit significantly outperformed its matched classical models. All seven main circuits had lower estimates than a linear model, although these deficits were not robust to a test that allows for overlapping training sets. Six were equivalent to a trigonometric model with the same input frequencies, and that model scored below the linear one. Removing entanglement or freezing the circuit angles made no detectable difference. On the task itself, color features improved the held-out likelihood within a season, yet stricter tests did not support the gain, which may reflect damage already present on the leaf. Forecasting within a season was not established, and transfer between seasons failed in one direction. No quantum advantage is claimed. The study shows how matched controls and dependence-aware inference limit what a small quantum learning experiment can conclude.
 \end{abstract}
 
 \begin{keywords}
@@ -38,21 +44,21 @@ Benchmarking, interval censoring, plant phenotyping, quantum machine learning, s
 \section{Introduction}
 \label{sec:introduction}
 
-\PARstart{V}{ariational} quantum circuits are among the most accessible forms of quantum machine learning \cite{biamonte2017,cerezo2021}. They are shallow and trained by gradient-based optimization, and they can sit inside a classical model as a feature map \cite{havlicek2019,schuld2019}. Theory suggests that some quantum models can generalize from few training examples \cite{caro2022}, but whether small circuits help on real data is another matter. Systematic benchmarking has found that well-tuned classical baselines match or beat small quantum models more often than not \cite{bowles2024}.
+\PARstart{V}{ariational} quantum circuits are among the most accessible forms of quantum machine learning \cite{biamonte2017,cerezo2021}. These circuits are shallow and trained by gradient-based optimization, and each can sit inside a classical model as a feature map \cite{havlicek2019,schuld2019}. Theory suggests that some quantum models can generalize from few training examples \cite{caro2022}, but whether small circuits help on real data is another matter. Systematic benchmarking has found that well-tuned classical baselines match or beat small quantum models more often than not \cite{bowles2024}.
 
-Applied comparisons are hard to interpret for two reasons. The first is the choice of classical control. An angle-encoded circuit computes a truncated Fourier series of its inputs \cite{schuld2021}, so a gain over a linear model may come from the sine and cosine terms rather than from anything quantum. The second is that the observations may not be independent: repeated measurements, shared measurement dates, and overlapping training sets all make small differences look more certain than they are \cite{roberts2017,nadeau2003}.
+Applied comparisons are hard to interpret for two reasons. The first is the choice of classical control. An angle-encoded circuit computes a truncated Fourier series of its inputs \cite{schuld2021}, so a gain over a linear model may come from the sine and cosine terms rather than from anything quantum. The second is that the observations may not be independent: repeated measurements, shared measurement dates, and overlapping training sets all make small differences look more certain than the data justify \cite{roberts2017,nadeau2003}.
 
-We take up both issues on a demanding real task. Foliar diseases cost wheat growers a large share of yield \cite{fones2015,savary2019}, and imaging can now measure their symptoms at scale \cite{mahlein2016,karisto2018}. Once the same tagged leaf is photographed day after day, a sharper question opens up: \emph{when} does an automated detector first count a lesion on it? The answer is a time to an event that is observed only between two images. Because the data are few, clustered in field plots, and spread over two seasons, they make a natural test for claims about learning from few examples.
+This study takes up both issues on a demanding real task. Foliar diseases cost wheat growers a large share of yield \cite{fones2015,savary2019}, and imaging can now measure disease symptoms at scale \cite{mahlein2016,karisto2018}. Once the same tagged leaf is photographed day after day, a sharper question opens up: \emph{when} does an automated detector first count a lesion on it? The answer is a time to an event that is observed only between two images. Because the observations are few, clustered in field plots, and spread over two seasons, this setting is a natural test for claims about learning from few examples.
 
-We therefore place simulated four-qubit circuits inside an interval-censored survival model and compare them with classical models given the same inputs, the same tuning, and the same validation folds. Before making that comparison, we establish what signal the images carry, since a benchmark can be no more informative than its task. To our knowledge, this is the first benchmark of quantum circuits on a survival objective that includes frequency-matched classical controls. Our contributions are as follows.
+Simulated four-qubit circuits are therefore placed inside an interval-censored survival model and compared with classical models given the same inputs, the same tuning, and the same validation folds. Before that comparison, the article establishes what signal the images carry, since a benchmark can be no more informative than its task. To the authors' knowledge, this is the first benchmark of quantum circuits on a survival objective that includes frequency-matched classical controls. The contributions are as follows.
 \begin{enumerate}
-\item \emph{Quantum benchmark.} We compare ten simulated circuits with input-matched and frequency-matched classical controls on a survival objective, and we ablate entanglement and circuit training. The comparisons were specified before the benchmark was run, although the reported tests are a post hoc repeat with more resamples (Section~\ref{sec:rules}). The result is negative.
-\item \emph{Task formulation.} We cast the first automated detection of a lesion on a field leaf as an interval-censored, delayed-entry time-to-event problem.
-\item \emph{Signal audit.} We find that 80.1\% of the images treated as lesion-free already contain detected damage, and we test whether the color signal tracks this damage instead of giving early warning.
-\item \emph{Inference.} We require three tests that account for plots, shared imaging dates, and overlapping training sets to agree. Under this rule, the color gain is not statistically supported.
+\item \emph{Quantum benchmark.} Ten simulated circuits are compared with input-matched and frequency-matched classical controls on a survival objective, with ablations of entanglement and circuit training. The comparisons were specified before the benchmark was run, although the reported tests are a post hoc repeat with more resamples (Section~\ref{sec:rules}). The result is negative.
+\item \emph{Task formulation.} The first automated detection of a lesion on a field leaf is cast as an interval-censored, delayed-entry time-to-event problem.
+\item \emph{Signal audit.} Of the images treated as lesion-free, 80.1\% already contain detected damage, and a further test asks whether the color signal tracks this damage instead of giving early warning.
+\item \emph{Inference.} Three tests that account for plots, shared imaging dates, and overlapping training sets must agree before a contrast counts. Under this rule, the color gain is not statistically supported.
 \end{enumerate}
 
-The rest of this article is organized as follows. Section~\ref{sec:related} gives the background and states the research gap, and Section~\ref{sec:dataset} describes the images and the event. Section~\ref{sec:methods} presents the survival model, the quantum circuits, and their classical controls. Section~\ref{sec:design} sets out four experiments and the rules used to judge them, and Section~\ref{sec:results} reports the experiments in that order. Sections~\ref{sec:discussion} and~\ref{sec:limitations} discuss the results and their limits, and Section~\ref{sec:conclusion} concludes this article.
+The rest of this article is organized as follows. Section~\ref{sec:related} gives the background and states the research gap, and Section~\ref{sec:dataset} describes the images and the event. Section~\ref{sec:methods} presents the survival model, the quantum circuits, and the matched classical controls. Section~\ref{sec:design} sets out four experiments and the rules for judging each, and Section~\ref{sec:results} reports the experiments in that order. Sections~\ref{sec:discussion} and~\ref{sec:limitations} discuss the results and the limits of the study, and Section~\ref{sec:conclusion} concludes this article.
 
 \section{Background and Related Work}
 \label{sec:related}
@@ -73,13 +79,13 @@ where $n$ is the number of qubits and $a=(a_1,\dots,a_n)$. The encoding thus fix
 Several studies explain why small circuits may offer little. Barren plateaus can stall training as circuits grow \cite{mcclean2018}. Effective dimension has been proposed as a capacity measure that favors some quantum models \cite{abbas2021}, yet classical models trained on data can match quantum ones on many tasks \cite{huang2021}. In applied work, support vector machines trained on a quantum annealer have performed comparably to classical ones on remote-sensing images \cite{zardini2024}. Quantum circuits have also been fitted to clinical survival data \cite{qsurvclin,qsurvarxiv}, though without a frequency-matched classical control.
 
 \subsection{Survival Analysis With Interval Censoring}
-When an event can be detected only at an inspection, its time is known only to lie in an interval \cite{turnbull1976,lindsey1998}. Our model builds on proportional-hazards regression \cite{cox1972} with a flexible spline baseline \cite{royston2002}. We follow reporting guidance for prediction models \cite{collins2015} and report calibration alongside discrimination \cite{vancalster2019}. Survival analysis has been used in botanical epidemiology for some two decades \cite{scherm2004}, including interval censoring of ordinal severity scores \cite{chiang2023}, but the event times in that work are scored by eye.
+When an event can be detected only at an inspection, its time is known only to lie in an interval \cite{turnbull1976,lindsey1998}. The model here builds on proportional-hazards regression \cite{cox1972} with a flexible spline baseline \cite{royston2002}. Reporting follows the guidance for prediction models \cite{collins2015}, with calibration given alongside discrimination \cite{vancalster2019}. Survival analysis has been used in botanical epidemiology for some two decades \cite{scherm2004}, including interval censoring of ordinal severity scores \cite{chiang2023}, but the event times in that work are scored by eye.
 
 \subsection{Imaging of Wheat Disease}
-Deep networks classify leaf disease accurately under controlled conditions \cite{mohanty2016}. In the field, they can now segment wheat plants \cite{zenkl2022}, detect and quantify foliar disease \cite{zenkl2025}, and separate disease from senescence in canopies \cite{anderegg2023}. Studies of image sequences have modeled the growth of existing lesions \cite{anderegg2026growth}, and related work has described the tracking method behind such sequences \cite{sympathique2024} and predicted future symptom images in another species \cite{yao2024}. None of these is a time-to-event model.
+Deep networks classify leaf disease accurately under controlled conditions \cite{mohanty2016}. In the field, such networks can now segment wheat plants \cite{zenkl2022}, detect and quantify foliar disease \cite{zenkl2025}, and separate disease from senescence in canopies \cite{anderegg2023}. Studies of image sequences have modeled the growth of existing lesions \cite{anderegg2026growth}, and related work has described the tracking method behind such sequences \cite{sympathique2024} and predicted future symptom images in another species \cite{yao2024}. None of these is a time-to-event model.
 
 \subsection{Research Gap}
-To our knowledge, three gaps remain. First, quantum circuits have been fitted to survival data \cite{qsurvclin,qsurvarxiv}, but not against a classical control that shares their input frequencies, so a reported gain cannot be traced to the circuit rather than to its encoding \cite{schuld2021}. Second, survival models of plant disease rely on event times scored by eye \cite{scherm2004,chiang2023}, and image-sequence studies model lesion growth or future images \cite{anderegg2026growth,yao2024}; none treats the first automated detection of a lesion as an interval-censored event. Third, no study we found tests whether an apparent early signal in such images merely tracks damage that is already present. This study addresses all three on one public data set, and the first is its central contribution.
+As far as the authors know, three gaps remain. First, quantum circuits have been fitted to survival data \cite{qsurvclin,qsurvarxiv}, but not against a classical control with the same input frequencies, so a reported gain cannot be traced to the circuit rather than to its encoding \cite{schuld2021}. Second, survival models of plant disease rely on event times scored by eye \cite{scherm2004,chiang2023}, and image-sequence studies model lesion growth or future images \cite{anderegg2026growth,yao2024}; none treats the first automated detection of a lesion as an interval-censored event. Third, no study found in the literature search tests whether an apparent early signal in such images merely tracks damage that is already present. This study addresses all three on one public data set, and the first is its central contribution.
 
 \section{Data and Event Definition}
 \label{sec:dataset}
@@ -88,19 +94,19 @@ To our knowledge, three gaps remain. First, quantum circuits have been fitted to
 {\protect\parbox[t]{446pt}{\raggedright One leaf before its first counted lesion object. (a) Aligned images and segmentation masks; the circle marks the largest lesion-class patch in the last image before the event. (b) Size of the largest connected lesion-class patch in each image. The dashed line shows the size filter, and the shaded band is the interval that contains the event. (c) Close-ups of the circled patch. For 31 May, the later of two images is shown. The 1 June image, in which the object was counted, was not part of the downloaded data. Images from \cite{anderegg2025}, CC BY 4.0.}\label{fig:leaf}}
 
 \subsection{Image Sequences}
-We used a public set of high-resolution, geometrically aligned leaf image sequences \cite{andereggmcdonald2026,anderegg2025}. Tagged wheat leaves were photographed repeatedly in field plots at a single ETH Zurich site in 2023 and 2024. Every image comes with an aligned segmentation mask in seven classes: background, healthy leaf, lesion, insect damage, powdery mildew, pycnidia, and rust. We checked the meaning of each class against the published leaf tables. For each plot, the data set also records genotype, treatment, block, and heading date.
+The data come from a public set of high-resolution, geometrically aligned leaf image sequences \cite{andereggmcdonald2026,anderegg2025}. Tagged wheat leaves were photographed repeatedly in field plots at a single ETH Zurich site in 2023 and 2024. Every image comes with an aligned segmentation mask in seven classes: background, healthy leaf, lesion, insect damage, powdery mildew, pycnidia, and rust. The meaning of each class was checked against the published leaf tables. For each plot, the data set also records genotype, treatment, block, and heading date.
 
 \subsection{Event}
 \label{sec:event}
 The event is the \emph{first segmenter-counted lesion object}. In the published processing code \cite{sympathique}, a connected lesion region is counted only if, after morphological cleaning, it passes a size filter of 1,000 pixels and lies inside the tagged leaf area (Supplementary Material, Section S0). The event is therefore a detector crossing a threshold. It is not infection onset, pathogen detection, or the first biological symptom, nor is it specific to one disease.
 
-Fig.~\ref{fig:leaf} shows an example, chosen for illustration because its patch follows the size rule directly. A discolored patch is visible on 29 May, and the segmenter first labels it as lesion on 30 May. The patch grows but stays below 1,000 pixels through 31 May, and one object is counted on 1 June. All we know about the event time is that it lies between the last two inspections. On other leaves, a patch larger than 1,000 pixels can stay uncounted because it lies outside the tagged area, so lesion-class pixels alone do not define the event.
+Fig.~\ref{fig:leaf} shows an example, chosen for illustration because its patch follows the size rule directly. A discolored patch is visible on 29 May, and the segmenter first labels it as lesion on 30 May. The patch grows but stays below 1,000 pixels through 31 May, and one object is counted on 1 June. All that is known about the event time is that it lies between the last two inspections. On other leaves, a patch larger than 1,000 pixels can stay uncounted because it lies outside the tagged area, so lesion-class pixels alone do not define the event.
 
 \subsection{Cohort}
-Of the 1,029 imaged leaves, 568 already had a counted lesion object in their first image and were excluded. The remaining 461 leaves come from 81 plots, 14 genotypes, and 4 treatments, and they provide 2,023 \emph{prediction origins}, that is, images taken before the event. One leaf has only a single image and contributes no likelihood interval, which leaves a scored cohort of 460 leaves with 456 events and 4 right-censored leaves. The event intervals are narrow, with a median width of 1.02 days. Events came about a week later in 2024 than in 2023, with median interval midpoints at day of year 159.0 and 151.6, respectively.
+Of the 1,029 imaged leaves, 568 already had a counted lesion object in the first image and were excluded. The remaining 461 leaves, from 81 plots, 14 genotypes, and 4 treatments, provide 2,023 \emph{prediction origins}, that is, images taken before the event. One leaf has only a single image and contributes no likelihood interval, which leaves a scored cohort of 460 leaves with 456 events and 4 right-censored leaves. The event intervals are narrow, with a median width of 1.02 days. Events came about a week later in 2024 than in 2023, with median interval midpoints at day of year 159.0 and 151.6, respectively.
 
 \subsection{Damage Already Present}
-A prediction origin has no counted lesion object, but it is rarely free of damage. As Table~\ref{tab:damage} shows, 80.1\% of origins contain some detected damage, and the event follows sooner when they do. Where lesion-class pixels occur, they are usually few, with a median of 0.011\% of leaf pixels. Every image model below has to be read with this in mind.
+A prediction origin has no counted lesion object, but it is rarely free of damage. As Table~\ref{tab:damage} shows, 80.1\% of origins contain some detected damage, and the event follows sooner when damage is present. Lesion-class pixels, where present, are usually few, with a median of 0.011\% of leaf pixels. Every image model below has to be read with this in mind.
 
 \begin{table}
 \caption{Detected Damage at the 2,023 Prediction Origins}
@@ -128,7 +134,7 @@ No detected damage & 403 & 19.9\% & 0.130\\
 \Figure[t!](topskip=0pt, botskip=0pt, midskip=0pt)[width=0.98\textwidth]{figures/fig_overview.pdf}
 {\protect\parbox[t]{446pt}{\raggedright Overview of the benchmark. Quantum and classical models differ only in the head $g$, which maps the first four principal components $z$ of the 29 color features $x$ into the covariate term. The event is known only to lie between two images, which defines the interval-censored likelihood.}\label{fig:overview}}
 
-All models share one survival likelihood and differ only in how the covariates enter it (Fig.~\ref{fig:overview}). Below we define the likelihood, the classical covariates, the quantum heads, and their classical controls.
+All models share one survival likelihood and differ only in how the covariates enter it (Fig.~\ref{fig:overview}). This section defines the likelihood, the classical covariates, the quantum heads, and the matched classical controls in turn.
 
 \subsection{Survival Model}
 Leaf $i$ is imaged at times $t_{i0} < t_{i1} < \dots$. Each interval $(a_{ij}, b_{ij}]$ between consecutive images carries the covariates $x_{ij}$ measured at its start. On the calendar time scale $u$, measured in fractional day of year, the hazard is
@@ -139,11 +145,11 @@ where $s(u)=\sum_m b_m B_m(u)$ is a calendar baseline and $\eta$ is the covariat
 \begin{equation}
 \Lambda_{ij} = e^{\eta(x_{ij})}\int_{a_{ij}}^{b_{ij}} e^{s(u)}\,du ,\label{eq:cumhaz}
 \end{equation}
-which we integrate numerically on a 0.05-day grid. Setting $y_{ij}=1$ for the interval that contains the event and $0$ otherwise, each interval contributes
+which is integrated numerically on a 0.05-day grid. Setting $y_{ij}=1$ for the interval that contains the event and $0$ otherwise, each interval contributes
 \begin{equation}
 \ell_{ij} = -\Lambda_{ij}\,(1-y_{ij}) + y_{ij}\log\{1-e^{-\Lambda_{ij}}\}.\label{eq:loglik}
 \end{equation}
-Leaves enter the risk set at their first image, and the models minimize the penalized objective
+Each leaf enters the risk set at its first image, and the models minimize the penalized objective
 \begin{equation}
 -\sum_{ij}\ell_{ij} + \lambda_{\mathrm{cov}}\lVert\beta\rVert^2 + \lambda_{\mathrm{spl}}\lVert\Delta^2 b\rVert^2 ,\label{eq:objective}
 \end{equation}
@@ -154,7 +160,7 @@ where $\beta$ holds the covariate coefficients and $\Delta^2 b$ the second diffe
 
 \subsection{Classical Covariate Sets}
 \label{sec:covsets}
-For the classical models, $\eta(x)=x^{\top}\beta$, using the covariate sets in Table~\ref{tab:covsets}. The color set consists of 29 hand-crafted features: channel statistics, three vegetation indices, yellowness, leaf area in the frame, and the change in each since the previous image. We left out any feature that would reveal the future, such as the number of images per leaf. Heading date was also left out as a predictor, because heading had not yet occurred at 40.4\% of the origins with a recorded date (Supplementary Material, Section S3).
+For the classical models, $\eta(x)=x^{\top}\beta$, using the covariate sets in Table~\ref{tab:covsets}. The color set consists of 29 hand-crafted features: channel statistics, three vegetation indices, yellowness, leaf area in the frame, and the change in each since the previous image. Any feature that would reveal the future, such as the number of images per leaf, was left out. Heading date was also left out as a predictor, because heading had not yet occurred at 40.4\% of the origins with a recorded date (Supplementary Material, Section S3).
 
 \begin{table}
 \caption{Covariate Sets}
@@ -179,7 +185,7 @@ Damage & \raggedright Area of each damage class at the origin; shares its source
 \end{tabular}
 \end{table}
 
-The healthy-pixel set tests whether the color signal comes from the damaged pixels themselves. To do so, it removes every pixel whose color could be mixed with damage when the image is resized (Supplementary Material, Section S15). The embedding uses an ImageNet-pretrained network \cite{he2016}, and its components are fitted inside each training fold. Because the lesion-area and damage sets come from the same instrument that defines the event, we use them only as references.
+The healthy-pixel set tests whether the color signal is carried by the damaged pixels. To do so, it removes every pixel whose color could be mixed with damage when the image is resized (Supplementary Material, Section S15). The embedding uses an ImageNet-pretrained network \cite{he2016}, and its components are fitted inside each training fold. Because the lesion-area and damage sets come from the same instrument that defines the event, these two sets serve only as references.
 
 Penalties were selected by inner plot-grouped 5-fold cross-validation on the training plots, from nine values of $\lambda_{\mathrm{cov}}$ (0.1 to 1,000) and six of $\lambda_{\mathrm{spl}}$ (0.01 to 1,000). Two variants serve as checks, one with a single shared penalty and one that holds the baseline constant within each interval.
 
@@ -188,7 +194,7 @@ Penalties were selected by inner plot-grouped 5-fold cross-validation on the tra
 
 \subsection{Quantum Heads}
 \label{sec:qheads}
-A quantum head replaces or extends the linear color term. Let $d$ denote the design covariates, $x$ the 29 standardized color features, and $z\in\mathbb{R}^4$ their first four principal components, scaled to unit variance and fitted on the training folds. The covariate term then becomes
+A quantum head replaces or extends the linear color term. Let $d$ denote the design covariates, $x$ the 29 standardized color features, and $z\in\mathbb{R}^4$ the first four principal components of these features, scaled to unit variance and fitted on the training folds. The covariate term then becomes
 \begin{equation}
 \eta(d,x,z) = d^{\top}\gamma + \kappa\,x^{\top}\delta + w^{\top}g(z;s,c,\theta),\label{eq:qhead}
 \end{equation}
@@ -206,7 +212,7 @@ V_1 &= \bigotimes_{q=1}^{4} R_Z(\phi_{q})\,R_Y(\theta_{1q}), \quad V_2 = \bigoti
 \end{align}
 Here $R_P(\alpha)=\exp(-\mathrm{i}\alpha P/2)$ is a rotation about Pauli axis $P$, and $E$ is a ring of controlled-NOT (CNOT) gates. The last layer has no $R_Z$ gates, since these change only phases that neither the remaining CNOT gates nor the Pauli-Z readouts can detect. The head output is the vector of the four expectation values in \eqref{eq:expect}.
 
-Table~\ref{tab:circuits} lists the circuits. The first is the baseline, and five of the next six change one element of it: the number of uploads, the entangling pattern (none or chain), the readout, or whether the angles are trained. The single-layer circuit changes several at once, because removing a layer also removes one upload, one entangling block, and the $R_Z$ gates. Three further circuits widen the comparison: an eight-input circuit that encodes two components per qubit with $R_Y$ and $R_Z$, a fixed instantaneous quantum polynomial (IQP) feature map \cite{havlicek2019}, and the baseline circuit with fixed random angles drawn from the full range. The last two have no trainable circuit parameters. We simulated all circuits exactly and without noise in PyTorch \cite{paszke2019}, and the simulator agrees with PennyLane \cite{bergholm2018} to within $10^{-12}$.
+Table~\ref{tab:circuits} lists the circuits. The first is the baseline, and five of the next six change one element of it: the number of uploads, the entangling pattern (none or chain), the readout, or whether the angles are trained. The single-layer circuit changes several at once, because removing a layer also removes one upload, one entangling block, and the $R_Z$ gates. Three further circuits widen the comparison: an eight-input circuit that encodes two components per qubit with $R_Y$ and $R_Z$, a fixed instantaneous quantum polynomial (IQP) feature map \cite{havlicek2019}, and the baseline circuit with fixed random angles drawn from the full range. The last two have no trainable circuit parameters. All circuits were simulated exactly and without noise in PyTorch \cite{paszke2019}, and the simulator agrees with PennyLane \cite{bergholm2018} to within $10^{-12}$.
 
 \begin{table}
 \caption{Simulated Circuits}
@@ -259,9 +265,9 @@ Every circuit is compared with two classical heads that take the same inputs and
 \begin{equation}
 \bigl(\sin a_q,\;\cos a_q,\;\sin 2a_q,\;\cos 2a_q\bigr)_{q=1}^{4},\label{eq:trig}
 \end{equation}
-which are the per-input frequencies that two encodings make available in \eqref{eq:fourier}. With it, we can tell the effect of the encoding apart from that of the circuit. It is matched in frequency but not in function class, since it has 16 terms and no products across inputs, whereas \eqref{eq:fourier} allows up to $5^4 = 625$. The circuit without entanglement is a special case of it, because each of its readouts depends on a single input and any constant is absorbed by the baseline. The eight-input circuit is compared with eight-input versions of both heads, and the two fixed maps with random Fourier features and with quadratic features of the same inputs. Two small neural heads act as secondary controls: a layer of four units $t_q=\tanh(s_q z_q + c_q)$, and a residual version $\tanh(At+t)$ with a trainable $4\times 4$ matrix $A$, which is also penalized.
+which are the per-input frequencies that two encodings make available in \eqref{eq:fourier}. This head separates the effect of the encoding from that of the circuit. It is matched in frequency but not in function class, since it has 16 terms and no products across inputs, whereas \eqref{eq:fourier} allows up to $5^4 = 625$. The circuit without entanglement is a special case of it, because each of its readouts depends on a single input and any constant is absorbed by the baseline. The eight-input circuit is compared with eight-input versions of both heads, and the two fixed maps with random Fourier features and with quadratic features of the same inputs. Two small neural heads act as secondary controls: a layer of four units $t_q=\tanh(s_q z_q + c_q)$, and a residual version $\tanh(At+t)$ with a trainable $4\times 4$ matrix $A$, which is also penalized.
 
-All heads were tuned and fitted in the same way. They share one penalty, $\lambda_{\mathrm{cov}}=\lambda_{\mathrm{spl}}$, which applies to $\gamma$, $\delta$, $w$, and the spline term but not to $s$, $c$, or $\theta$, and which was selected from 1, 3, 10, 30, 100, and 300 by inner plot-grouped cross-validation. The last two values were added once, before the main run. Each trainable head was fitted three times with a quasi-Newton optimizer, and the fit with the best training objective was kept. One asymmetry remains, and it favors the linear head: the input scale is unpenalized in every head, but only the linear head can use it to offset the readout penalty.
+All heads were tuned and fitted in the same way. Every head uses one shared penalty, $\lambda_{\mathrm{cov}}=\lambda_{\mathrm{spl}}$, which applies to $\gamma$, $\delta$, $w$, and the spline term but not to $s$, $c$, or $\theta$, and which was selected from 1, 3, 10, 30, 100, and 300 by inner plot-grouped cross-validation. The last two values were added once, before the main run. Each trainable head was fitted three times with a quasi-Newton optimizer, and the fit with the best training objective was kept. One asymmetry remains, and it favors the linear head: the input scale is unpenalized in every head, but only the linear head can use it to offset the readout penalty.
 
 \section{Experimental Design}
 \label{sec:design}
@@ -274,15 +280,15 @@ Internal validation used plot-grouped 5-fold cross-validation repeated 5 times, 
 
 \subsection{Performance Measures}
 \label{sec:measures}
-The primary measure is held-out log-likelihood per leaf, in nats, and a contrast is the paired difference between two models on identical leaves and folds. Secondary measures use the predicted 3-day risk. They are the areas under the precision--recall curve (PR-AUC) and the receiver operating characteristic curve (ROC-AUC), the ROC-AUC among leaves photographed on the same day, the calibration slope, the Brier skill score (BSS), and net benefit \cite{vickers2006}. All of them need a binary label. Suppose the event of a leaf lies in $(L,R]$. At horizon $k$, an origin at $t_0$ is a certain positive if $R \leq t_0+k$, and a certain negative if $L \geq t_0+k$ or if a leaf without an event was followed at least to $t_0+k$. If $L < t_0+k < R$, the label is ambiguous. At 3 days, 1,636 origins have a certain label, 372 are ambiguous, and 15 were not followed long enough; the secondary measures use only the certain labels. Except in forward forecasting, the BSS reference is the event rate of the evaluation sample. Results at 5 and 7 days, and bounds for the uncertain labels, are given in the Supplementary Material, Section S7.
+The primary measure is held-out log-likelihood per leaf, in nats, and a contrast is the paired difference between two models on identical leaves and folds. Secondary measures use the predicted 3-day risk. These are the areas under the precision--recall curve (PR-AUC) and the receiver operating characteristic curve (ROC-AUC), the ROC-AUC among leaves photographed on the same day, the calibration slope, the Brier skill score (BSS), and net benefit \cite{vickers2006}. Each needs a binary label. Suppose the event of a leaf lies in $(L,R]$. At horizon $k$, an origin at $t_0$ is a certain positive if $R \leq t_0+k$, and a certain negative if $L \geq t_0+k$ or if a leaf without an event was followed at least to $t_0+k$. If $L < t_0+k < R$, the label is ambiguous. At 3 days, 1,636 origins have a certain label, 372 are ambiguous, and 15 were not followed long enough; the secondary measures use only the certain labels. Except in forward forecasting, the BSS reference is the event rate of the evaluation sample. Results at 5 and 7 days, and bounds for the uncertain labels, are given in the Supplementary Material, Section S7.
 
 \subsection{Decision Rules}
 \label{sec:rules}
-Unless an analysis is described as post hoc or exploratory, its rules were written into internal analysis plans before the models they judge were fitted. These plans were not placed in a public registry, and deviations from them are listed in the Supplementary Material, Section S10.
+Unless an analysis is described as post hoc or exploratory, its rules were written into internal analysis plans before the models concerned were fitted. These plans were not placed in a public registry, and deviations from the plans are listed in the Supplementary Material, Section S10.
 
 \emph{Experiment I} used a plot-cluster bootstrap \cite{field2007} with 20,000 resamples and Holm correction \cite{holm1979} over 13 contrasts. The corrected resampled $t$-test \cite{nadeau2003}, which allows for overlapping training sets, served as a sensitivity check.
 
-\emph{Experiment II} used a stricter rule, fixed after the results of Experiment I were known and before the nine contrasts of Experiment II were tested. Two of these nine repeat contrasts from Experiment I. A contrast counts as \emph{statistically supported} only if three tests all reject with the same sign after Holm correction: 1) the plot-cluster bootstrap; 2) a two-way bootstrap that resamples plots and imaging dates independently \cite{owen2007}; and 3) the corrected resampled $t$-test. If they disagree, the contrast is \emph{inconclusive}. The two-way bootstrap accounts for the 45 imaging dates shared across leaves and is mildly conservative.
+\emph{Experiment II} used a stricter rule, fixed after the results of Experiment I were known and before the nine contrasts of Experiment II were tested. Two of these nine repeat contrasts from Experiment I. A contrast counts as \emph{statistically supported} only if three tests all reject with the same sign after Holm correction: 1) the plot-cluster bootstrap; 2) a two-way bootstrap that resamples plots and imaging dates independently \cite{owen2007}; and 3) the corrected resampled $t$-test. If the tests disagree, the contrast is \emph{inconclusive}. The two-way bootstrap accounts for the 45 imaging dates shared across leaves and is mildly conservative.
 
 \begin{table*}[t!]
 \caption{Covariate Contrasts of Experiment I}
@@ -316,17 +322,17 @@ Smooth instead of constant baseline, calendar & $+$0.026 & $-$0.013, 0.064 & 1.0
 
 \emph{Experiment III} treats differences between seasons descriptively. For forecasting to count as established, three results had to hold at two or more cutoffs in each season: skill over the training event rate, improvement over the calendar model, and a calibration slope between 0.5 and 2.
 
-\emph{Experiment IV} used the plot-cluster bootstrap with Holm correction over 120 primary comparisons. Two heads count as \emph{equivalent} if the 90\% confidence interval (CI) of their difference lies within $\pm$0.03 nats per leaf. The planned 2,000 resamples turned out to be too few. With them, the smallest attainable corrected $p$-value was 0.06, so no difference could be declared, and we therefore repeated the same analysis with 20,000 resamples. That repeat is post hoc, and we label it as such. The baseline circuit had also been tried earlier, in an exploratory run on these data. After the results were known, we added one exploratory check: the corrected resampled $t$-test on the seven four-input circuits, with Holm correction over the seven. The two-way bootstrap could not be applied here, because the benchmark stored likelihoods per leaf rather than per interval.
+\emph{Experiment IV} used the plot-cluster bootstrap with Holm correction over 120 primary comparisons. Two heads count as \emph{equivalent} if the 90\% confidence interval (CI) of the paired difference lies within $\pm$0.03 nats per leaf. The planned 2,000 resamples turned out to be too few. With so few, the smallest attainable corrected $p$-value was 0.06, so no difference could be declared, and the same analysis was therefore repeated with 20,000 resamples. That repeat is post hoc and is labeled as such. The baseline circuit had also been tried earlier, in an exploratory run on these data. After the results were known, one exploratory check was added: the corrected resampled $t$-test on the seven four-input circuits, with Holm correction over the seven. The two-way bootstrap could not be applied here, because the benchmark stored likelihoods per leaf rather than per interval.
 
 \section{Results}
 \label{sec:results}
-We report the four experiments in the order of Table~\ref{tab:experiments}. Differences are in nats per leaf unless stated otherwise, and a positive value favors the first model named.
+The four experiments are reported in the order of Table~\ref{tab:experiments}. Differences are in nats per leaf unless stated otherwise, and a positive value favors the first model named.
 
 \subsection{Experiment I: Color Signal Within a Season}
 \label{sec:exp1}
-Table~\ref{tab:registered} gives the 13 contrasts. Color features improved the held-out log-likelihood over the calendar baseline by 0.147 nats per leaf, and they also improved on the design covariates. On their own, design and layout covariates added nothing detectable, and the ResNet embedding did worse than the color features. Added to the design covariates on their own, only yellowness and change since the previous image gave significant gains under the plot bootstrap, of 0.085 and 0.067 nats per leaf (Supplementary Material, Section S8).
+Table~\ref{tab:registered} gives the 13 contrasts. Color features improved the held-out log-likelihood over the calendar baseline by 0.147 nats per leaf, and also improved on the design covariates. Alone, design and layout covariates added nothing detectable, and the ResNet embedding did worse than the color features. Added singly to the design covariates, only yellowness and change since the previous image gave significant gains under the plot bootstrap, of 0.085 and 0.067 nats per leaf (Supplementary Material, Section S8).
 
-How strong these results look depends on the test. Four contrasts were significant under the plot bootstrap, but none was under the corrected $t$-test. The planned selection rule chose the color model, which we read as a retrospective description within a season.
+How strong these results look depends on the test. Four contrasts were significant under the plot bootstrap, but none was under the corrected $t$-test. The planned selection rule chose the color model, which is best read as a retrospective description within a season.
 
 \begin{table*}[t!]
 \caption{Image Contrasts of Experiment II}
@@ -355,20 +361,20 @@ Damage over calendar & $+$0.228 & 0.150, 0.304 & 0.009 & 0.081 & $<$ 0.001 & Inc
 
 The gains in discrimination were modest. The 3-day PR-AUC rose from 0.724 to 0.781, and the calibration slope moved from 0.93 to 1.04. Even so, the calibration intercepts of the color model were positive at 3, 5, and 7 days (0.34, 0.65, and 0.83), which means it underpredicted risk at every horizon. Among leaves photographed on the same day, the ROC-AUC was only 0.553, against 0.467 for the calendar model, so much of the gain reflects timing rather than how leaves are ranked on a given day. Net benefit at a risk threshold of 0.4 hardly changed, from 0.079 for the calendar model to 0.082.
 
-An exploratory model used 76 summaries of station weather over the previous 14 days. Within a season it gained 0.18 nats per leaf over the calendar model (95\% CI 0.11 to 0.24), but it lost 1.44 and 0.87 nats in the two cross-season directions. Since the 2,023 origins share only 181 distinct weather records, weather can act as a date label, and we excluded it.
+An exploratory model used 76 summaries of station weather over the previous 14 days. Within a season it gained 0.18 nats per leaf over the calendar model (95\% CI 0.11 to 0.24), but it lost 1.44 and 0.87 nats in the two cross-season directions. Since the 2,023 origins share only 181 distinct weather records, weather can act as a date label, so it was excluded.
 
 \subsection{Experiment II: What the Color Signal Reflects}
 \label{sec:exp2}
-Table~\ref{tab:imagefamily} applies the three-test rule. All nine estimates are positive. The plot bootstrap rejected for every one of them and the two-way bootstrap for none, while the corrected $t$-test rejected only for existing damage. \emph{No contrast was statistically supported.}
+Table~\ref{tab:imagefamily} applies the three-test rule. All nine estimates are positive. The plot bootstrap rejected for every estimate and the two-way bootstrap for none, while the corrected $t$-test rejected only for existing damage. \emph{No contrast was statistically supported.}
 
-Three further checks ask whether the signal reflects damage that is already present. Taken together, they lean toward that explanation without settling it.
+Three further checks ask whether the signal reflects damage that is already present. Together, the checks lean toward that explanation without settling it.
 \begin{enumerate}
 \item \emph{Damaged pixels removed.} Healthy-pixel color performed the same as whole-leaf color; the difference of 0.009 nats lies inside the equivalence margin. The signal is therefore not confined to the damaged pixels.
 \item \emph{Undamaged origins.} Over all origins, the gain was 0.034 nats per interval. It was indistinguishable from zero at the 755 origins without lesion or pycnidia pixels ($-$0.000, 95\% CI $-$0.022 to 0.022), and it was 0.012 ($-$0.015 to 0.044) at the 403 origins without any detected damage. At the 1,110 origins from leaves whose first image was undamaged, however, the gain stayed positive (0.028, 0.009 to 0.045). Because 737 of these origins had acquired damage by the time of the image, this subset neither confirms nor rules out the damage explanation. All three subsets are smaller than the full cohort, so a null result here does not prove absence (Supplementary Material, Section S14).
 \item \emph{Earlier event.} Redefining the event as the first image with at least 100 lesion-class pixels cut the gain from 0.151 nats in a fixed-penalty reference fit, which reproduces the selected estimate of 0.147, to 0.008 nats (95\% CI $-$0.066 to 0.073). This variant also changes the cohort, to 286 leaves (Supplementary Material, Section S17).
 \end{enumerate}
 
-The size of the estimate, by contrast, held steady: it was positive in all 12 sensitivity variants of that reference fit, and its CI excluded zero in 11 of them (Supplementary Material, Section S6). The exception matters for method. Treating the event as if it happened exactly at the detecting image reduced the estimate from 0.151 to 0.067, so interval censoring cannot be ignored even when images are taken almost daily.
+The size of the estimate, by contrast, held steady: it was positive in all 12 sensitivity variants of that reference fit, and its CI excluded zero in 11 of the 12 (Supplementary Material, Section S6). The exception matters for method. Treating the event as if it happened exactly at the detecting image reduced the estimate from 0.151 to 0.067, so interval censoring cannot be ignored even when images are taken almost daily.
 
 \subsection{Experiment III: Transfer and Forecasting}
 \label{sec:exp3}
@@ -423,7 +429,7 @@ Season and\newline cutoff day & Training\newline events & Test leaves\newline (p
 
 Measuring time from plot heading instead of calendar date improved transfer only when the baseline was very flexible; with heavy smoothing, the improvement almost disappeared (Supplementary Material, Section S16). This analysis is retrospective, and its result is inconclusive.
 
-Forward forecasting within a season was not established (Table~\ref{tab:forward}). We trained on the early part of a season in half of the plots and predicted later events in the other half, and no cutoff met all three criteria. What skill there was over the training event rate came from calendar timing, since the calendar model did almost as well as the color model. Calibration failed at every cutoff. The 2024 cutoff at day 157 shows why: the event rate was 2.9\% in training but 84.6\% in the test period. The test sets were small as well, with 12 to 21 leaves in 2023.
+Forward forecasting within a season was not established (Table~\ref{tab:forward}). Models were trained on the early part of a season in half of the plots and used to predict later events in the other half, and no cutoff met all three criteria. What skill there was over the training event rate came from calendar timing, since the calendar model did almost as well as the color model. Calibration failed at every cutoff. The 2024 cutoff at day 157 shows why: the event rate was 2.9\% in training but 84.6\% in the test period. The test sets were small as well, with 12 to 21 leaves in 2023.
 
 \subsection{Experiment IV: Simulated Quantum Circuits}
 \label{sec:exp4}
@@ -463,14 +469,14 @@ Fixed random circuit & $+$0.031 & 0.10 & $+$0.011 & Yes & ---\\
 The benchmark comprises 1,014 model fits and 291 comparisons, all recomputed by a separate verification script. In the planned analysis, every circuit came out formally inconclusive because of the resolution problem described in Section~\ref{sec:rules}, so the results below come from the post hoc repeat with 20,000 resamples.
 
 \subsubsection{Comparison With Classical Heads}
-Table~\ref{tab:quantum} and Fig.~\ref{fig:quantum} give the main result. In additive mode, all seven four-input circuits had lower estimates than the linear head, by 0.027 to 0.045 nats per leaf. Five of these differences were significant under the plot bootstrap, but none was under the corrected $t$-test (smallest Holm $p = 0.083$), so we do not claim that the circuits are worse. Because the linear head is close to a null control in this mode, in practice the result says that adding a circuit brought no detectable gain.
+Table~\ref{tab:quantum} and Fig.~\ref{fig:quantum} give the main result. In additive mode, all seven four-input circuits had lower estimates than the linear head, by 0.027 to 0.045 nats per leaf. Five of these differences were significant under the plot bootstrap, but none was under the corrected $t$-test (smallest Holm $p = 0.083$), so the circuits are not claimed to be worse. Because the linear head is close to a null control in this mode, in practice the result says that adding a circuit brought no detectable gain.
 
-Against the trigonometric head, nothing set the circuits apart. Every 95\% CI includes zero, and six of the seven circuits were equivalent to it. This equivalence is not a sign of good performance, because the trigonometric head itself scored 0.045 nats per leaf below the linear head; the circuits matched a classical model that shares both their encoding and its shortfall. The two neural heads also scored below the linear head, by 0.042 and 0.033 nats per leaf, and no circuit, in either mode, differed significantly from either of them (smallest Holm $p = 0.23$). In additive mode, then, every nonlinear head, quantum or classical, had a lower estimate than the linear head.
+Against the trigonometric head, nothing set the circuits apart. Every 95\% CI includes zero, and six of the seven circuits were equivalent to it. This equivalence is not a sign of good performance, because the trigonometric head itself scored 0.045 nats per leaf below the linear head; the circuits matched a classical model with the same encoding and the same shortfall. The two neural heads also scored below the linear head, by 0.042 and 0.033 nats per leaf, and no circuit, in either mode, differed significantly from either neural head (smallest Holm $p = 0.23$). In additive mode, then, every nonlinear head, quantum or classical, had a lower estimate than the linear head.
 
 The eight-input circuit and the two fixed maps left this picture unchanged. The fixed maps had higher estimates than the quadratic features, but these differences did not survive correction. In replacement mode, no circuit differed significantly from its controls (Supplementary Material, Section S9). In neither mode was any circuit significantly better than its matched classical heads.
 
 \subsubsection{Role of the Circuit Elements}
-Changing the circuit made no detectable difference. The baseline did not differ from the versions with one layer, a single encoding, a chain of CNOT gates, or ZZ readout. Two comparisons tell us the most. The circuit without entanglement, whose states have a Meyer--Wallach entanglement \cite{meyerwallach2002} of exactly zero, performed like the strongly entangled baseline. Likewise, the circuit whose angles were frozen at small random values performed like the trained one. Whatever these models relied on, it was neither entanglement nor training of the circuit.
+Changing the circuit made no detectable difference. The baseline did not differ from the versions with one layer, a single encoding, a chain of CNOT gates, or ZZ readout. Two comparisons are the most telling. The circuit without entanglement, whose states have a Meyer--Wallach entanglement \cite{meyerwallach2002} of exactly zero, performed like the strongly entangled baseline. Likewise, the circuit whose angles were frozen at small random values performed like the trained one. Whatever these models relied on, it was neither entanglement nor training of the circuit.
 
 The fit diagnostics argue against two simple explanations. Capacity was not the limit: in the five folds of the first repeat, where it was measured, the baseline circuit used all 24 of its effective parameters, whereas the linear head had only 5 independent directions. That extra capacity did not help on held-out leaves; instead, the circuits overfitted more, with a gap of 0.16 to 0.19 nats per leaf between training and held-out log-likelihood, against 0.13 for the linear head. Nor was input compression the limit. Four components carry 68\% of the variance of the color features and eight carry 90\%, yet the eight-input circuit did no better.
 
@@ -479,13 +485,13 @@ Across seasons the picture was mixed. From 2023 to 2024, no circuit beat its con
 
 \section{Discussion}
 \label{sec:discussion}
-The benchmark found no benefit from the circuits, and it left the nature of the color signal open. We take these in turn and then draw lessons for similar studies.
+The benchmark found no benefit from the circuits, and it left the nature of the color signal open. The two findings are taken in turn below, followed by lessons for similar studies.
 
 \subsection{Why the Circuits Did Not Help}
-The structure of the circuits helps to explain this result, though it does not predict it. By \eqref{eq:fourier}, each circuit is a trigonometric polynomial of its inputs \cite{schuld2021}, so any advantage over the trigonometric head would have to come from products across inputs. Such products could have helped; on this task they brought no measurable benefit. Neither the trigonometric nor the neural heads improved on the linear head, so the shortfall is not specific to quantum models. One reading is that the usable color signal is weak and mostly linear. The result is in line with benchmark studies in which classical baselines prove hard to beat \cite{bowles2024,huang2021}. Our conclusion covers small, shallow, noise-free simulated circuits on one task, and it does not extend to larger circuits or to hardware.
+The structure of the circuits helps to explain this result, though it does not predict it. By \eqref{eq:fourier}, each circuit is a trigonometric polynomial of its inputs \cite{schuld2021}, so any advantage over the trigonometric head would have to come from products across inputs. Such products could have helped; on this task the products brought no measurable benefit. Neither the trigonometric nor the neural heads improved on the linear head, so the shortfall is not specific to quantum models. One reading is that the usable color signal is weak and mostly linear. The result is in line with benchmark studies in which classical baselines prove hard to beat \cite{bowles2024,huang2021}. This conclusion covers small, shallow, noise-free simulated circuits on one task, and it does not extend to larger circuits or to hardware.
 
 \subsection{What the Color Features Capture}
-The results are broadly consistent with a model that follows existing damage toward the detector's threshold, but they do not prove it. On one side, most origins already carried damage, the event came sooner where they did, and the gain vanished where lesion and pycnidia pixels were absent or where the threshold was lowered. On the other, and against a simple version of this account, healthy-pixel color performed equally well, and the gain persisted on leaves that were undamaged at first, although many of these acquired damage later. The information may describe the leaf around the lesions through chlorosis, senescence, rust, or lesion growth, and the data cannot separate these causes. The results are not evidence of pre-symptomatic, early-warning, or pathogen-specific detection.
+The results are broadly consistent with a model that follows existing damage toward the detector's threshold, but do not prove it. On one side, most origins already carried damage, the event came sooner where damage was present, and the gain vanished where lesion and pycnidia pixels were absent or where the threshold was lowered. On the other, and against a simple version of this account, healthy-pixel color performed equally well, and the gain persisted on leaves that were undamaged at first, although many of these acquired damage later. The information may describe the leaf around the lesions through chlorosis, senescence, rust, or lesion growth, and the data cannot separate these causes. The results are not evidence of pre-symptomatic, early-warning, or pathogen-specific detection.
 
 \subsection{Lessons for Quantum Benchmarks}
 Four lessons carry over beyond this data set.
@@ -499,18 +505,18 @@ Four lessons carry over beyond this data set.
 \section{Limitations}
 \label{sec:limitations}
 \begin{itemize}
-\item \emph{Simulation:} The circuits have four qubits and at most two layers, and they were simulated without noise; no quantum hardware was used.
+\item \emph{Simulation:} The circuits have four qubits and at most two layers, and all were simulated without noise; no quantum hardware was used.
 \item \emph{Quantum inference:} The formal circuit comparisons are post hoc, and whether the circuits fall short of the linear head depends on the test used. The linear head also has an unpenalized input scale, the trigonometric head is not matched in function class, and nothing outside this study justifies the $\pm$0.03-nat margin.
 \item \emph{Event:} The event is a detector threshold crossing with no molecular or pathological ground truth. Any segmentation error passes straight into the labels, and a healthy-class pixel is not proof of healthy tissue.
 \item \emph{Sites and seasons:} One site and two seasons cannot support claims of generalization, and there is no external validation \cite{koh2021}.
-\item \emph{Cohort:} More than half of the imaged leaves had to be excluded because they already carried a counted lesion. Only 4 of the 460 scored leaves are censored, and several genotypes have two plots or fewer.
-\item \emph{Color inference:} The two-way bootstrap is somewhat conservative, but the corrected $t$-test did not support the color contrasts either. Some penalties were also selected at the edge of their grids.
+\item \emph{Cohort:} More than half of the imaged leaves had to be excluded for already carrying a counted lesion. Only 4 of the 460 scored leaves are censored, and several genotypes have two plots or fewer.
+\item \emph{Color inference:} The two-way bootstrap is somewhat conservative, but the corrected $t$-test did not support the color contrasts either. Some penalties were also selected at the edge of the search grids.
 \item \emph{Forecasting:} The test windows were small, and in the cross-season and forward fits, genotypes missing from training were coded as the reference level.
 \end{itemize}
 
 \section{Conclusion}
 \label{sec:conclusion}
-We placed simulated four-qubit circuits inside an interval-censored survival model and tested them on field images of wheat leaves. Within a season, no circuit improved significantly on its matched classical heads. The seven main circuits had lower estimates than a linear head, but these deficits did not survive a test that allows for overlapping training sets. Six circuits were equivalent to a trigonometric head with the same input frequencies, and that head in turn fell below the linear one. Neither entanglement nor training of the circuit angles made a detectable difference. We claim no quantum advantage.
+In this study, simulated four-qubit circuits were placed inside an interval-censored survival model and tested on field images of wheat leaves. Within a season, no circuit improved significantly on its matched classical heads. The seven main circuits had lower estimates than a linear head, but these deficits did not survive a test that allows for overlapping training sets. Six circuits were equivalent to a trigonometric head with the same input frequencies, and that head in turn fell below the linear one. Neither entanglement nor training of the circuit angles made a detectable difference. No quantum advantage is claimed.
 
 The task, for its part, carried less signal than a first analysis suggested. Color features improved the within-season likelihood, but the gain lost its support once shared imaging dates and overlapping training sets were taken into account, and it may reflect damage already present. Forward forecasting within a season was not established, and transfer across seasons failed in one direction.
 
@@ -526,106 +532,123 @@ The leaf image data are available from \cite{anderegg2025} under CC BY 4.0. Weat
 %BIB-START
 \begin{thebibliography}{00}
 
-\bibitem{biamonte2017} J. Biamonte, P. Wittek, N. Pancotti, P. Rebentrost, N. Wiebe, and S. Lloyd, ``Quantum machine learning,'' \emph{Nature}, vol. 549, no. 7671, pp. 195--202, Sep. 2017, doi: 10.1038/nature23474.
+\bibitem{biamonte2017} J. Biamonte, P. Wittek, N. Pancotti, P. Rebentrost, N. Wiebe, and S. Lloyd, ``Quantum machine learning,'' \emph{Nature}, vol. 549, no. 7671, pp. 195--202, Sep. 2017, doi: \doiref{10.1038/nature23474}.
 
-\bibitem{cerezo2021} M. Cerezo et al., ``Variational quantum algorithms,'' \emph{Nat. Rev. Phys.}, vol. 3, no. 9, pp. 625--644, 2021, doi: 10.1038/s42254-021-00348-9.
+\bibitem{cerezo2021} M. Cerezo et al., ``Variational quantum algorithms,'' \emph{Nat. Rev. Phys.}, vol. 3, no. 9, pp. 625--644, 2021, doi: \doiref{10.1038/s42254-021-00348-9}.
 
-\bibitem{havlicek2019} V. Havl\'{\i}\v{c}ek et al., ``Supervised learning with quantum-enhanced feature spaces,'' \emph{Nature}, vol. 567, no. 7747, pp. 209--212, Mar. 2019, doi: 10.1038/s41586-019-0980-2.
+\bibitem{havlicek2019} V. Havl\'{\i}\v{c}ek et al., ``Supervised learning with quantum-enhanced feature spaces,'' \emph{Nature}, vol. 567, no. 7747, pp. 209--212, Mar. 2019, doi: \doiref{10.1038/s41586-019-0980-2}.
 
-\bibitem{schuld2019} M. Schuld and N. Killoran, ``Quantum machine learning in feature Hilbert spaces,'' \emph{Phys. Rev. Lett.}, vol. 122, no. 4, Feb. 2019, Art. no. 040504, doi: 10.1103/PhysRevLett.122.040504.
+\bibitem{schuld2019} M. Schuld and N. Killoran, ``Quantum machine learning in feature Hilbert spaces,'' \emph{Phys. Rev. Lett.}, vol. 122, no. 4, Feb. 2019, Art. no. 040504, doi: \doiref{10.1103/PhysRevLett.122.040504}.
 
-\bibitem{caro2022} M. C. Caro et al., ``Generalization in quantum machine learning from few training data,'' \emph{Nat. Commun.}, vol. 13, no. 1, Aug. 2022, Art. no. 4919, doi: 10.1038/s41467-022-32550-3.
+\bibitem{caro2022} M. C. Caro et al., ``Generalization in quantum machine learning from few training data,'' \emph{Nat. Commun.}, vol. 13, no. 1, Aug. 2022, Art. no. 4919, doi: \doiref{10.1038/s41467-022-32550-3}.
 
-\bibitem{bowles2024} J. Bowles, S. Ahmed, and M. Schuld, ``Better than classical? The subtle art of benchmarking quantum machine learning models,'' 2024, arXiv:2403.07059, doi: 10.48550/arXiv.2403.07059.
+\bibitem{bowles2024} J. Bowles, S. Ahmed, and M. Schuld, ``Better than classical? The subtle art of benchmarking quantum machine learning models,'' 2024, arXiv:2403.07059, doi: \doiref{10.48550/arXiv.2403.07059}.
 
-\bibitem{schuld2021} M. Schuld, R. Sweke, and J. J. Meyer, ``Effect of data encoding on the expressive power of variational quantum-machine-learning models,'' \emph{Phys. Rev. A}, vol. 103, no. 3, Mar. 2021, Art. no. 032430, doi: 10.1103/PhysRevA.103.032430.
+\bibitem{schuld2021} M. Schuld, R. Sweke, and J. J. Meyer, ``Effect of data encoding on the expressive power of variational quantum-machine-learning models,'' \emph{Phys. Rev. A}, vol. 103, no. 3, Mar. 2021, Art. no. 032430, doi: \doiref{10.1103/PhysRevA.103.032430}.
 
-\bibitem{roberts2017} D. R. Roberts et al., ``Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,'' \emph{Ecography}, vol. 40, no. 8, pp. 913--929, Aug. 2017, doi: 10.1111/ecog.02881.
+\bibitem{roberts2017} D. R. Roberts et al., ``Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure,'' \emph{Ecography}, vol. 40, no. 8, pp. 913--929, Aug. 2017, doi: \doiref{10.1111/ecog.02881}.
 
-\bibitem{nadeau2003} C. Nadeau and Y. Bengio, ``Inference for the generalization error,'' \emph{Mach. Learn.}, vol. 52, no. 3, pp. 239--281, Sep. 2003, doi: 10.1023/A:1024068626366.
+\bibitem{nadeau2003} C. Nadeau and Y. Bengio, ``Inference for the generalization error,'' \emph{Mach. Learn.}, vol. 52, no. 3, pp. 239--281, Sep. 2003, doi: \doiref{10.1023/A:1024068626366}.
 
-\bibitem{fones2015} H. Fones and S. Gurr, ``The impact of Septoria tritici blotch disease on wheat: An EU perspective,'' \emph{Fungal Genet. Biol.}, vol. 79, pp. 3--7, Jun. 2015, doi: 10.1016/j.fgb.2015.04.004.
+\bibitem{fones2015} H. Fones and S. Gurr, ``The impact of Septoria tritici blotch disease on wheat: An EU perspective,'' \emph{Fungal Genet. Biol.}, vol. 79, pp. 3--7, Jun. 2015, doi: \doiref{10.1016/j.fgb.2015.04.004}.
 
-\bibitem{savary2019} S. Savary, L. Willocquet, S. J. Pethybridge, P. Esker, N. McRoberts, and A. Nelson, ``The global burden of pathogens and pests on major food crops,'' \emph{Nat. Ecol. Evol.}, vol. 3, no. 3, pp. 430--439, 2019, doi: 10.1038/s41559-018-0793-y.
+\bibitem{savary2019} S. Savary, L. Willocquet, S. J. Pethybridge, P. Esker, N. McRoberts, and A. Nelson, ``The global burden of pathogens and pests on major food crops,'' \emph{Nat. Ecol. Evol.}, vol. 3, no. 3, pp. 430--439, 2019, doi: \doiref{10.1038/s41559-018-0793-y}.
 
-\bibitem{mahlein2016} A.-K. Mahlein, ``Plant disease detection by imaging sensors -- Parallels and specific demands for precision agriculture and plant phenotyping,'' \emph{Plant Dis.}, vol. 100, no. 2, pp. 241--251, Feb. 2016, doi: 10.1094/PDIS-03-15-0340-FE.
+\bibitem{mahlein2016} A.-K. Mahlein, ``Plant disease detection by imaging sensors -- Parallels and specific demands for precision agriculture and plant phenotyping,'' \emph{Plant Dis.}, vol. 100, no. 2, pp. 241--251, Feb. 2016, doi: \doiref{10.1094/PDIS-03-15-0340-FE}.
 
-\bibitem{karisto2018} P. Karisto et al., ``Ranking quantitative resistance to Septoria tritici blotch in elite wheat cultivars using automated image analysis,'' \emph{Phytopathology}, vol. 108, no. 5, pp. 568--581, May 2018, doi: 10.1094/PHYTO-04-17-0163-R.
+\bibitem{karisto2018} P. Karisto et al., ``Ranking quantitative resistance to Septoria tritici blotch in elite wheat cultivars using automated image analysis,'' \emph{Phytopathology}, vol. 108, no. 5, pp. 568--581, May 2018, doi: \doiref{10.1094/PHYTO-04-17-0163-R}.
 
-\bibitem{perezsalinas2020} A. P\'{e}rez-Salinas, A. Cervera-Lierta, E. Gil-Fuster, and J. I. Latorre, ``Data re-uploading for a universal quantum classifier,'' \emph{Quantum}, vol. 4, Feb. 2020, Art. no. 226, doi: 10.22331/q-2020-02-06-226.
+\bibitem{perezsalinas2020} A. P\'{e}rez-Salinas, A. Cervera-Lierta, E. Gil-Fuster, and J. I. Latorre, ``Data re-uploading for a universal quantum classifier,'' \emph{Quantum}, vol. 4, Feb. 2020, Art. no. 226, doi: \doiref{10.22331/q-2020-02-06-226}.
 
-\bibitem{schreiber2023} F. J. Schreiber, J. Eisert, and J. J. Meyer, ``Classical surrogates for quantum learning models,'' \emph{Phys. Rev. Lett.}, vol. 131, no. 10, Sep. 2023, Art. no. 100803, doi: 10.1103/PhysRevLett.131.100803.
+\bibitem{schreiber2023} F. J. Schreiber, J. Eisert, and J. J. Meyer, ``Classical surrogates for quantum learning models,'' \emph{Phys. Rev. Lett.}, vol. 131, no. 10, Sep. 2023, Art. no. 100803, doi: \doiref{10.1103/PhysRevLett.131.100803}.
 
-\bibitem{landman2022} J. Landman, S. Thabet, C. Dalyac, H. Mhiri, and E. Kashefi, ``Classically approximating variational quantum machine learning with random Fourier features,'' 2022, arXiv:2210.13200, doi: 10.48550/arXiv.2210.13200.
+\bibitem{landman2022} J. Landman, S. Thabet, C. Dalyac, H. Mhiri, and E. Kashefi, ``Classically approximating variational quantum machine learning with random Fourier features,'' 2022, arXiv:2210.13200, doi: \doiref{10.48550/arXiv.2210.13200}.
 
-\bibitem{mcclean2018} J. R. McClean, S. Boixo, V. N. Smelyanskiy, R. Babbush, and H. Neven, ``Barren plateaus in quantum neural network training landscapes,'' \emph{Nat. Commun.}, vol. 9, no. 1, 2018, Art. no. 4812, doi: 10.1038/s41467-018-07090-4.
+\bibitem{mcclean2018} J. R. McClean, S. Boixo, V. N. Smelyanskiy, R. Babbush, and H. Neven, ``Barren plateaus in quantum neural network training landscapes,'' \emph{Nat. Commun.}, vol. 9, no. 1, 2018, Art. no. 4812, doi: \doiref{10.1038/s41467-018-07090-4}.
 
-\bibitem{abbas2021} A. Abbas, D. Sutter, C. Zoufal, A. Lucchi, A. Figalli, and S. Woerner, ``The power of quantum neural networks,'' \emph{Nat. Comput. Sci.}, vol. 1, no. 6, pp. 403--409, 2021, doi: 10.1038/s43588-021-00084-1.
+\bibitem{abbas2021} A. Abbas, D. Sutter, C. Zoufal, A. Lucchi, A. Figalli, and S. Woerner, ``The power of quantum neural networks,'' \emph{Nat. Comput. Sci.}, vol. 1, no. 6, pp. 403--409, 2021, doi: \doiref{10.1038/s43588-021-00084-1}.
 
-\bibitem{huang2021} H.-Y. Huang et al., ``Power of data in quantum machine learning,'' \emph{Nat. Commun.}, vol. 12, no. 1, 2021, Art. no. 2631, doi: 10.1038/s41467-021-22539-9.
+\bibitem{huang2021} H.-Y. Huang et al., ``Power of data in quantum machine learning,'' \emph{Nat. Commun.}, vol. 12, no. 1, 2021, Art. no. 2631, doi: \doiref{10.1038/s41467-021-22539-9}.
 
-\bibitem{zardini2024} E. Zardini, A. Delilbasic, E. Blanzieri, G. Cavallaro, and D. Pastorello, ``Local binary and multiclass SVMs trained on a quantum annealer,'' \emph{IEEE Trans. Quantum Eng.}, vol. 5, 2024, Art. no. 3103512, doi: 10.1109/TQE.2024.3475875.
+\bibitem{zardini2024} E. Zardini, A. Delilbasic, E. Blanzieri, G. Cavallaro, and D. Pastorello, ``Local binary and multiclass SVMs trained on a quantum annealer,'' \emph{IEEE Trans. Quantum Eng.}, vol. 5, 2024, Art. no. 3103512, doi: \doiref{10.1109/TQE.2024.3475875}.
 
-\bibitem{qsurvclin} C. Colak et al., ``Quantum computing in a diagnostic-first quantum residual boosting framework for clinical survival analysis in oncology and cardiology,'' \emph{J. Clin. Med.}, vol. 15, no. 14, 2026, Art. no. 5387, doi: 10.3390/jcm15145387.
+\bibitem{qsurvclin} C. Colak et al., ``Quantum computing in a diagnostic-first quantum residual boosting framework for clinical survival analysis in oncology and cardiology,'' \emph{J. Clin. Med.}, vol. 15, no. 14, 2026, Art. no. 5387, doi: \doiref{10.3390/jcm15145387}.
 
-\bibitem{qsurvarxiv} V. Nov\'{a}k, I. Zelinka, L. P\v{r}ibylov\'{a}, and L. Mart\'{i}nek, ``Quantum neural networks for propensity score estimation and survival analysis in observational biomedical studies,'' 2025, arXiv:2506.19973, doi: 10.48550/arXiv.2506.19973.
+\bibitem{qsurvarxiv} V. Nov\'{a}k, I. Zelinka, L. P\v{r}ibylov\'{a}, and L. Mart\'{i}nek, ``Quantum neural networks for propensity score estimation and survival analysis in observational biomedical studies,'' 2025, arXiv:2506.19973, doi: \doiref{10.48550/arXiv.2506.19973}.
 
-\bibitem{turnbull1976} B. W. Turnbull, ``The empirical distribution function with arbitrarily grouped, censored and truncated data,'' \emph{J. Roy. Statist. Soc. B (Methodol.)}, vol. 38, no. 3, pp. 290--295, Jul. 1976, doi: 10.1111/j.2517-6161.1976.tb01597.x.
+\bibitem{turnbull1976} B. W. Turnbull, ``The empirical distribution function with arbitrarily grouped, censored and truncated data,'' \emph{J. Roy. Statist. Soc. B (Methodol.)}, vol. 38, no. 3, pp. 290--295, Jul. 1976, doi: \doiref{10.1111/j.2517-6161.1976.tb01597.x}.
 
-\bibitem{lindsey1998} J. C. Lindsey and L. M. Ryan, ``Methods for interval-censored data,'' \emph{Statist. Med.}, vol. 17, no. 2, pp. 219--238, Jan. 1998, doi: 10.1002/(SICI)1097-0258(19980130)17:2$<$219::AID-SIM735$>$3.0.CO;2-O.
+\bibitem{lindsey1998} J. C. Lindsey and L. M. Ryan, ``Methods for interval-censored data,'' \emph{Statist. Med.}, vol. 17, no. 2, pp. 219--238, Jan. 1998, doi: \href{https://doi.org/10.1002/(SICI)1097-0258(19980130)17:2\%3C219::AID-SIM735\%3E3.0.CO;2-O}{\textcolor{doiblue}{10.1002/(SICI)1097-0258(19980130)17:2$<$219::AID-SIM735$>$3.0.CO;2-O}}.
 
-\bibitem{cox1972} D. R. Cox, ``Regression models and life-tables,'' \emph{J. Roy. Statist. Soc. B (Methodol.)}, vol. 34, no. 2, pp. 187--202, 1972, doi: 10.1111/j.2517-6161.1972.tb00899.x.
+\bibitem{cox1972} D. R. Cox, ``Regression models and life-tables,'' \emph{J. Roy. Statist. Soc. B (Methodol.)}, vol. 34, no. 2, pp. 187--202, 1972, doi: \doiref{10.1111/j.2517-6161.1972.tb00899.x}.
 
-\bibitem{royston2002} P. Royston and M. K. B. Parmar, ``Flexible parametric proportional-hazards and proportional-odds models for censored survival data, with application to prognostic modelling and estimation of treatment effects,'' \emph{Statist. Med.}, vol. 21, no. 15, pp. 2175--2197, Aug. 2002, doi: 10.1002/sim.1203.
+\bibitem{royston2002} P. Royston and M. K. B. Parmar, ``Flexible parametric proportional-hazards and proportional-odds models for censored survival data, with application to prognostic modelling and estimation of treatment effects,'' \emph{Statist. Med.}, vol. 21, no. 15, pp. 2175--2197, Aug. 2002, doi: \doiref{10.1002/sim.1203}.
 
-\bibitem{collins2015} G. S. Collins, J. B. Reitsma, D. G. Altman, and K. G. M. Moons, ``Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): The TRIPOD statement,'' \emph{Ann. Intern. Med.}, vol. 162, no. 1, pp. 55--63, Jan. 2015, doi: 10.7326/M14-0697.
+\bibitem{collins2015} G. S. Collins, J. B. Reitsma, D. G. Altman, and K. G. M. Moons, ``Transparent reporting of a multivariable prediction model for individual prognosis or diagnosis (TRIPOD): The TRIPOD statement,'' \emph{Ann. Intern. Med.}, vol. 162, no. 1, pp. 55--63, Jan. 2015, doi: \doiref{10.7326/M14-0697}.
 
-\bibitem{vancalster2019} B. Van Calster, D. J. McLernon, M. van Smeden, L. Wynants, E. W. Steyerberg, and Topic Group `Evaluating diagnostic tests and prediction models' of the STRATOS initiative, ``Calibration: The Achilles heel of predictive analytics,'' \emph{BMC Med.}, vol. 17, no. 1, Dec. 2019, Art. no. 230, doi: 10.1186/s12916-019-1466-7.
+\bibitem{vancalster2019} B. Van Calster, D. J. McLernon, M. van Smeden, L. Wynants, E. W. Steyerberg, and Topic Group `Evaluating diagnostic tests and prediction models' of the STRATOS initiative, ``Calibration: The Achilles heel of predictive analytics,'' \emph{BMC Med.}, vol. 17, no. 1, Dec. 2019, Art. no. 230, doi: \doiref{10.1186/s12916-019-1466-7}.
 
-\bibitem{scherm2004} H. Scherm and P. S. Ojiambo, ``Applications of survival analysis in botanical epidemiology,'' \emph{Phytopathology}, vol. 94, no. 9, pp. 1022--1026, Sep. 2004, doi: 10.1094/PHYTO.2004.94.9.1022.
+\bibitem{scherm2004} H. Scherm and P. S. Ojiambo, ``Applications of survival analysis in botanical epidemiology,'' \emph{Phytopathology}, vol. 94, no. 9, pp. 1022--1026, Sep. 2004, doi: \doiref{10.1094/PHYTO.2004.94.9.1022}.
 
 \bibitem{chiang2023} K. S. Chiang, Y. M. Chang, H. I. Liu, J. Y. Lee, M. El Jarroudi, and C. H. Bock, ``Survival analysis as a basis for testing hypotheses when using quantitative ordinal scale disease severity data,'' \emph{Phytopathology}, vol. 114, no. 2, pp. 378--392, Feb. 2024.
 
-\bibitem{mohanty2016} S. P. Mohanty, D. P. Hughes, and M. Salath\'{e}, ``Using deep learning for image-based plant disease detection,'' \emph{Front. Plant Sci.}, vol. 7, 2016, Art. no. 1419, doi: 10.3389/fpls.2016.01419.
+\bibitem{mohanty2016} S. P. Mohanty, D. P. Hughes, and M. Salath\'{e}, ``Using deep learning for image-based plant disease detection,'' \emph{Front. Plant Sci.}, vol. 7, 2016, Art. no. 1419, doi: \doiref{10.3389/fpls.2016.01419}.
 
-\bibitem{zenkl2025} R. Zenkl, B. A. McDonald, A. Walter, and J. Anderegg, ``Towards high throughput in-field detection and quantification of wheat foliar diseases using deep learning,'' \emph{Comput. Electron. Agric.}, vol. 232, May 2025, Art. no. 109854, doi: 10.1016/j.compag.2024.109854.
+\bibitem{zenkl2025} R. Zenkl, B. A. McDonald, A. Walter, and J. Anderegg, ``Towards high throughput in-field detection and quantification of wheat foliar diseases using deep learning,'' \emph{Comput. Electron. Agric.}, vol. 232, May 2025, Art. no. 109854, doi: \doiref{10.1016/j.compag.2024.109854}.
 
-\bibitem{zenkl2022} R. Zenkl et al., ``Outdoor plant segmentation with deep learning for high-throughput field phenotyping on a diverse wheat dataset,'' \emph{Front. Plant Sci.}, vol. 12, 2022, Art. no. 774068, doi: 10.3389/fpls.2021.774068.
+\bibitem{zenkl2022} R. Zenkl et al., ``Outdoor plant segmentation with deep learning for high-throughput field phenotyping on a diverse wheat dataset,'' \emph{Front. Plant Sci.}, vol. 12, 2022, Art. no. 774068, doi: \doiref{10.3389/fpls.2021.774068}.
 
-\bibitem{anderegg2023} J. Anderegg, R. Zenkl, A. Walter, A. Hund, and B. A. McDonald, ``Combining high-resolution imaging, deep learning, and dynamic modeling to separate disease and senescence in wheat canopies,'' \emph{Plant Phenomics}, vol. 5, 2023, Art. no. 0053, doi: 10.34133/plantphenomics.0053.
+\bibitem{anderegg2023} J. Anderegg, R. Zenkl, A. Walter, A. Hund, and B. A. McDonald, ``Combining high-resolution imaging, deep learning, and dynamic modeling to separate disease and senescence in wheat canopies,'' \emph{Plant Phenomics}, vol. 5, 2023, Art. no. 0053, doi: \doiref{10.34133/plantphenomics.0053}.
 
-\bibitem{anderegg2026growth} J. Anderegg, L. Roth, R. Zenkl, and B. A. McDonald, ``Quantifying the predictability of lesion growth and its contribution to quantitative resistance using field phenomics,'' \emph{Phytopathology}, vol. 116, no. 1, pp. 88--101, 2026, doi: 10.1094/PHYTO-05-25-0187-R.
+\bibitem{anderegg2026growth} J. Anderegg, L. Roth, R. Zenkl, and B. A. McDonald, ``Quantifying the predictability of lesion growth and its contribution to quantitative resistance using field phenomics,'' \emph{Phytopathology}, vol. 116, no. 1, pp. 88--101, 2026, doi: \doiref{10.1094/PHYTO-05-25-0187-R}.
 
-\bibitem{sympathique2024} J. Anderegg, R. Zenkl, N. Kirchgessner, A. Hund, A. Walter, and B. A. McDonald, ``SYMPATHIQUE: Image-based tracking of symptoms and monitoring of pathogenesis to decompose quantitative disease resistance in the field,'' \emph{Plant Methods}, vol. 20, 2024, Art. no. 170, doi: 10.1186/s13007-024-01290-4.
+\bibitem{sympathique2024} J. Anderegg, R. Zenkl, N. Kirchgessner, A. Hund, A. Walter, and B. A. McDonald, ``SYMPATHIQUE: Image-based tracking of symptoms and monitoring of pathogenesis to decompose quantitative disease resistance in the field,'' \emph{Plant Methods}, vol. 20, 2024, Art. no. 170, doi: \doiref{10.1186/s13007-024-01290-4}.
 
-\bibitem{yao2024} S. Yao, J. Lin, and H. Bai, ``DPP: A novel disease progression prediction method for ginkgo leaf disease based on image sequences,'' \emph{Information}, vol. 15, no. 7, 2024, Art. no. 411, doi: 10.3390/info15070411.
+\bibitem{yao2024} S. Yao, J. Lin, and H. Bai, ``DPP: A novel disease progression prediction method for ginkgo leaf disease based on image sequences,'' \emph{Information}, vol. 15, no. 7, 2024, Art. no. 411, doi: \doiref{10.3390/info15070411}.
 
-\bibitem{andereggmcdonald2026} J. Anderegg and B. A. McDonald, ``High-resolution leaf image sequences with geometric alignment for dynamic phenotyping of foliar diseases,'' \emph{Sci. Data}, vol. 13, no. 1, 2026, Art. no. 247, doi: 10.1038/s41597-026-06567-y.
+\bibitem{andereggmcdonald2026} J. Anderegg and B. A. McDonald, ``High-resolution leaf image sequences with geometric alignment for dynamic phenotyping of foliar diseases,'' \emph{Sci. Data}, vol. 13, no. 1, 2026, Art. no. 247, doi: \doiref{10.1038/s41597-026-06567-y}.
 
-\bibitem{anderegg2025} J. Anderegg, ``High-resolution leaf image sequences with geometric alignment for dynamic trait extraction,'' ETH Zurich, 2025, [Data set], doi: 10.3929/ethz-b-000739194.
+\bibitem{anderegg2025} J. Anderegg, ``High-resolution leaf image sequences with geometric alignment for dynamic trait extraction,'' ETH Zurich, 2025, [Data set], doi: \doiref{10.3929/ethz-b-000739194}.
 
 \bibitem{sympathique} J. Anderegg, ``sympathique-wheat,'' software repository, v2.0 (commit d580937d47a0083e177c0f9aa3effe22638ee139), GitHub, Jun. 2, 2025. Accessed: Dec. 13, 2026. [Online]. Available: \underline{https://github.com/and-jonas/sympathique-wheat}
 
-\bibitem{he2016} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, Las Vegas, NV, USA, 2016, pp. 770--778, doi: 10.1109/CVPR.2016.90.
+\bibitem{he2016} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, Las Vegas, NV, USA, 2016, pp. 770--778, doi: \doiref{10.1109/CVPR.2016.90}.
 
 \bibitem{paszke2019} A. Paszke et al., ``PyTorch: An imperative style, high-performance deep learning library,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 32, 2019. [Online]. Available: \underline{https://proceedings.neurips.cc/paper\_files/paper/2019/file/}\break\underline{bdbca288fee7f92f2bfa9f7012727740-Paper.pdf}
 
-\bibitem{bergholm2018} V. Bergholm et al., ``PennyLane: Automatic differentiation of hybrid quantum-classical computations,'' 2018, arXiv:1811.04968, doi: 10.48550/arXiv.1811.04968.
+\bibitem{bergholm2018} V. Bergholm et al., ``PennyLane: Automatic differentiation of hybrid quantum-classical computations,'' 2018, arXiv:1811.04968, doi: \doiref{10.48550/arXiv.1811.04968}.
 
-\bibitem{vickers2006} A. J. Vickers and E. B. Elkin, ``Decision curve analysis: A novel method for evaluating prediction models,'' \emph{Med. Decis. Making}, vol. 26, no. 6, pp. 565--574, Nov. 2006, doi: 10.1177/0272989X06295361.
+\bibitem{vickers2006} A. J. Vickers and E. B. Elkin, ``Decision curve analysis: A novel method for evaluating prediction models,'' \emph{Med. Decis. Making}, vol. 26, no. 6, pp. 565--574, Nov. 2006, doi: \doiref{10.1177/0272989X06295361}.
 
-\bibitem{field2007} C. A. Field and A. H. Welsh, ``Bootstrapping clustered data,'' \emph{J. Roy. Statist. Soc. B (Statist. Methodol.)}, vol. 69, no. 3, pp. 369--390, Jun. 2007, doi: 10.1111/j.1467-9868.2007.00593.x.
+\bibitem{field2007} C. A. Field and A. H. Welsh, ``Bootstrapping clustered data,'' \emph{J. Roy. Statist. Soc. B (Statist. Methodol.)}, vol. 69, no. 3, pp. 369--390, Jun. 2007, doi: \doiref{10.1111/j.1467-9868.2007.00593.x}.
 
 \bibitem{holm1979} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol. 6, no. 2, pp. 65--70, 1979. [Online]. Available: \underline{https://www.jstor.org/stable/4615733}
 
-\bibitem{owen2007} A. B. Owen, ``The pigeonhole bootstrap,'' \emph{Ann. Appl. Stat.}, vol. 1, no. 2, pp. 386--411, Dec. 2007, doi: 10.1214/07-AOAS122.
+\bibitem{owen2007} A. B. Owen, ``The pigeonhole bootstrap,'' \emph{Ann. Appl. Stat.}, vol. 1, no. 2, pp. 386--411, Dec. 2007, doi: \doiref{10.1214/07-AOAS122}.
 
-\bibitem{meyerwallach2002} D. A. Meyer and N. R. Wallach, ``Global entanglement in multiparticle systems,'' \emph{J. Math. Phys.}, vol. 43, no. 9, pp. 4273--4278, Sep. 2002, doi: 10.1063/1.1497700.
+\bibitem{meyerwallach2002} D. A. Meyer and N. R. Wallach, ``Global entanglement in multiparticle systems,'' \emph{J. Math. Phys.}, vol. 43, no. 9, pp. 4273--4278, Sep. 2002, doi: \doiref{10.1063/1.1497700}.
 
 \bibitem{koh2021} P. W. Koh et al., ``WILDS: A benchmark of in-the-wild distribution shifts,'' in \emph{Proc. 38th Int. Conf. Mach. Learn.}, ser. Proc. Mach. Learn. Res., vol. 139, 2021, pp. 5637--5664. [Online]. Available: \underline{https://proceedings.mlr.press/v139/koh21a.html}
 
 \end{thebibliography}
 %BIB-END
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{authors/vijayakumar.jpg}}]{Prasannaa Vijayakumar}
+is currently pursuing the B.Tech. degree in computer science and engineering with the Amrita School of Computing, Amrita Vishwa Vidyapeetham, Chennai, India, where he is in his third year.
+
+His research interests include quantum machine learning, particularly the benchmarking of variational quantum circuits against matched classical models, computer vision for image-based plant disease phenotyping, and rigorous evaluation methods for machine learning on small real-world data sets.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}{C. S. Deeraj}
+% PLACEHOLDER: photo (1 x 1.25 in) and biography to be supplied by the author; this text only reserves the space.
+[Biography to be supplied, about 70 words: the degree being pursued or received, with institution and year; the current position or year of study; and research interests. This placeholder is sized to reserve the space that a short student biography needs on this page, so that the final layout can be checked before the text arrives. It runs to eleven lines, the same length as the other two biographies, so the page layout will not move at all when the real biography text and photo replace it later on.]
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{authors/muthaiah.jpg}}]{Muthaiah Uchimuthu}
+(Member, IEEE) received the Ph.D. degree in information and communication engineering from Anna University, Chennai, India, in 2023.
+
+He is an Assistant Professor (Selection Grade) with the Department of Computer Science and Engineering, Amrita Vishwa Vidyapeetham, with over 19 years of teaching and research. His work applies artificial intelligence and quantum-inspired computing to plant disease detection. He has contributed to five Indian patents and guided eight Ph.D. scholars.
+\end{IEEEbiography}
 
 \EOD
 
