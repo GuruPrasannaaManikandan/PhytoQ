@@ -103,3 +103,11 @@ outputs/
 
 # recovery_v2 derived images (regenerable by scripts/recovery_v2/run_image_features.py)
 data/processed/recovery_v2/
+
+# LaTeX build by-products (the PDF itself is tracked)
+*.aux
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.synctex.gz
