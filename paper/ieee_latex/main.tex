@@ -11,14 +11,14 @@
 \doi{10.1109/TQE.2020.DOI}
 
 \title{What do color features add to time-to-lesion-detection models? An interval-censored survival analysis of field wheat leaf image sequences, with simulated quantum and classical comparisons}
-% PLACEHOLDER: author names, IEEE membership grades and affiliations are to be supplied by the authors (doc 30, U1--U4).
-\author{\uppercase{[First Author Name]}\authorrefmark{1}, \uppercase{[Second Author Name]}\authorrefmark{1}, and \uppercase{[Third Author Name]}\authorrefmark{2}}
-\address[1]{[Department, Institution, City, Country] (email: [address])}
-\address[2]{[Department, Institution, City, Country] (email: [address])}
+% PLACEHOLDER: IEEE membership grades, affiliations and the corresponding author's e-mail are to be supplied by the authors (doc 30, U2--U4).
+\author{\uppercase{Prasannaa Vijayakumar}\authorrefmark{1}, \uppercase{C. S. Deeraj}\authorrefmark{1}, and \uppercase{U. Muthaiah}\authorrefmark{1}}
+\address[1]{[Department, Institution, City, Country]}
+\corresp{Corresponding author: Prasannaa Vijayakumar (e-mail: [address]).}
 
 \markboth
-{[Surname] \headeretal: Color Features and Time to Lesion Detection}
-{[Surname] \headeretal: Color Features and Time to Lesion Detection}
+{Vijayakumar \headeretal: Color Features and Time to Lesion Detection}
+{Vijayakumar \headeretal: Color Features and Time to Lesion Detection}
 
 \begin{abstract}
 How long before an automated detector counts its first lesion on a tagged leaf? We treat that as a time-to-event question and answer it with interval-censored survival analysis of public, geometrically aligned wheat leaf image sequences from one site over two seasons. The outcome is narrow: the first lesion object the segmenter counts, gated by object size and marked leaf area. It is not infection onset, and not a pre-symptomatic event. Of 1,029 imaged leaves, 461 had no counted object in their first image and supplied 2,023 prediction origins across 81 plots. Few were clean: 60.8\% already held lesion-class pixels, 80.1\% some detected damage. We compared delayed-entry survival models with a calendar-time spline baseline under plot-grouped cross-validation. Hand-crafted color features raised held-out log-likelihood within a season by an estimated 0.147 nats per leaf (plot-bootstrap 95\% confidence interval 0.074 to 0.215, 2,000 resamples). The gain did not survive scrutiny: once shared imaging dates and cross-validation overlap were accounted for, it was no longer statistically supported. Excluding damage-labeled pixels left it untouched; on origins without lesion-class pixels it was indistinguishable from zero; under an earlier 100-pixel threshold it vanished. That pattern fits a model tracking damage already present rather than one warning early. The rest was negative or inconclusive: forward forecasting within a season was not established, cross-season transfer failed in one direction, a heading-date scale helped only under flexible baselines and was unavailable at 40.4\% of origins, and no simulated four-qubit circuit beat its matched classical control.

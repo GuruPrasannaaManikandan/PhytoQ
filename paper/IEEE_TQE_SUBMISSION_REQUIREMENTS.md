@@ -243,10 +243,10 @@ Checked against `paper/ieee_latex/main.tex` at commit `241f86a`.
 | # | Item | Current state |
 |---|---|---|
 | B1 | **AI disclosure** | Acknowledgment is `[To be supplied by the authors.]`. Zero mentions of AI anywhere. Mandatory if AI generated content. **Ethics risk, not cosmetic.** |
-| B2 | **Author names** | `[First Author Name]`, `[Second Author Name]`, `[Third Author Name]` — all placeholders. |
+| B2 | **Author names** | **DONE** — Prasannaa Vijayakumar, C. S. Deeraj, U. Muthaiah. Set in `\author{}` in IEEE order and caps. |
 | B3 | **Affiliations** | `[Department, Institution, City, Country]` × 2 — placeholders. |
-| B4 | **Corresponding author** | No corresponding author declared, no email. The template requires a "Corresponding author:" line. |
-| B5 | **Running head** | `\markboth{[Surname] \headeretal: ...}` — placeholder surname. |
+| B4 | **Corresponding author** | **PARTIAL** — `\corresp{Corresponding author: Prasannaa Vijayakumar (e-mail: [address]).}` is now in the source; the e-mail itself is still a placeholder. |
+| B5 | **Running head** | **DONE** — `\markboth{Vijayakumar \headeretal: ...}`. |
 | B6 | **ORCID iDs** | None present for any author. Required. |
 | B7 | **Funding footnote** | No first-page footnote for sponsor/financial support. If there is funding, it goes there, not in the Acknowledgment. |
 | B8 | **`% PLACEHOLDER:` comments** | Still in the source. Must be removed before the Early Access PDF is generated. |
@@ -326,7 +326,7 @@ Its value is that it shows where the official template and actual published prac
 | DOI case | `doi:` | `DOI:` | Change |
 | Voice | **0 uses of "we"** — impersonal throughout | **42 uses of "we"** | Permitted either way; see below |
 | Roadmap paragraph | "The rest of this article is organized as follows…" | **DONE** — added at the end of the Introduction, with `\label` added to all seven top-level sections so the cross-references resolve | Matches |
-| Corresponding author line | present with e-mail | **absent** | Blocking (B4) |
+| Corresponding author line | present with e-mail | **line present, e-mail placeholder** | Partly done (B4) |
 | ORCID | all five authors, icons on page 1 | **none** | Blocking (B6) |
 | Membership grades | "(Student Member, IEEE)", "(Senior Member, IEEE)" | none | Add where applicable |
 | Funding | first-page footnote | **absent** | Blocking (B7) |
@@ -429,5 +429,5 @@ order are now identical for all 45 entries, and `sympathique` renders as [45].
   unnumbered, would be tidier. Changing this means rewriting sentences, so it is a
   judgement call for the authors rather than a mechanical fix.
 
-- **Remaining placeholders are confined to the author block** (lines 14-21) and the
+- **Remaining placeholders are confined to the author block** (affiliation, corresponding e-mail; author names and running head are now filled) and the
   **Acknowledgment** (lines 423-424). Nothing else in the manuscript is unfinished.
