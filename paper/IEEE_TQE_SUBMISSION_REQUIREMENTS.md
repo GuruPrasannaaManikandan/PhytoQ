@@ -244,7 +244,7 @@ Checked against `paper/ieee_latex/main.tex` at commit `241f86a`.
 |---|---|---|
 | B1 | **AI disclosure** | Acknowledgment is `[To be supplied by the authors.]`. Zero mentions of AI anywhere. Mandatory if AI generated content. **Ethics risk, not cosmetic.** |
 | B2 | **Author names** | **DONE** — Prasannaa Vijayakumar, C. S. Deeraj, U. Muthaiah. Set in `\author{}` in IEEE order and caps. |
-| B3 | **Affiliations** | `[Department, Institution, City, Country]` × 2 — placeholders. |
+| B3 | **Affiliations** | **DONE** — Department of Computer Science and Engineering, Amrita Vishwa Vidyapeetham, Chennai, India. One affiliation, shared by all three authors. |
 | B4 | **Corresponding author** | **PARTIAL** — `\corresp{Corresponding author: Prasannaa Vijayakumar (e-mail: [address]).}` is now in the source; the e-mail itself is still a placeholder. |
 | B5 | **Running head** | **DONE** — `\markboth{Vijayakumar \headeretal: ...}`. |
 | B6 | **ORCID iDs** | None present for any author. Required. |
@@ -263,6 +263,15 @@ Checked against `paper/ieee_latex/main.tex` at commit `241f86a`.
 | S6 | Graphics Analyzer | Run all five figures through `graphicsqc.ieee.org` before submitting. |
 | S7 | Spelling convention | **DONE.** Converted to American spelling: 38 replacements in the body (color, neighbor, favor, program, gray, modeling, labeled/labeling, penalized/unpenalized, normalized, standardized, characterized, Generalization, toward). Evidence for the decision: the published exemplar is uniformly American, 21 American forms to 0 British across ten word pairs, by Italian authors, so it reflects IEEE house style rather than author habit. The quoted reference title in `rizopoulos`-style entries keeps its original "modelling", and "characteristic" (ROC) was explicitly protected. |
 | S8 | Supplement file | `supplementary.pdf` now exists and is referenced by section (S0–S18). Check whether TQE wants it uploaded as "Supplementary Material" or as an appendix. |
+
+### Author roles on record (for the biographies, S1)
+
+- Prasannaa Vijayakumar — student
+- C. S. Deeraj — student
+- U. Muthaiah — faculty
+
+These belong in the biography paragraphs, not the byline. Whether any of the
+three holds an IEEE membership grade is still unconfirmed.
 
 ### Open questions for your faculty
 
@@ -328,7 +337,7 @@ Its value is that it shows where the official template and actual published prac
 | Roadmap paragraph | "The rest of this article is organized as follows…" | **DONE** — added at the end of the Introduction, with `\label` added to all seven top-level sections so the cross-references resolve | Matches |
 | Corresponding author line | present with e-mail | **line present, e-mail placeholder** | Partly done (B4) |
 | ORCID | all five authors, icons on page 1 | **none** | Blocking (B6) |
-| Membership grades | "(Student Member, IEEE)", "(Senior Member, IEEE)" | none | Add where applicable |
+| Membership grades | "(Student Member, IEEE)", "(Senior Member, IEEE)" | none | **Left absent on purpose.** The authors' roles are two students and one faculty member, but an IEEE grade in the byline asserts actual IEEE membership. Add only for authors who genuinely hold it. |
 | Funding | first-page footnote | **absent** | Blocking (B7) |
 | Code availability | **first-page footnote**, plus nothing at the back | back section only | Add the footnote too |
 | Author biographies | all five, 2–3 paragraphs each | **none** | Needed (S1) |
@@ -429,5 +438,5 @@ order are now identical for all 45 entries, and `sympathique` renders as [45].
   unnumbered, would be tidier. Changing this means rewriting sentences, so it is a
   judgement call for the authors rather than a mechanical fix.
 
-- **Remaining placeholders are confined to the author block** (affiliation, corresponding e-mail; author names and running head are now filled) and the
+- **Remaining placeholders are confined to the author block** (corresponding e-mail only; names, affiliation and running head are now filled) and the
   **Acknowledgment** (lines 423-424). Nothing else in the manuscript is unfinished.
