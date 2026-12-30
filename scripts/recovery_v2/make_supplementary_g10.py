@@ -21,8 +21,10 @@ def md(df, nd=3):
 # ---------------- Stage C-F sources (as in make_supplementary.py)
 D1 = json.load(open(RV / "stageD/D1_event_censoring_audit.json"))
 s1 = pd.DataFrame([("Leaves imaged", D1["leaves_total_in_raw"]), ("Excluded: counted lesion object at first image", D1["excluded_positive_at_first_image"]),
-                   ("At-risk leaves", D1["at_risk_leaves"]), ("Event leaves", D1["event_leaves"]), ("Right-censored leaves", D1["right_censored_leaves"]),
-                   ("Leaves without an interval (single image)", len(D1["leaves_single_image_no_interval"])), ("Likelihood intervals", D1["intervals"]),
+                   ("At-risk leaves", D1["at_risk_leaves"]), ("Event leaves", D1["event_leaves"]), ("Leaves without an event", D1["right_censored_leaves"]),
+                   ("of which right-censored after two or more images", D1["right_censored_leaves"] - len(D1["leaves_single_image_no_interval"])),
+                   ("of which single image, no likelihood interval", len(D1["leaves_single_image_no_interval"])),
+                   (f"Scored leaves ({D1['event_leaves']} events + {D1['right_censored_leaves'] - len(D1['leaves_single_image_no_interval'])} right-censored)", D1["event_leaves"] + D1["right_censored_leaves"] - len(D1["leaves_single_image_no_interval"])), ("Likelihood intervals", D1["intervals"]),
                    ("Prediction origins", 2023), ("Ambiguous labels H3 / H5 / H7", " / ".join(str(D1["ambiguous_labels"][k]) for k in ("3", "5", "7"))),
                    ("Event window, median (IQR) days", f"{D1['onset_window_days']['median']} ({D1['onset_window_days']['q25']}–{D1['onset_window_days']['q75']})"),
                    ("Image gap median / p90 / max days", " / ".join(str(v) for v in D1["image_gap_days"].values())),
@@ -37,6 +39,19 @@ D6 = pd.read_csv(RV / "stageD/D6_sensitivity.csv"); D6w = D6[D6.protocol == "gro
 S11 = pd.read_csv(RV / "stageD/D6_S11_origin_selection.csv")
 QB = pd.read_csv(RV / "stageB/sensitivity_B20000/stageB_comparisons_B20000.csv")
 Q = QB[QB.family == "primary"][["protocol", "A", "mode_A", "B", "delta", "ci_lo", "ci_hi", "equiv_0p03", "p_holm"]]
+# Plain names used in the manuscript (Table III and Section IV-D); the source CSV keeps the run codes, listed in the S9 key.
+QNAME = {"q1": "Baseline", "q2_L1": "Single layer", "q3_noreup": "No re-uploading", "q4_none": "No entanglement",
+         "q4_chain": "Chain entanglement", "q_zz": "ZZ readout", "q_frozen": "Frozen angles", "q3_dense8": "Eight inputs",
+         "fx_iqp": "Fixed IQP map", "fx_frozen_wide": "Fixed random circuit"}
+CNAME = {"lin": "Linear", "trig": "Trigonometric", "lin8": "Linear, eight inputs", "trig8": "Trigonometric, eight inputs",
+         "fx_rff": "Random Fourier features", "fx_poly2": "Quadratic features"}
+QKEY = pd.DataFrame([(v, k, "circuit") for k, v in QNAME.items()] + [(v, k, "classical control") for k, v in CNAME.items()],
+                    columns=["Name in the manuscript", "Code in the source CSV", "Role"])
+PROT = {"grouped_cv": "Within season", "loyo_2324": "2023 to 2024", "loyo_2423": "2024 to 2023"}
+assert set(Q.A) <= set(QNAME) and set(Q.B) <= set(CNAME), "unmapped head code in S9"
+Q = Q.assign(protocol=Q.protocol.map(PROT), A=Q.A.map(QNAME), mode_A=Q.mode_A.map({"add": "Additive", "replace": "Replacement"}),
+             B=Q.B.map(CNAME), equiv_0p03=Q.equiv_0p03.map({True: "Yes", False: "No"}))
+Q.columns = ["Protocol", "Circuit", "Mode", "Control", "Difference", "95% CI low", "95% CI high", "Equivalent (0.03)", "Holm p"]
 BM = pd.read_csv(RV / "stageC/stageC_binary_metrics.csv")
 bm = BM[(BM.family == "main") & (BM.model == "B1_tv") & BM.covset.isin(["cal", "D", "R", "DR", "E", "P"])][["protocol", "covset", "horizon", "n_certain", "prevalence", "pr_auc", "pr_auc_bound_amb0", "pr_auc_bound_amb1", "roc_auc", "within_day_auc", "bss", "cal_intercept", "cal_slope", "ece"]]
 
@@ -123,7 +138,7 @@ The table relationships hold exactly: healthy area equals class 42; insect area 
 Damage at the 2,023 origins (`stageG/diag/origin_mask_classes.csv`). `event_H3` is the share of certain-label origins with the event within 3 days:
 
 {md(s0)}
-## S1. Cohort, events and censoring (source: `stageD/D1_event_censoring_audit.json`)
+## S1. Cohort, events and censoring (source: `stageD/D1_event_censoring_audit.json`; its field `right_censored_leaves` = 5 counts all non-event leaves, including the single-image leaf, as verified at leaf level in doc 32)
 
 {md(s1)}
 ## S2. Covariates
@@ -203,11 +218,18 @@ Plot-cluster bootstrap with Holm within each family; descriptive. S4 heading row
 ## S9. Quantum comparison, primary family (B = 20,000 **post-hoc** sensitivity; source: `stageB/sensitivity_B20000/stageB_comparisons_B20000.csv`)
 
 **Registered vs post-hoc**
-- The registered B = 2,000 analysis left every comparison "inconclusive" because of a test-resolution defect. This table is the approved post-hoc sensitivity analysis and does not replace the registered result.
-- The linear head's output scale was unpenalised, while the circuit parameters were penalised.
 
+- The registered B = 2,000 analysis left every comparison "inconclusive" because of a test-resolution defect. This table is the approved post-hoc sensitivity analysis and does not replace the registered result.
+- Only the readout weights were penalised, for every head. The linear head's unpenalised input scale can absorb that penalty, whereas the bounded circuit outputs cannot, so the comparison favours the linear head.
+- Difference: circuit minus control, held-out log-likelihood per leaf (nats); negative values favour the control. Equivalent: the 90% CI lies within 0.03 nats.
+
+**Circuit and control names.** The manuscript names are used below. The source CSV identifies each head by its run code:
+
+{md(QKEY)}
 {md(Q, 4)}
-## S10. Deviations from pre-registered protocols
+## S10. Deviations from pre-specified analysis plans
+
+"Registered" and "pre-specified" in this supplement refer to analyses fixed in a written, project-internal analysis plan before the corresponding models were fitted. The plans were not lodged in a public registry.
 
 | Stage | ID | Deviation |
 |---|---|---|

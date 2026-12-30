@@ -448,131 +448,154 @@ Plot-cluster bootstrap with Holm within each family; descriptive. S4 heading row
 ## S9. Quantum comparison, primary family (B = 20,000 **post-hoc** sensitivity; source: `stageB/sensitivity_B20000/stageB_comparisons_B20000.csv`)
 
 **Registered vs post-hoc**
+
 - The registered B = 2,000 analysis left every comparison "inconclusive" because of a test-resolution defect. This table is the approved post-hoc sensitivity analysis and does not replace the registered result.
 - Only the readout weights were penalised, for every head. The linear head's unpenalised input scale can absorb that penalty, whereas the bounded circuit outputs cannot, so the comparison favours the linear head.
+- Difference: circuit minus control, held-out log-likelihood per leaf (nats); negative values favour the control. Equivalent: the 90% CI lies within 0.03 nats.
 
-| protocol | A | mode_A | B | delta | ci_lo | ci_hi | equiv_0p03 | p_holm |
+**Circuit and control names.** The manuscript names are used below. The source CSV identifies each head by its run code:
+
+| Name in the manuscript | Code in the source CSV | Role |
+|---|---|---|
+| Baseline | q1 | circuit |
+| Single layer | q2_L1 | circuit |
+| No re-uploading | q3_noreup | circuit |
+| No entanglement | q4_none | circuit |
+| Chain entanglement | q4_chain | circuit |
+| ZZ readout | q_zz | circuit |
+| Frozen angles | q_frozen | circuit |
+| Eight inputs | q3_dense8 | circuit |
+| Fixed IQP map | fx_iqp | circuit |
+| Fixed random circuit | fx_frozen_wide | circuit |
+| Linear | lin | classical control |
+| Trigonometric | trig | classical control |
+| Linear, eight inputs | lin8 | classical control |
+| Trigonometric, eight inputs | trig8 | classical control |
+| Random Fourier features | fx_rff | classical control |
+| Quadratic features | fx_poly2 | classical control |
+
+| Protocol | Circuit | Mode | Control | Difference | 95% CI low | 95% CI high | Equivalent (0.03) | Holm p |
 |---|---|---|---|---|---|---|---|---|
-| grouped_cv | q1 | add | lin | -0.0452 | -0.0683 | -0.0206 | False | 0.0475 |
-| grouped_cv | q1 | add | trig | -0.0005 | -0.0181 | 0.0170 | True | 1.0000 |
-| grouped_cv | q2_L1 | add | lin | -0.0267 | -0.0460 | -0.0075 | False | 0.4599 |
-| grouped_cv | q2_L1 | add | trig | 0.0181 | -0.0065 | 0.0420 | False | 1.0000 |
-| grouped_cv | q3_noreup | add | lin | -0.0354 | -0.0535 | -0.0161 | False | 0.0294 |
-| grouped_cv | q3_noreup | add | trig | 0.0094 | -0.0122 | 0.0307 | True | 1.0000 |
-| grouped_cv | q4_none | add | lin | -0.0434 | -0.0641 | -0.0221 | False | 0.0202 |
-| grouped_cv | q4_none | add | trig | 0.0013 | -0.0090 | 0.0108 | True | 1.0000 |
-| grouped_cv | q4_chain | add | lin | -0.0408 | -0.0605 | -0.0208 | False | 0.0294 |
-| grouped_cv | q4_chain | add | trig | 0.0039 | -0.0151 | 0.0218 | True | 1.0000 |
-| grouped_cv | q_zz | add | lin | -0.0385 | -0.0608 | -0.0152 | False | 0.1118 |
-| grouped_cv | q_zz | add | trig | 0.0062 | -0.0141 | 0.0264 | True | 1.0000 |
-| grouped_cv | q_frozen | add | lin | -0.0316 | -0.0487 | -0.0143 | False | 0.0202 |
-| grouped_cv | q_frozen | add | trig | 0.0131 | -0.0082 | 0.0332 | True | 1.0000 |
-| grouped_cv | q3_dense8 | add | lin8 | -0.0468 | -0.0752 | -0.0154 | False | 0.3116 |
-| grouped_cv | q3_dense8 | add | trig8 | 0.0106 | -0.0069 | 0.0284 | True | 1.0000 |
-| grouped_cv | fx_iqp | add | fx_rff | 0.0043 | -0.0099 | 0.0185 | True | 1.0000 |
-| grouped_cv | fx_iqp | add | fx_poly2 | 0.0241 | 0.0051 | 0.0480 | False | 0.5976 |
-| grouped_cv | fx_frozen_wide | add | fx_rff | 0.0106 | -0.0031 | 0.0246 | True | 1.0000 |
-| grouped_cv | fx_frozen_wide | add | fx_poly2 | 0.0305 | 0.0098 | 0.0565 | False | 0.1044 |
-| grouped_cv | q1 | replace | lin | -0.0297 | -0.0693 | 0.0148 | False | 1.0000 |
-| grouped_cv | q1 | replace | trig | -0.0023 | -0.0266 | 0.0235 | True | 1.0000 |
-| grouped_cv | q2_L1 | replace | lin | -0.0297 | -0.0630 | 0.0089 | False | 1.0000 |
-| grouped_cv | q2_L1 | replace | trig | -0.0022 | -0.0193 | 0.0167 | True | 1.0000 |
-| grouped_cv | q3_noreup | replace | lin | -0.0255 | -0.0604 | 0.0140 | False | 1.0000 |
-| grouped_cv | q3_noreup | replace | trig | 0.0020 | -0.0230 | 0.0276 | True | 1.0000 |
-| grouped_cv | q4_none | replace | lin | -0.0207 | -0.0522 | 0.0133 | False | 1.0000 |
-| grouped_cv | q4_none | replace | trig | 0.0068 | -0.0026 | 0.0163 | True | 1.0000 |
-| grouped_cv | q4_chain | replace | lin | -0.0377 | -0.0802 | 0.0096 | False | 1.0000 |
-| grouped_cv | q4_chain | replace | trig | -0.0102 | -0.0328 | 0.0140 | True | 1.0000 |
-| grouped_cv | q_zz | replace | lin | -0.0362 | -0.0681 | -0.0006 | False | 1.0000 |
-| grouped_cv | q_zz | replace | trig | -0.0087 | -0.0276 | 0.0108 | True | 1.0000 |
-| grouped_cv | q_frozen | replace | lin | -0.0193 | -0.0634 | 0.0301 | False | 1.0000 |
-| grouped_cv | q_frozen | replace | trig | 0.0081 | -0.0208 | 0.0387 | False | 1.0000 |
-| grouped_cv | q3_dense8 | replace | lin8 | -0.0867 | -0.1406 | -0.0302 | False | 0.1920 |
-| grouped_cv | q3_dense8 | replace | trig8 | -0.0484 | -0.0790 | -0.0199 | False | 0.0810 |
-| grouped_cv | fx_iqp | replace | fx_rff | -0.0190 | -0.0474 | 0.0104 | False | 1.0000 |
-| grouped_cv | fx_iqp | replace | fx_poly2 | -0.0089 | -0.0686 | 0.0519 | False | 1.0000 |
-| grouped_cv | fx_frozen_wide | replace | fx_rff | -0.0081 | -0.0433 | 0.0282 | False | 1.0000 |
-| grouped_cv | fx_frozen_wide | replace | fx_poly2 | 0.0020 | -0.0521 | 0.0584 | False | 1.0000 |
-| loyo_2324 | q1 | add | lin | 0.0217 | -0.0098 | 0.0533 | False | 1.0000 |
-| loyo_2324 | q1 | add | trig | -0.0016 | -0.0199 | 0.0171 | True | 1.0000 |
-| loyo_2324 | q2_L1 | add | lin | 0.0206 | -0.0140 | 0.0543 | False | 1.0000 |
-| loyo_2324 | q2_L1 | add | trig | -0.0026 | -0.0235 | 0.0184 | True | 1.0000 |
-| loyo_2324 | q3_noreup | add | lin | -0.0455 | -0.0820 | -0.0052 | False | 1.0000 |
-| loyo_2324 | q3_noreup | add | trig | -0.0687 | -0.1031 | -0.0316 | False | 0.0475 |
-| loyo_2324 | q4_none | add | lin | 0.0274 | 0.0012 | 0.0535 | False | 1.0000 |
-| loyo_2324 | q4_none | add | trig | 0.0042 | -0.0041 | 0.0126 | True | 1.0000 |
-| loyo_2324 | q4_chain | add | lin | -0.0459 | -0.0911 | 0.0036 | False | 1.0000 |
-| loyo_2324 | q4_chain | add | trig | -0.0692 | -0.1086 | -0.0262 | False | 0.1640 |
-| loyo_2324 | q_zz | add | lin | -0.0020 | -0.0187 | 0.0141 | True | 1.0000 |
-| loyo_2324 | q_zz | add | trig | -0.0253 | -0.0430 | -0.0060 | False | 0.7700 |
-| loyo_2324 | q_frozen | add | lin | 0.0140 | -0.0076 | 0.0351 | False | 1.0000 |
-| loyo_2324 | q_frozen | add | trig | -0.0093 | -0.0236 | 0.0055 | True | 1.0000 |
-| loyo_2324 | q3_dense8 | add | lin8 | -0.0543 | -0.1162 | 0.0140 | False | 1.0000 |
-| loyo_2324 | q3_dense8 | add | trig8 | 0.0273 | -0.0040 | 0.0553 | False | 1.0000 |
-| loyo_2324 | fx_iqp | add | fx_rff | -0.0125 | -0.0274 | 0.0024 | True | 1.0000 |
-| loyo_2324 | fx_iqp | add | fx_poly2 | 0.0594 | 0.0267 | 0.0891 | False | 0.0637 |
-| loyo_2324 | fx_frozen_wide | add | fx_rff | -0.0063 | -0.0175 | 0.0043 | True | 1.0000 |
-| loyo_2324 | fx_frozen_wide | add | fx_poly2 | 0.0656 | 0.0315 | 0.0960 | False | 0.0475 |
-| loyo_2324 | q1 | replace | lin | 0.0399 | -0.0425 | 0.1285 | False | 1.0000 |
-| loyo_2324 | q1 | replace | trig | 0.0085 | -0.0267 | 0.0437 | False | 1.0000 |
-| loyo_2324 | q2_L1 | replace | lin | 0.0156 | -0.0665 | 0.1030 | False | 1.0000 |
-| loyo_2324 | q2_L1 | replace | trig | -0.0158 | -0.0251 | -0.0060 | True | 0.1782 |
-| loyo_2324 | q3_noreup | replace | lin | 0.0265 | -0.0552 | 0.1147 | False | 1.0000 |
-| loyo_2324 | q3_noreup | replace | trig | -0.0048 | -0.0133 | 0.0029 | True | 1.0000 |
-| loyo_2324 | q4_none | replace | lin | 0.0272 | -0.0628 | 0.1245 | False | 1.0000 |
-| loyo_2324 | q4_none | replace | trig | -0.0042 | -0.0116 | 0.0029 | True | 1.0000 |
-| loyo_2324 | q4_chain | replace | lin | 0.0439 | -0.0311 | 0.1184 | False | 1.0000 |
-| loyo_2324 | q4_chain | replace | trig | 0.0125 | -0.0244 | 0.0497 | False | 1.0000 |
-| loyo_2324 | q_zz | replace | lin | 0.0366 | -0.0560 | 0.1365 | False | 1.0000 |
-| loyo_2324 | q_zz | replace | trig | 0.0052 | -0.0121 | 0.0216 | True | 1.0000 |
-| loyo_2324 | q_frozen | replace | lin | 0.0310 | -0.0565 | 0.1247 | False | 1.0000 |
-| loyo_2324 | q_frozen | replace | trig | -0.0003 | -0.0156 | 0.0130 | True | 1.0000 |
-| loyo_2324 | q3_dense8 | replace | lin8 | -0.2673 | -0.4132 | -0.1107 | False | 0.0890 |
-| loyo_2324 | q3_dense8 | replace | trig8 | -0.1000 | -0.1443 | -0.0571 | False | 0.0060 |
-| loyo_2324 | fx_iqp | replace | fx_rff | -0.0278 | -0.0486 | -0.0065 | False | 0.6319 |
-| loyo_2324 | fx_iqp | replace | fx_poly2 | -0.0088 | -0.0432 | 0.0281 | False | 1.0000 |
-| loyo_2324 | fx_frozen_wide | replace | fx_rff | 0.0219 | -0.0013 | 0.0418 | False | 1.0000 |
-| loyo_2324 | fx_frozen_wide | replace | fx_poly2 | 0.0409 | 0.0001 | 0.0813 | False | 1.0000 |
-| loyo_2423 | q1 | add | lin | 0.3905 | 0.1931 | 0.5885 | False | 0.0060 |
-| loyo_2423 | q1 | add | trig | 0.3426 | 0.1884 | 0.4979 | False | 0.0060 |
-| loyo_2423 | q2_L1 | add | lin | 0.2017 | 0.1191 | 0.2810 | False | 0.0060 |
-| loyo_2423 | q2_L1 | add | trig | 0.1538 | 0.0835 | 0.2249 | False | 0.0104 |
-| loyo_2423 | q3_noreup | add | lin | 0.3595 | 0.2072 | 0.5183 | False | 0.0060 |
-| loyo_2423 | q3_noreup | add | trig | 0.3116 | 0.1997 | 0.4306 | False | 0.0060 |
-| loyo_2423 | q4_none | add | lin | 0.2431 | 0.0932 | 0.3869 | False | 0.1118 |
-| loyo_2423 | q4_none | add | trig | 0.1951 | 0.1094 | 0.2833 | False | 0.0060 |
-| loyo_2423 | q4_chain | add | lin | 0.1938 | 0.0256 | 0.3604 | False | 1.0000 |
-| loyo_2423 | q4_chain | add | trig | 0.1459 | 0.0368 | 0.2648 | False | 0.4588 |
-| loyo_2423 | q_zz | add | lin | 0.3416 | 0.1371 | 0.5478 | False | 0.0968 |
-| loyo_2423 | q_zz | add | trig | 0.2937 | 0.1421 | 0.4532 | False | 0.0060 |
-| loyo_2423 | q_frozen | add | lin | 0.1483 | 0.0647 | 0.2358 | False | 0.0202 |
-| loyo_2423 | q_frozen | add | trig | 0.1004 | 0.0230 | 0.1764 | False | 0.8228 |
-| loyo_2423 | q3_dense8 | add | lin8 | 0.2201 | 0.0707 | 0.3618 | False | 0.2926 |
-| loyo_2423 | q3_dense8 | add | trig8 | -0.1906 | -0.3070 | -0.0821 | False | 0.0104 |
-| loyo_2423 | fx_iqp | add | fx_rff | 0.0090 | -0.0462 | 0.0519 | False | 1.0000 |
-| loyo_2423 | fx_iqp | add | fx_poly2 | 0.2431 | 0.1560 | 0.3233 | False | 0.0060 |
-| loyo_2423 | fx_frozen_wide | add | fx_rff | -0.1420 | -0.2041 | -0.0791 | False | 0.0060 |
-| loyo_2423 | fx_frozen_wide | add | fx_poly2 | 0.0921 | 0.0594 | 0.1284 | False | 0.0060 |
-| loyo_2423 | q1 | replace | lin | 0.2190 | 0.0761 | 0.3554 | False | 0.1176 |
-| loyo_2423 | q1 | replace | trig | -0.0503 | -0.0879 | -0.0112 | False | 0.8004 |
-| loyo_2423 | q2_L1 | replace | lin | -0.0142 | -0.0786 | 0.0433 | False | 1.0000 |
-| loyo_2423 | q2_L1 | replace | trig | -0.2835 | -0.4012 | -0.1620 | False | 0.0060 |
-| loyo_2423 | q3_noreup | replace | lin | 0.1803 | 0.0644 | 0.2919 | False | 0.1328 |
-| loyo_2423 | q3_noreup | replace | trig | -0.0890 | -0.1402 | -0.0319 | False | 0.1920 |
-| loyo_2423 | q4_none | replace | lin | 0.2129 | 0.0918 | 0.3230 | False | 0.0475 |
-| loyo_2423 | q4_none | replace | trig | -0.0564 | -0.0938 | -0.0173 | False | 0.3225 |
-| loyo_2423 | q4_chain | replace | lin | 0.1173 | -0.0085 | 0.2356 | False | 1.0000 |
-| loyo_2423 | q4_chain | replace | trig | -0.1520 | -0.1946 | -0.1076 | False | 0.0060 |
-| loyo_2423 | q_zz | replace | lin | 0.2603 | 0.0861 | 0.4274 | False | 0.1950 |
-| loyo_2423 | q_zz | replace | trig | -0.0090 | -0.0650 | 0.0447 | False | 1.0000 |
-| loyo_2423 | q_frozen | replace | lin | 0.1427 | 0.0117 | 0.2641 | False | 1.0000 |
-| loyo_2423 | q_frozen | replace | trig | -0.1266 | -0.1718 | -0.0772 | False | 0.0060 |
-| loyo_2423 | q3_dense8 | replace | lin8 | -0.0333 | -0.1066 | 0.0405 | False | 1.0000 |
-| loyo_2423 | q3_dense8 | replace | trig8 | -0.0871 | -0.1171 | -0.0560 | False | 0.0060 |
-| loyo_2423 | fx_iqp | replace | fx_rff | -0.1436 | -0.2370 | -0.0628 | False | 0.0294 |
-| loyo_2423 | fx_iqp | replace | fx_poly2 | -0.5273 | -0.7110 | -0.3269 | False | 0.0060 |
-| loyo_2423 | fx_frozen_wide | replace | fx_rff | -0.0485 | -0.0946 | -0.0059 | False | 1.0000 |
-| loyo_2423 | fx_frozen_wide | replace | fx_poly2 | -0.4321 | -0.5956 | -0.2456 | False | 0.0104 |
+| Within season | Baseline | Additive | Linear | -0.0452 | -0.0683 | -0.0206 | No | 0.0475 |
+| Within season | Baseline | Additive | Trigonometric | -0.0005 | -0.0181 | 0.0170 | Yes | 1.0000 |
+| Within season | Single layer | Additive | Linear | -0.0267 | -0.0460 | -0.0075 | No | 0.4599 |
+| Within season | Single layer | Additive | Trigonometric | 0.0181 | -0.0065 | 0.0420 | No | 1.0000 |
+| Within season | No re-uploading | Additive | Linear | -0.0354 | -0.0535 | -0.0161 | No | 0.0294 |
+| Within season | No re-uploading | Additive | Trigonometric | 0.0094 | -0.0122 | 0.0307 | Yes | 1.0000 |
+| Within season | No entanglement | Additive | Linear | -0.0434 | -0.0641 | -0.0221 | No | 0.0202 |
+| Within season | No entanglement | Additive | Trigonometric | 0.0013 | -0.0090 | 0.0108 | Yes | 1.0000 |
+| Within season | Chain entanglement | Additive | Linear | -0.0408 | -0.0605 | -0.0208 | No | 0.0294 |
+| Within season | Chain entanglement | Additive | Trigonometric | 0.0039 | -0.0151 | 0.0218 | Yes | 1.0000 |
+| Within season | ZZ readout | Additive | Linear | -0.0385 | -0.0608 | -0.0152 | No | 0.1118 |
+| Within season | ZZ readout | Additive | Trigonometric | 0.0062 | -0.0141 | 0.0264 | Yes | 1.0000 |
+| Within season | Frozen angles | Additive | Linear | -0.0316 | -0.0487 | -0.0143 | No | 0.0202 |
+| Within season | Frozen angles | Additive | Trigonometric | 0.0131 | -0.0082 | 0.0332 | Yes | 1.0000 |
+| Within season | Eight inputs | Additive | Linear, eight inputs | -0.0468 | -0.0752 | -0.0154 | No | 0.3116 |
+| Within season | Eight inputs | Additive | Trigonometric, eight inputs | 0.0106 | -0.0069 | 0.0284 | Yes | 1.0000 |
+| Within season | Fixed IQP map | Additive | Random Fourier features | 0.0043 | -0.0099 | 0.0185 | Yes | 1.0000 |
+| Within season | Fixed IQP map | Additive | Quadratic features | 0.0241 | 0.0051 | 0.0480 | No | 0.5976 |
+| Within season | Fixed random circuit | Additive | Random Fourier features | 0.0106 | -0.0031 | 0.0246 | Yes | 1.0000 |
+| Within season | Fixed random circuit | Additive | Quadratic features | 0.0305 | 0.0098 | 0.0565 | No | 0.1044 |
+| Within season | Baseline | Replacement | Linear | -0.0297 | -0.0693 | 0.0148 | No | 1.0000 |
+| Within season | Baseline | Replacement | Trigonometric | -0.0023 | -0.0266 | 0.0235 | Yes | 1.0000 |
+| Within season | Single layer | Replacement | Linear | -0.0297 | -0.0630 | 0.0089 | No | 1.0000 |
+| Within season | Single layer | Replacement | Trigonometric | -0.0022 | -0.0193 | 0.0167 | Yes | 1.0000 |
+| Within season | No re-uploading | Replacement | Linear | -0.0255 | -0.0604 | 0.0140 | No | 1.0000 |
+| Within season | No re-uploading | Replacement | Trigonometric | 0.0020 | -0.0230 | 0.0276 | Yes | 1.0000 |
+| Within season | No entanglement | Replacement | Linear | -0.0207 | -0.0522 | 0.0133 | No | 1.0000 |
+| Within season | No entanglement | Replacement | Trigonometric | 0.0068 | -0.0026 | 0.0163 | Yes | 1.0000 |
+| Within season | Chain entanglement | Replacement | Linear | -0.0377 | -0.0802 | 0.0096 | No | 1.0000 |
+| Within season | Chain entanglement | Replacement | Trigonometric | -0.0102 | -0.0328 | 0.0140 | Yes | 1.0000 |
+| Within season | ZZ readout | Replacement | Linear | -0.0362 | -0.0681 | -0.0006 | No | 1.0000 |
+| Within season | ZZ readout | Replacement | Trigonometric | -0.0087 | -0.0276 | 0.0108 | Yes | 1.0000 |
+| Within season | Frozen angles | Replacement | Linear | -0.0193 | -0.0634 | 0.0301 | No | 1.0000 |
+| Within season | Frozen angles | Replacement | Trigonometric | 0.0081 | -0.0208 | 0.0387 | No | 1.0000 |
+| Within season | Eight inputs | Replacement | Linear, eight inputs | -0.0867 | -0.1406 | -0.0302 | No | 0.1920 |
+| Within season | Eight inputs | Replacement | Trigonometric, eight inputs | -0.0484 | -0.0790 | -0.0199 | No | 0.0810 |
+| Within season | Fixed IQP map | Replacement | Random Fourier features | -0.0190 | -0.0474 | 0.0104 | No | 1.0000 |
+| Within season | Fixed IQP map | Replacement | Quadratic features | -0.0089 | -0.0686 | 0.0519 | No | 1.0000 |
+| Within season | Fixed random circuit | Replacement | Random Fourier features | -0.0081 | -0.0433 | 0.0282 | No | 1.0000 |
+| Within season | Fixed random circuit | Replacement | Quadratic features | 0.0020 | -0.0521 | 0.0584 | No | 1.0000 |
+| 2023 to 2024 | Baseline | Additive | Linear | 0.0217 | -0.0098 | 0.0533 | No | 1.0000 |
+| 2023 to 2024 | Baseline | Additive | Trigonometric | -0.0016 | -0.0199 | 0.0171 | Yes | 1.0000 |
+| 2023 to 2024 | Single layer | Additive | Linear | 0.0206 | -0.0140 | 0.0543 | No | 1.0000 |
+| 2023 to 2024 | Single layer | Additive | Trigonometric | -0.0026 | -0.0235 | 0.0184 | Yes | 1.0000 |
+| 2023 to 2024 | No re-uploading | Additive | Linear | -0.0455 | -0.0820 | -0.0052 | No | 1.0000 |
+| 2023 to 2024 | No re-uploading | Additive | Trigonometric | -0.0687 | -0.1031 | -0.0316 | No | 0.0475 |
+| 2023 to 2024 | No entanglement | Additive | Linear | 0.0274 | 0.0012 | 0.0535 | No | 1.0000 |
+| 2023 to 2024 | No entanglement | Additive | Trigonometric | 0.0042 | -0.0041 | 0.0126 | Yes | 1.0000 |
+| 2023 to 2024 | Chain entanglement | Additive | Linear | -0.0459 | -0.0911 | 0.0036 | No | 1.0000 |
+| 2023 to 2024 | Chain entanglement | Additive | Trigonometric | -0.0692 | -0.1086 | -0.0262 | No | 0.1640 |
+| 2023 to 2024 | ZZ readout | Additive | Linear | -0.0020 | -0.0187 | 0.0141 | Yes | 1.0000 |
+| 2023 to 2024 | ZZ readout | Additive | Trigonometric | -0.0253 | -0.0430 | -0.0060 | No | 0.7700 |
+| 2023 to 2024 | Frozen angles | Additive | Linear | 0.0140 | -0.0076 | 0.0351 | No | 1.0000 |
+| 2023 to 2024 | Frozen angles | Additive | Trigonometric | -0.0093 | -0.0236 | 0.0055 | Yes | 1.0000 |
+| 2023 to 2024 | Eight inputs | Additive | Linear, eight inputs | -0.0543 | -0.1162 | 0.0140 | No | 1.0000 |
+| 2023 to 2024 | Eight inputs | Additive | Trigonometric, eight inputs | 0.0273 | -0.0040 | 0.0553 | No | 1.0000 |
+| 2023 to 2024 | Fixed IQP map | Additive | Random Fourier features | -0.0125 | -0.0274 | 0.0024 | Yes | 1.0000 |
+| 2023 to 2024 | Fixed IQP map | Additive | Quadratic features | 0.0594 | 0.0267 | 0.0891 | No | 0.0637 |
+| 2023 to 2024 | Fixed random circuit | Additive | Random Fourier features | -0.0063 | -0.0175 | 0.0043 | Yes | 1.0000 |
+| 2023 to 2024 | Fixed random circuit | Additive | Quadratic features | 0.0656 | 0.0315 | 0.0960 | No | 0.0475 |
+| 2023 to 2024 | Baseline | Replacement | Linear | 0.0399 | -0.0425 | 0.1285 | No | 1.0000 |
+| 2023 to 2024 | Baseline | Replacement | Trigonometric | 0.0085 | -0.0267 | 0.0437 | No | 1.0000 |
+| 2023 to 2024 | Single layer | Replacement | Linear | 0.0156 | -0.0665 | 0.1030 | No | 1.0000 |
+| 2023 to 2024 | Single layer | Replacement | Trigonometric | -0.0158 | -0.0251 | -0.0060 | Yes | 0.1782 |
+| 2023 to 2024 | No re-uploading | Replacement | Linear | 0.0265 | -0.0552 | 0.1147 | No | 1.0000 |
+| 2023 to 2024 | No re-uploading | Replacement | Trigonometric | -0.0048 | -0.0133 | 0.0029 | Yes | 1.0000 |
+| 2023 to 2024 | No entanglement | Replacement | Linear | 0.0272 | -0.0628 | 0.1245 | No | 1.0000 |
+| 2023 to 2024 | No entanglement | Replacement | Trigonometric | -0.0042 | -0.0116 | 0.0029 | Yes | 1.0000 |
+| 2023 to 2024 | Chain entanglement | Replacement | Linear | 0.0439 | -0.0311 | 0.1184 | No | 1.0000 |
+| 2023 to 2024 | Chain entanglement | Replacement | Trigonometric | 0.0125 | -0.0244 | 0.0497 | No | 1.0000 |
+| 2023 to 2024 | ZZ readout | Replacement | Linear | 0.0366 | -0.0560 | 0.1365 | No | 1.0000 |
+| 2023 to 2024 | ZZ readout | Replacement | Trigonometric | 0.0052 | -0.0121 | 0.0216 | Yes | 1.0000 |
+| 2023 to 2024 | Frozen angles | Replacement | Linear | 0.0310 | -0.0565 | 0.1247 | No | 1.0000 |
+| 2023 to 2024 | Frozen angles | Replacement | Trigonometric | -0.0003 | -0.0156 | 0.0130 | Yes | 1.0000 |
+| 2023 to 2024 | Eight inputs | Replacement | Linear, eight inputs | -0.2673 | -0.4132 | -0.1107 | No | 0.0890 |
+| 2023 to 2024 | Eight inputs | Replacement | Trigonometric, eight inputs | -0.1000 | -0.1443 | -0.0571 | No | 0.0060 |
+| 2023 to 2024 | Fixed IQP map | Replacement | Random Fourier features | -0.0278 | -0.0486 | -0.0065 | No | 0.6319 |
+| 2023 to 2024 | Fixed IQP map | Replacement | Quadratic features | -0.0088 | -0.0432 | 0.0281 | No | 1.0000 |
+| 2023 to 2024 | Fixed random circuit | Replacement | Random Fourier features | 0.0219 | -0.0013 | 0.0418 | No | 1.0000 |
+| 2023 to 2024 | Fixed random circuit | Replacement | Quadratic features | 0.0409 | 0.0001 | 0.0813 | No | 1.0000 |
+| 2024 to 2023 | Baseline | Additive | Linear | 0.3905 | 0.1931 | 0.5885 | No | 0.0060 |
+| 2024 to 2023 | Baseline | Additive | Trigonometric | 0.3426 | 0.1884 | 0.4979 | No | 0.0060 |
+| 2024 to 2023 | Single layer | Additive | Linear | 0.2017 | 0.1191 | 0.2810 | No | 0.0060 |
+| 2024 to 2023 | Single layer | Additive | Trigonometric | 0.1538 | 0.0835 | 0.2249 | No | 0.0104 |
+| 2024 to 2023 | No re-uploading | Additive | Linear | 0.3595 | 0.2072 | 0.5183 | No | 0.0060 |
+| 2024 to 2023 | No re-uploading | Additive | Trigonometric | 0.3116 | 0.1997 | 0.4306 | No | 0.0060 |
+| 2024 to 2023 | No entanglement | Additive | Linear | 0.2431 | 0.0932 | 0.3869 | No | 0.1118 |
+| 2024 to 2023 | No entanglement | Additive | Trigonometric | 0.1951 | 0.1094 | 0.2833 | No | 0.0060 |
+| 2024 to 2023 | Chain entanglement | Additive | Linear | 0.1938 | 0.0256 | 0.3604 | No | 1.0000 |
+| 2024 to 2023 | Chain entanglement | Additive | Trigonometric | 0.1459 | 0.0368 | 0.2648 | No | 0.4588 |
+| 2024 to 2023 | ZZ readout | Additive | Linear | 0.3416 | 0.1371 | 0.5478 | No | 0.0968 |
+| 2024 to 2023 | ZZ readout | Additive | Trigonometric | 0.2937 | 0.1421 | 0.4532 | No | 0.0060 |
+| 2024 to 2023 | Frozen angles | Additive | Linear | 0.1483 | 0.0647 | 0.2358 | No | 0.0202 |
+| 2024 to 2023 | Frozen angles | Additive | Trigonometric | 0.1004 | 0.0230 | 0.1764 | No | 0.8228 |
+| 2024 to 2023 | Eight inputs | Additive | Linear, eight inputs | 0.2201 | 0.0707 | 0.3618 | No | 0.2926 |
+| 2024 to 2023 | Eight inputs | Additive | Trigonometric, eight inputs | -0.1906 | -0.3070 | -0.0821 | No | 0.0104 |
+| 2024 to 2023 | Fixed IQP map | Additive | Random Fourier features | 0.0090 | -0.0462 | 0.0519 | No | 1.0000 |
+| 2024 to 2023 | Fixed IQP map | Additive | Quadratic features | 0.2431 | 0.1560 | 0.3233 | No | 0.0060 |
+| 2024 to 2023 | Fixed random circuit | Additive | Random Fourier features | -0.1420 | -0.2041 | -0.0791 | No | 0.0060 |
+| 2024 to 2023 | Fixed random circuit | Additive | Quadratic features | 0.0921 | 0.0594 | 0.1284 | No | 0.0060 |
+| 2024 to 2023 | Baseline | Replacement | Linear | 0.2190 | 0.0761 | 0.3554 | No | 0.1176 |
+| 2024 to 2023 | Baseline | Replacement | Trigonometric | -0.0503 | -0.0879 | -0.0112 | No | 0.8004 |
+| 2024 to 2023 | Single layer | Replacement | Linear | -0.0142 | -0.0786 | 0.0433 | No | 1.0000 |
+| 2024 to 2023 | Single layer | Replacement | Trigonometric | -0.2835 | -0.4012 | -0.1620 | No | 0.0060 |
+| 2024 to 2023 | No re-uploading | Replacement | Linear | 0.1803 | 0.0644 | 0.2919 | No | 0.1328 |
+| 2024 to 2023 | No re-uploading | Replacement | Trigonometric | -0.0890 | -0.1402 | -0.0319 | No | 0.1920 |
+| 2024 to 2023 | No entanglement | Replacement | Linear | 0.2129 | 0.0918 | 0.3230 | No | 0.0475 |
+| 2024 to 2023 | No entanglement | Replacement | Trigonometric | -0.0564 | -0.0938 | -0.0173 | No | 0.3225 |
+| 2024 to 2023 | Chain entanglement | Replacement | Linear | 0.1173 | -0.0085 | 0.2356 | No | 1.0000 |
+| 2024 to 2023 | Chain entanglement | Replacement | Trigonometric | -0.1520 | -0.1946 | -0.1076 | No | 0.0060 |
+| 2024 to 2023 | ZZ readout | Replacement | Linear | 0.2603 | 0.0861 | 0.4274 | No | 0.1950 |
+| 2024 to 2023 | ZZ readout | Replacement | Trigonometric | -0.0090 | -0.0650 | 0.0447 | No | 1.0000 |
+| 2024 to 2023 | Frozen angles | Replacement | Linear | 0.1427 | 0.0117 | 0.2641 | No | 1.0000 |
+| 2024 to 2023 | Frozen angles | Replacement | Trigonometric | -0.1266 | -0.1718 | -0.0772 | No | 0.0060 |
+| 2024 to 2023 | Eight inputs | Replacement | Linear, eight inputs | -0.0333 | -0.1066 | 0.0405 | No | 1.0000 |
+| 2024 to 2023 | Eight inputs | Replacement | Trigonometric, eight inputs | -0.0871 | -0.1171 | -0.0560 | No | 0.0060 |
+| 2024 to 2023 | Fixed IQP map | Replacement | Random Fourier features | -0.1436 | -0.2370 | -0.0628 | No | 0.0294 |
+| 2024 to 2023 | Fixed IQP map | Replacement | Quadratic features | -0.5273 | -0.7110 | -0.3269 | No | 0.0060 |
+| 2024 to 2023 | Fixed random circuit | Replacement | Random Fourier features | -0.0485 | -0.0946 | -0.0059 | No | 1.0000 |
+| 2024 to 2023 | Fixed random circuit | Replacement | Quadratic features | -0.4321 | -0.5956 | -0.2456 | No | 0.0104 |
 
 ## S10. Deviations from pre-specified analysis plans
 
