@@ -268,10 +268,12 @@ Checked against `paper/ieee_latex/main.tex` at commit `241f86a`.
 
 - Prasannaa Vijayakumar — student
 - C. S. Deeraj — student
-- U. Muthaiah — faculty
+- U. Muthaiah — faculty; holds an IEEE membership provided by the university, carried in the byline as `\IEEEmembership{Member, IEEE}`
 
-These belong in the biography paragraphs, not the byline. Whether any of the
-three holds an IEEE membership grade is still unconfirmed.
+The roles themselves belong in the biography paragraphs, not the byline. Only
+U. Muthaiah holds an IEEE membership; the grade should be confirmed against his
+IEEE member record before submission, since a university-provided membership is
+ordinarily the plain Member grade.
 
 ### Open questions for your faculty
 
@@ -337,7 +339,7 @@ Its value is that it shows where the official template and actual published prac
 | Roadmap paragraph | "The rest of this article is organized as follows…" | **DONE** — added at the end of the Introduction, with `\label` added to all seven top-level sections so the cross-references resolve | Matches |
 | Corresponding author line | present with e-mail | **line present, e-mail placeholder** | Partly done (B4) |
 | ORCID | all five authors, icons on page 1 | **none** | Blocking (B6) |
-| Membership grades | "(Student Member, IEEE)", "(Senior Member, IEEE)" | none | **Left absent on purpose.** The authors' roles are two students and one faculty member, but an IEEE grade in the byline asserts actual IEEE membership. Add only for authors who genuinely hold it. |
+| Membership grades | "(Student Member, IEEE)", "(Senior Member, IEEE)" | **`(Member, IEEE)` on U. Muthaiah** | Done for the one author who holds a membership (university-provided, so regular Member grade — not Senior Member, which requires an application and elevation). The two student authors hold none and correctly carry no grade. |
 | Funding | first-page footnote | **absent** | Blocking (B7) |
 | Code availability | **first-page footnote**, plus nothing at the back | back section only | Add the footnote too |
 | Author biographies | all five, 2–3 paragraphs each | **none** | Needed (S1) |
