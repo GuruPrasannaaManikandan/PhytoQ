@@ -151,6 +151,13 @@ validation of the benchmark.
   lesion-appearance tables with no images or colour features.
 * No candidate changes the manuscript's position: one site, two seasons, no external validation.
 
+## 3a. Closure of the external-validation investigation (2026-12-31, later the same day)
+Recherche Data Gouv was retried and still returned HTTP 503 with the same maintenance page on every attempt, so C2's
+files, identifiers, temporal structure, endpoint definition and licence remain unverified. **The external-validation
+investigation is closed on this record**: no currently available independent wheat image-based longitudinal cohort is
+suitable (doc 11, doc 12 §1), and the one candidate with genuine event times (C2) releases no images and could not be
+inspected. Reopening it needs only the retry in §4 plus a file inspection; nothing else in the project depends on it.
+
 ## 4. Reproduction
 ```
 curl -L -o RONUM_DATA_SUMMARY.xlsx \
