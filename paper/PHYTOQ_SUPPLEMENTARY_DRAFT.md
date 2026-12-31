@@ -1567,6 +1567,13 @@ covariate-dependent censoring; rho = 0.6) for linear, sparse pairwise and teache
 Uniform tuning for every head: lambda in {1, 3, ..., 3000} by inner 3-fold CV, 3 outer seeds; trees by the same CV over their
 grids. Reported: regret = oracle minus model held-out log-likelihood per leaf (lower is better).
 
+Penalty at the grid boundary (post hoc check, 2026-12-31): the selected lambda was the largest in the grid in 222 of the
+2,040 fits, most often for trig_full (80 of its 310 fits), then trig (49 of 310), q1 (22 of 310), lin (20 of 310),
+trig_rp24 (16 of 310), q4_none (15 of 70), trig_pair (14 of 70) and q_tf (4 of 70); never for the trees. In teacher__base
+this affected trig_full in 2 of the 10 replicates and no other head; in teacher__N150 trig_full in 5 of 10, lin in 1 and
+trig_rp24 in 1; in teacher__N1000 none. The regret of trig_full in those two cells is therefore an upper bound, and the
+circuit's reported lead over it a conservative one in the circuit's favour.
+
 Mean regret by cell and head:
 
 | cell | fx_rff200 | gbm | lin | mlp16 | q1 | q4_none | q_tf | rf | trig | trig_full | trig_pair | trig_rp24 |
@@ -2555,6 +2562,11 @@ A2. Date-aware equivalence bounds for Experiment IV (two-way bootstrap of per-in
 | q_frozen | trig | replace | 0.0081 | 0.0337 | 0.0610 | False | False |
 
 ### S21.6 Further heads and baselines on the real data (three-test rule; families J2, J3, J4)
+
+Effective parameter counts of the matched pair (from the head tables of S19 and S21.8): the baseline circuit q1 has 24
+(8 encoding scale and shift, 4 readout weights, 12 angles) and trig_rp24 has 32 (the same 8 encoding parameters plus 24
+projection weights). The projection is matched to the circuit's 24 trainable and readout parameters; the head therefore
+carries 8 more effective parameters than the circuit, which favours the classical head.
 
 | A | B | mode | delta | ci_lo | ci_hi | equiv_bound | L1_p_holm | L2_p_holm | L3_p_holm | classification |
 |---|---|---|---|---|---|---|---|---|---|---|
