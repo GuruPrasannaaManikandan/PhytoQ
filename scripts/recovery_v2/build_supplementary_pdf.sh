@@ -3,7 +3,7 @@
 #
 # The Markdown is the source of truth; this script only renders it. The sed pass
 # converts the handful of glyphs that Latin Modern lacks in text mode (lambda, nu,
-# >=) into inline maths, so no character silently drops out of the PDF.
+# >=, epsilon, theta, pi, partial) into inline maths, so no character silently drops out of the PDF.
 #
 # Requires: pandoc, xelatex (MiKTeX or TeX Live).
 # Usage: bash scripts/recovery_v2/build_supplementary_pdf.sh
@@ -21,6 +21,10 @@ sed -e 's/λ_cov/$\\lambda_{\\mathrm{cov}}$/g' \
     -e 's/ν_date/$\\nu_{\\mathrm{date}}$/g' \
     -e 's/λ/$\\lambda$/g' \
     -e 's/≥/$\\geq$/g' \
+    -e 's/ε/$\\varepsilon$/g' \
+    -e 's/θ/$\\theta$/g' \
+    -e 's/π/$\\pi$/g' \
+    -e 's/∂/$\\partial$/g' \
     "$SRC" > "$WORK/src.md"
 
 cat > "$WORK/header.tex" <<'EOF'
@@ -34,6 +38,7 @@ pandoc "$WORK/src.md" -o "$OUT" \
   --include-in-header="$WORK/header.tex" \
   -V geometry:a4paper,landscape,margin=1.2cm \
   -V colorlinks=true -V linkcolor=blue \
+  --resource-path="$ROOT/paper" \
   --toc --toc-depth=2
 
 echo "wrote $OUT"

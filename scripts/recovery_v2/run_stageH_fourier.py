@@ -33,7 +33,8 @@ def one(name, mode, fold, trL, teL):
     tr, te = B._split(trL, teL)
     m = HeadSurv("B1_tv", Design(["year", "trt", "genotype_name"]), hk, spec, mode=mode, k=k, l2=st["lam_selected"], seed=st["seed_selected"]).fit(tr, B.RG[tr.origin_row.values], tr)
     ll = m.interval_loglik(te, B.RG[te.origin_row.values], te); tl = float(ll.sum() / te.leaf_UID.nunique())
-    w = m.w.detach(); th = m.head.theta.detach(); sp = {kk: v for kk, v in spec.items() if kk != "fixed_scale"}
+    w = m.w.detach().cpu(); th = m.head.theta.detach().cpu();   # spectrum evaluated on the cpu
+    sp = {kk: v for kk, v in spec.items() if kk != "fixed_scale"}
     nz = 4 if sp.get("obs", "z") == "zz" else None
     f = lambda a: (circuit(a, th, **sp) @ w).numpy() if nz is None else (circuit(a, th, **sp) @ w).numpy()
     grid = torch.tensor(list(itertools.product(range(5), repeat=4)), dtype=torch.float64) * (2 * math.pi / 5)
@@ -42,11 +43,13 @@ def one(name, mode, fold, trL, teL):
     pw = (np.abs(c) ** 2).reshape(-1); nnz = (fr != 0).sum(1)
     total = pw[nnz > 0].sum(); inter = pw[nnz >= 2].sum()
     with torch.no_grad():
-        P = torch.tensor(m.pca.transform(B.RG[te.origin_row.values])); a = math.pi * torch.tanh(P * m.head.s + m.head.c)
+        P = torch.tensor(m.pca.transform(B.RG[te.origin_row.values])); a = math.pi * torch.tanh(P * m.head.s.cpu() + m.head.c.cpu())
         y = f(a); X = torch.cat([torch.sin(a), torch.cos(a), torch.sin(2 * a), torch.cos(2 * a)], 1).numpy()
     X = np.column_stack([np.ones(len(X)), X]); beta = np.linalg.lstsq(X, y, rcond=None)[0]; r2 = 1 - ((y - X @ beta) ** 2).sum() / ((y - y.mean()) ** 2).sum()
     # the readout weight on circuit features and the head's held-out spread (how much the circuit moves the hazard at all)
-    return dict(config=name, mode=mode, fold=fold, test_ll=tl, stored_test_ll=st["test_ll_per_leaf"], interaction_share=float(inter / total) if total > 0 else 0.0,
+    # deviation H-D1: compared with the same-machine Stage H refit (exact), not with the stored Stage B value
+    href = pickle.load(open(ROOT / f"runs/recovery_v2/stageH/tasks/refit__{name}__{mode}__{fold}.pkl", "rb"))["test_ll_per_leaf"]
+    return dict(config=name, mode=mode, fold=fold, test_ll=tl, stored_test_ll=href, stageB_test_ll=st["test_ll_per_leaf"], interaction_share=float(inter / total) if total > 0 else 0.0,
                 additive_r2_heldout=float(r2), f_sd_heldout=float(np.std(y)), max_order=int(nnz[pw > 1e-12 * pw.max()].max()))
 
 

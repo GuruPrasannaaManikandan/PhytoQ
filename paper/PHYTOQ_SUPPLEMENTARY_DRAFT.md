@@ -923,3 +923,1925 @@ Number of the 25 grouped-CV fits with λ_spl / λ_cov at a grid boundary, and th
 | YR42 | 0 | 0 | (1, 1) |
 | cal | 20 | 25 | (1000, 0.01) |
 
+## S19. Robustness of the quantum benchmark (Stages H and I; **post hoc**)
+
+Everything in this section is post hoc relative to the Stage B plan. The analysis rules were written before the outcomes were
+seen (docs 35 and 38, with addenda A1 and A2 recorded before the affected results existed). Simulation only: no quantum
+hardware was used. Contrast tests follow the Experiment II three-test rule: L1 plot-cluster bootstrap per leaf, L2 two-way
+plot × imaging-date bootstrap per interval, L3 corrected resampled t over the 25 folds; B = 20,000; Holm per requirement
+within a family; *supported* = all three reject with the same sign. Equivalence bound = max |90% L1 CI limit|.
+
+### S19.1 Reproduction of Stage B on the analysis machine
+
+The 550 Stage B outer fits were refitted at their stored penalty and seed on a second machine (Linux, Python 3.12;
+Stage B: Windows, Python 3.13). Median |Δ test log-likelihood| = 3.3e-09; 255 of 550 agree within
+1e-9; 66 differ by more than 1e-6 (by head: {'lin': 49, 'mlp': 2, 'q2_L1': 1, 'q3_noreup': 1, 'q4_none': 8, 'q_zz': 1, 'tanh': 4}); maximum 0.052 nats. The differences come
+from floating-point rounding, which L-BFGS amplifies on flat optima, above all for the rank-deficient linear head (rank 5 of
+12). The pre-fixed exactness assertion (|Δ| < 1e-9, doc 35) therefore failed and was replaced by this report (deviation
+H-D1). L1 and L3 below use the stored Stage B per-leaf values, so the published deltas are reproduced exactly; L2 uses the
+refits. A refit-only version shifts the 28 deltas by at most 0.0016 nats and changes
+0 classification(s).
+
+| config | mode | median | max | n_gt_1e-6 |
+|---|---|---|---|---|
+| lin | add | 0.00106301 | 0.01025995 | 24 |
+| lin | replace | 0.00087110 | 0.05231663 | 25 |
+| mlp | add | 0.00000015 | 0.00037547 | 2 |
+| mlp | replace | 0.00000000 | 0.00000020 | 0 |
+| q1 | add | 0.00000003 | 0.00000045 | 0 |
+| q1 | replace | 0.00000000 | 0.00000014 | 0 |
+| q2_L1 | add | 0.00000000 | 0.00000096 | 0 |
+| q2_L1 | replace | 0.00000000 | 0.01999719 | 1 |
+| q3_noreup | add | 0.00000007 | 0.00717722 | 1 |
+| q3_noreup | replace | 0.00000000 | 0.00000007 | 0 |
+| q4_chain | add | 0.00000001 | 0.00000092 | 0 |
+| q4_chain | replace | 0.00000003 | 0.00000047 | 0 |
+| q4_none | add | 0.00000031 | 0.01142139 | 6 |
+| q4_none | replace | 0.00000001 | 0.00281128 | 2 |
+| q_frozen | add | 0.00000000 | 0.00000000 | 0 |
+| q_frozen | replace | 0.00000000 | 0.00000011 | 0 |
+| q_zz | add | 0.00000000 | 0.00000037 | 0 |
+| q_zz | replace | 0.00000002 | 0.00000712 | 1 |
+| tanh | add | 0.00000021 | 0.00004358 | 4 |
+| tanh | replace | 0.00000001 | 0.00000040 | 0 |
+| trig | add | 0.00000000 | 0.00000096 | 0 |
+| trig | replace | 0.00000000 | 0.00000019 | 0 |
+
+### S19.2 Experiment IV contrasts under the three-test rule (family F1)
+
+| A | B | mode | delta | ci_lo | ci_hi | equiv_bound | L1_p_holm | L2_p_holm | L3_p_holm | classification |
+|---|---|---|---|---|---|---|---|---|---|---|
+| q1 | lin | add | -0.0452 | -0.0683 | -0.0206 | 0.0649 | 0.0144 | 1.0000 | 1.0000 | inconclusive |
+| q2_L1 | lin | add | -0.0267 | -0.0460 | -0.0075 | 0.0428 | 0.1408 | 1.0000 | 1.0000 | not supported |
+| q3_noreup | lin | add | -0.0354 | -0.0535 | -0.0161 | 0.0507 | 0.0104 | 1.0000 | 1.0000 | inconclusive |
+| q4_none | lin | add | -0.0434 | -0.0641 | -0.0221 | 0.0606 | 0.0084 | 0.6888 | 0.3330 | inconclusive |
+| q4_chain | lin | add | -0.0408 | -0.0605 | -0.0208 | 0.0573 | 0.0104 | 1.0000 | 1.0000 | inconclusive |
+| q_zz | lin | add | -0.0385 | -0.0608 | -0.0152 | 0.0574 | 0.0322 | 1.0000 | 1.0000 | inconclusive |
+| q_frozen | lin | add | -0.0316 | -0.0487 | -0.0143 | 0.0460 | 0.0084 | 1.0000 | 1.0000 | inconclusive |
+| q1 | trig | add | -0.0005 | -0.0181 | 0.0170 | 0.0154 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q2_L1 | trig | add | 0.0181 | -0.0065 | 0.0420 | 0.0381 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q3_noreup | trig | add | 0.0094 | -0.0122 | 0.0307 | 0.0271 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q4_none | trig | add | 0.0013 | -0.0090 | 0.0108 | 0.0094 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q4_chain | trig | add | 0.0039 | -0.0151 | 0.0218 | 0.0190 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_zz | trig | add | 0.0062 | -0.0141 | 0.0264 | 0.0230 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_frozen | trig | add | 0.0131 | -0.0082 | 0.0332 | 0.0300 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1 | lin | replace | -0.0297 | -0.0693 | 0.0148 | 0.0633 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q2_L1 | lin | replace | -0.0297 | -0.0630 | 0.0089 | 0.0582 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q3_noreup | lin | replace | -0.0255 | -0.0604 | 0.0140 | 0.0553 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q4_none | lin | replace | -0.0207 | -0.0522 | 0.0133 | 0.0473 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q4_chain | lin | replace | -0.0377 | -0.0802 | 0.0096 | 0.0739 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_zz | lin | replace | -0.0362 | -0.0681 | -0.0006 | 0.0632 | 0.9534 | 1.0000 | 1.0000 | not supported |
+| q_frozen | lin | replace | -0.0193 | -0.0634 | 0.0301 | 0.0570 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1 | trig | replace | -0.0023 | -0.0266 | 0.0235 | 0.0228 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q2_L1 | trig | replace | -0.0022 | -0.0193 | 0.0167 | 0.0168 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q3_noreup | trig | replace | 0.0020 | -0.0230 | 0.0276 | 0.0233 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q4_none | trig | replace | 0.0068 | -0.0026 | 0.0163 | 0.0147 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q4_chain | trig | replace | -0.0102 | -0.0328 | 0.0140 | 0.0295 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_zz | trig | replace | -0.0087 | -0.0276 | 0.0108 | 0.0247 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_frozen | trig | replace | 0.0081 | -0.0208 | 0.0387 | 0.0337 | 1.0000 | 1.0000 | 1.0000 | not supported |
+
+Refit-only sensitivity (all three tests from the refits):
+
+| A | B | mode | delta | ci_lo | ci_hi | equiv_bound | L1_p_holm | L2_p_holm | L3_p_holm | classification | classification_primary |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| q1 | lin | add | -0.0461 | -0.0694 | -0.0211 | 0.0659 | 0.0144 | 1.0000 | 1.0000 | inconclusive | inconclusive |
+| q2_L1 | lin | add | -0.0275 | -0.0470 | -0.0082 | 0.0436 | 0.1166 | 1.0000 | 1.0000 | not supported | not supported |
+| q3_noreup | lin | add | -0.0359 | -0.0543 | -0.0164 | 0.0515 | 0.0104 | 1.0000 | 1.0000 | inconclusive | inconclusive |
+| q4_none | lin | add | -0.0447 | -0.0655 | -0.0231 | 0.0621 | 0.0084 | 0.6888 | 0.3435 | inconclusive | inconclusive |
+| q4_chain | lin | add | -0.0416 | -0.0616 | -0.0215 | 0.0584 | 0.0104 | 1.0000 | 1.0000 | inconclusive | inconclusive |
+| q_zz | lin | add | -0.0393 | -0.0619 | -0.0158 | 0.0584 | 0.0253 | 1.0000 | 1.0000 | inconclusive | inconclusive |
+| q_frozen | lin | add | -0.0324 | -0.0497 | -0.0149 | 0.0470 | 0.0084 | 1.0000 | 1.0000 | inconclusive | inconclusive |
+| q1 | trig | add | -0.0005 | -0.0181 | 0.0170 | 0.0154 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q2_L1 | trig | add | 0.0181 | -0.0065 | 0.0420 | 0.0381 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q3_noreup | trig | add | 0.0097 | -0.0119 | 0.0310 | 0.0274 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q4_none | trig | add | 0.0009 | -0.0095 | 0.0103 | 0.0089 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q4_chain | trig | add | 0.0039 | -0.0151 | 0.0218 | 0.0190 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q_zz | trig | add | 0.0062 | -0.0141 | 0.0264 | 0.0230 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q_frozen | trig | add | 0.0131 | -0.0082 | 0.0332 | 0.0300 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q1 | lin | replace | -0.0305 | -0.0697 | 0.0143 | 0.0639 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q2_L1 | lin | replace | -0.0313 | -0.0641 | 0.0080 | 0.0595 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q3_noreup | lin | replace | -0.0262 | -0.0610 | 0.0138 | 0.0560 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q4_none | lin | replace | -0.0215 | -0.0531 | 0.0130 | 0.0482 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q4_chain | lin | replace | -0.0385 | -0.0806 | 0.0086 | 0.0743 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q_zz | lin | replace | -0.0369 | -0.0690 | -0.0007 | 0.0642 | 0.9723 | 1.0000 | 1.0000 | not supported | not supported |
+| q_frozen | lin | replace | -0.0201 | -0.0634 | 0.0292 | 0.0572 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q1 | trig | replace | -0.0023 | -0.0266 | 0.0235 | 0.0228 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q2_L1 | trig | replace | -0.0030 | -0.0203 | 0.0161 | 0.0180 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q3_noreup | trig | replace | 0.0020 | -0.0230 | 0.0276 | 0.0233 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q4_none | trig | replace | 0.0067 | -0.0026 | 0.0162 | 0.0146 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q4_chain | trig | replace | -0.0102 | -0.0328 | 0.0140 | 0.0295 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q_zz | trig | replace | -0.0087 | -0.0276 | 0.0108 | 0.0247 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+| q_frozen | trig | replace | 0.0081 | -0.0208 | 0.0387 | 0.0337 | 1.0000 | 1.0000 | 1.0000 | not supported | not supported |
+
+### S19.3 Equivalence margin: sensitivity and precision
+
+Number of the seven four-input circuits equivalent to each control at margins ±0.01 … ±0.05 (stored Stage B B = 20,000
+contrasts), with the range of equivalence bounds:
+
+| mode | control | n_equiv_0.01 | n_equiv_0.02 | n_equiv_0.03 | n_equiv_0.04 | n_equiv_0.05 | min_bound | max_bound |
+|---|---|---|---|---|---|---|---|---|
+| add | trig | 1 | 3 | 6 | 7 | 7 | 0.009 | 0.038 |
+| add | lin | 0 | 0 | 0 | 0 | 2 | 0.043 | 0.065 |
+| replace | trig | 0 | 2 | 6 | 7 | 7 | 0.015 | 0.034 |
+| replace | lin | 0 | 0 | 0 | 0 | 1 | 0.047 | 0.074 |
+
+Stage I families: number of contrasts with equivalence bound below each margin, and the half-width of the 95% plot-bootstrap
+CI (the smallest difference the design resolves):
+
+| family | mode | equiv_0.01 | equiv_0.02 | equiv_0.03 | equiv_0.04 | equiv_0.05 |
+|---|---|---|---|---|---|---|
+| I1 | add | 0 | 0 | 1 | 1 | 3 |
+| I1 | replace | 0 | 1 | 1 | 2 | 7 |
+| I1x | add | 0 | 0 | 0 | 0 | 0 |
+| I1x | replace | 0 | 1 | 1 | 3 | 3 |
+| I2 | add | 0 | 5 | 8 | 8 | 9 |
+| I2 | replace | 0 | 1 | 3 | 7 | 8 |
+| I6 | add | 0 | 0 | 1 | 1 | 1 |
+| I6 | replace | 0 | 0 | 1 | 1 | 1 |
+
+| family | mode | min | 50% | max |
+|---|---|---|---|---|
+| I1 | add | 0.0191 | 0.0268 | 0.0448 |
+| I1 | replace | 0.0195 | 0.0265 | 0.0460 |
+| I1x | add | 0.0241 | 0.0296 | 0.0447 |
+| I1x | replace | 0.0195 | 0.0231 | 0.0496 |
+| I2 | add | 0.0114 | 0.0190 | 0.0313 |
+| I2 | replace | 0.0151 | 0.0250 | 0.0532 |
+| I6 | add | 0.0220 | 0.0309 | 0.0508 |
+| I6 | replace | 0.0292 | 0.0390 | 0.0489 |
+
+### S19.4 Function-class-matched classical controls (family I1; I1x with the extended penalty grid, addendum A1)
+
+trig_full = all 624 nonconstant products of {1, cos a, sin a, cos 2a, sin 2a} over the four encoded angles (every four-input
+circuit output lies in their span; checked to 1e-14); trig_pair = products of at most two inputs (112); fx_rff200 = 200 random
+Fourier features of a unit-bandwidth Gaussian kernel; mlp16 = 16 tanh hidden units.
+
+| A | B | mode | delta | ci_lo | ci_hi | equiv_bound | L1_p_holm | L2_p_holm | L3_p_holm | classification |
+|---|---|---|---|---|---|---|---|---|---|---|
+| q1 | trig_full | add | 0.0452 | 0.0150 | 0.0742 | 0.0698 | 0.0416 | 1.0000 | 1.0000 | inconclusive |
+| q1 | trig_pair | add | 0.0308 | 0.0061 | 0.0543 | 0.0505 | 0.1661 | 1.0000 | 1.0000 | not supported |
+| q1 | fx_rff200 | add | -0.0339 | -0.0532 | -0.0141 | 0.0501 | 0.0210 | 0.9552 | 1.0000 | inconclusive |
+| q1 | mlp16 | add | -0.0326 | -0.0517 | -0.0136 | 0.0485 | 0.0090 | 0.9552 | 1.0000 | inconclusive |
+| q1 | fx_poly2 | add | -0.0038 | -0.0330 | 0.0289 | 0.0285 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1 | fx_rff | add | -0.0236 | -0.0440 | -0.0023 | 0.0409 | 0.2472 | 1.0000 | 1.0000 | not supported |
+| trig_full | trig | add | -0.0457 | -0.0753 | -0.0157 | 0.0710 | 0.0432 | 1.0000 | 1.0000 | inconclusive |
+| trig_full | lin | add | -0.0913 | -0.1348 | -0.0452 | 0.1277 | 0.0032 | 0.9552 | 0.1156 | inconclusive |
+| q1 | trig_full | replace | 0.0246 | 0.0013 | 0.0471 | 0.0434 | 0.2737 | 1.0000 | 1.0000 | not supported |
+| q1 | trig_pair | replace | -0.0020 | -0.0222 | 0.0168 | 0.0187 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1 | fx_rff200 | replace | -0.0202 | -0.0456 | 0.0059 | 0.0416 | 0.6702 | 1.0000 | 1.0000 | not supported |
+| q1 | mlp16 | replace | -0.0227 | -0.0493 | 0.0053 | 0.0455 | 0.6702 | 1.0000 | 1.0000 | not supported |
+| q1 | fx_poly2 | replace | 0.0111 | -0.0249 | 0.0526 | 0.0450 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1 | fx_rff | replace | 0.0010 | -0.0375 | 0.0416 | 0.0349 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| trig_full | trig | replace | -0.0269 | -0.0492 | -0.0036 | 0.0456 | 0.2380 | 1.0000 | 0.8815 | not supported |
+| trig_full | lin | replace | -0.0551 | -0.0989 | -0.0068 | 0.0925 | 0.2430 | 1.0000 | 0.3131 | not supported |
+
+| A | B | mode | delta | ci_lo | ci_hi | equiv_bound | L1_p_holm | L2_p_holm | L3_p_holm | classification |
+|---|---|---|---|---|---|---|---|---|---|---|
+| q1 | trig_full_xg | add | 0.0508 | 0.0202 | 0.0803 | 0.0759 | 0.0084 | 0.7616 | 0.4838 | inconclusive |
+| q1 | trig_pair_xg | add | 0.0308 | 0.0061 | 0.0543 | 0.0505 | 0.0755 | 1.0000 | 0.7524 | not supported |
+| trig_full_xg | trig | add | -0.0513 | -0.0801 | -0.0221 | 0.0756 | 0.0049 | 0.7616 | 0.5470 | inconclusive |
+| trig_full_xg | lin | add | -0.0968 | -0.1404 | -0.0510 | 0.1334 | 0.0008 | 0.3928 | 0.0355 | inconclusive |
+| q1 | trig_full_xg | replace | 0.0168 | -0.0047 | 0.0365 | 0.0333 | 0.3576 | 1.0000 | 0.7524 | not supported |
+| q1 | trig_pair_xg | replace | -0.0020 | -0.0222 | 0.0168 | 0.0187 | 0.8337 | 1.0000 | 0.8914 | not supported |
+| trig_full_xg | trig | replace | -0.0190 | -0.0434 | 0.0078 | 0.0395 | 0.3576 | 1.0000 | 0.7524 | not supported |
+| trig_full_xg | lin | replace | -0.0473 | -0.0941 | 0.0051 | 0.0871 | 0.3000 | 1.0000 | 0.1599 | not supported |
+
+### S19.5 Architecture: width, depth and entanglement topology (families F2 and I2)
+
+| part | A | B | mode | delta | ci_lo | ci_hi | equiv_bound | L1_p_holm | L2_p_holm | L3_p_holm | classification |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| depth | q1_L4 | q1 | add | -0.0133 | -0.0271 | 0.0016 | 0.0251 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| depth | q1_L4 | lin | add | -0.0593 | -0.0874 | -0.0281 | 0.0832 | 0.0174 | 1.0000 | 0.4411 | inconclusive |
+| depth | q1_L4 | trig | add | -0.0138 | -0.0304 | 0.0028 | 0.0276 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| width | q1_n6 | q1 | add | -0.0046 | -0.0217 | 0.0118 | 0.0188 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| width | q1_n6 | lin6 | add | -0.0438 | -0.0596 | -0.0274 | 0.0571 | 0.0032 | 0.5270 | 1.0000 | inconclusive |
+| width | q1_n6 | trig6 | add | 0.0001 | -0.0228 | 0.0225 | 0.0194 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| width | lin6 | lin | add | -0.0068 | -0.0146 | 0.0011 | 0.0133 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| depth | q1_L4 | q1 | replace | -0.0075 | -0.0234 | 0.0095 | 0.0209 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| depth | q1_L4 | lin | replace | -0.0380 | -0.0826 | 0.0130 | 0.0762 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| depth | q1_L4 | trig | replace | -0.0098 | -0.0340 | 0.0168 | 0.0306 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| width | q1_n6 | q1 | replace | -0.0128 | -0.0296 | 0.0039 | 0.0268 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| width | q1_n6 | lin6 | replace | -0.0355 | -0.0842 | 0.0188 | 0.0767 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| width | q1_n6 | trig6 | replace | -0.0095 | -0.0372 | 0.0170 | 0.0326 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| width | lin6 | lin | replace | -0.0077 | -0.0170 | 0.0011 | 0.0154 | 1.0000 | 1.0000 | 1.0000 | not supported |
+
+| A | B | mode | delta | ci_lo | ci_hi | equiv_bound | L1_p_holm | L2_p_holm | L3_p_holm | classification |
+|---|---|---|---|---|---|---|---|---|---|---|
+| q_n2 | lin2 | add | -0.0264 | -0.0450 | -0.0069 | 0.0420 | 0.1580 | 1.0000 | 1.0000 | not supported |
+| q_n2 | trig2 | add | -0.0069 | -0.0178 | 0.0049 | 0.0162 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_n8 | lin8 | add | -0.0615 | -0.0879 | -0.0333 | 0.0841 | 0.0026 | 0.7775 | 0.5262 | inconclusive |
+| q_n8 | trig8 | add | -0.0037 | -0.0235 | 0.0149 | 0.0202 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_L3 | q1 | add | -0.0035 | -0.0180 | 0.0108 | 0.0155 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_L3 | lin | add | -0.0496 | -0.0755 | -0.0221 | 0.0716 | 0.0184 | 1.0000 | 0.2154 | inconclusive |
+| q_L3 | trig | add | -0.0040 | -0.0225 | 0.0146 | 0.0197 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_L6 | q1 | add | -0.0099 | -0.0249 | 0.0059 | 0.0224 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_L6 | lin | add | -0.0560 | -0.0858 | -0.0233 | 0.0814 | 0.0273 | 1.0000 | 0.1153 | inconclusive |
+| q_L6 | trig | add | -0.0104 | -0.0298 | 0.0087 | 0.0268 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_all | q1 | add | -0.0009 | -0.0153 | 0.0132 | 0.0129 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_all | lin | add | -0.0469 | -0.0693 | -0.0239 | 0.0657 | 0.0050 | 0.9048 | 0.2871 | inconclusive |
+| q_all | trig | add | -0.0014 | -0.0169 | 0.0140 | 0.0145 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_n2 | lin2 | replace | -0.0019 | -0.0265 | 0.0234 | 0.0225 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_n2 | trig2 | replace | 0.0026 | -0.0125 | 0.0177 | 0.0152 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_n8 | lin8 | replace | -0.0929 | -0.1442 | -0.0384 | 0.1364 | 0.0264 | 0.9614 | 1.0000 | inconclusive |
+| q_n8 | trig8 | replace | -0.0544 | -0.0862 | -0.0245 | 0.0809 | 0.0096 | 0.5382 | 1.0000 | inconclusive |
+| q_L3 | q1 | replace | -0.0120 | -0.0282 | 0.0044 | 0.0255 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_L3 | lin | replace | -0.0424 | -0.0836 | 0.0043 | 0.0777 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_L3 | trig | replace | -0.0142 | -0.0364 | 0.0100 | 0.0331 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_L6 | q1 | replace | -0.0168 | -0.0394 | 0.0058 | 0.0358 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_L6 | lin | replace | -0.0473 | -0.0982 | 0.0081 | 0.0905 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_L6 | trig | replace | -0.0191 | -0.0486 | 0.0123 | 0.0440 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_all | q1 | replace | -0.0109 | -0.0351 | 0.0119 | 0.0309 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_all | lin | replace | -0.0413 | -0.0863 | 0.0069 | 0.0789 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q_all | trig | replace | -0.0131 | -0.0372 | 0.0101 | 0.0333 | 1.0000 | 1.0000 | 1.0000 | not supported |
+
+Head summary (main fold map): mean held-out log-likelihood per leaf, modal selected penalty, number of the 25 fits at the top
+of the grid, effective parameters, median seconds per task, device:
+
+| head | mode | lam_modal | lam_at_top | n_effective | sec_median | device | ll_per_leaf |
+|---|---|---|---|---|---|---|---|
+| fx_poly2 | add | 10.0000 | 0 |  | 0.6128 | cpu | -2.2517 |
+| fx_poly2 | replace | 100.0000 | 0 |  | 0.3345 | cpu | -2.3263 |
+| fx_rff | add | 10.0000 | 0 |  | 0.4799 | cpu | -2.2319 |
+| fx_rff | replace | 10.0000 | 0 |  | 0.2437 | cpu | -2.3162 |
+| fx_rff200 | add | 10.0000 | 0 | 200.0000 | 14.5549 | cpu | -2.2216 |
+| fx_rff200 | replace | 10.0000 | 0 | 200.0000 | 8.9279 | cpu | -2.2950 |
+| lin | add | 3.0000 | 0 |  | 1.7468 | cpu | -2.2095 |
+| lin | replace | 10.0000 | 1 |  | 1.6097 | cpu | -2.2847 |
+| lin2 | add | 3.0000 | 0 | 6.0000 | 77.8900 | cpu | -2.2149 |
+| lin2 | replace | 10.0000 | 0 | 6.0000 | 64.1899 | cpu | -2.3439 |
+| lin6 | add | 10.0000 | 0 | 18.0000 | 61.0707 | cpu | -2.2163 |
+| lin6 | replace | 10.0000 | 0 | 18.0000 | 56.5627 | cpu | -2.2924 |
+| lin8 | add | 10.0000 | 0 |  | 2.1844 | cpu | -2.2125 |
+| lin8 | replace | 10.0000 | 2 |  | 2.1201 | cpu | -2.2634 |
+| lin_fs1 | add | 10.0000 | 0 | 8.0000 | 33.3594 | cpu | -2.2140 |
+| lin_fs1 | replace | 10.0000 | 0 | 8.0000 | 25.1331 | cpu | -2.2772 |
+| mlp | add | 10.0000 | 0 |  | 1.1301 | cpu | -2.2429 |
+| mlp | replace | 10.0000 | 0 |  | 0.6633 | cpu | -2.2947 |
+| mlp16 | add | 10.0000 | 0 | 104.0000 | 44.4709 | cpu | -2.2229 |
+| mlp16 | replace | 10.0000 | 0 | 104.0000 | 60.5119 | cpu | -2.2925 |
+| q1 | add | 30.0000 | 0 |  | 16.3814 | cpu | -2.2555 |
+| q1 | replace | 30.0000 | 0 |  | 14.0963 | cpu | -2.3152 |
+| q1_L4 | add | 30.0000 | 0 | 40.0000 | 782.2227 | cpu | -2.2688 |
+| q1_L4 | replace | 30.0000 | 1 | 40.0000 | 639.3210 | cpu | -2.3227 |
+| q1_n6 | add | 10.0000 | 0 | 36.0000 | 1985.8493 | cpu | -2.2601 |
+| q1_n6 | replace | 100.0000 | 8 | 36.0000 | 1775.7643 | cpu | -2.3280 |
+| q1_noise_hi | add | 30.0000 | 0 |  | 228.6359 | cuda | -2.2401 |
+| q1_noise_hi | replace | 30.0000 | 0 |  | 172.8781 | cuda | -2.3001 |
+| q1_noise_lo | add | 30.0000 | 0 |  | 201.5327 | cuda | -2.2505 |
+| q1_noise_lo | replace | 30.0000 | 0 |  | 147.1199 | cuda | -2.3141 |
+| q2_L1 | add | 10.0000 | 0 |  | 2.5723 | cpu | -2.2370 |
+| q2_L1 | replace | 30.0000 | 1 |  | 2.2496 | cpu | -2.3160 |
+| q3_noreup | add | 10.0000 | 0 |  | 6.3174 | cpu | -2.2454 |
+| q3_noreup | replace | 30.0000 | 1 |  | 5.0064 | cpu | -2.3109 |
+| q4_chain | add | 10.0000 | 0 |  | 7.3381 | cpu | -2.2511 |
+| q4_chain | replace | 30.0000 | 0 |  | 7.1218 | cpu | -2.3232 |
+| q4_none | add | 10.0000 | 0 |  | 10.7526 | cpu | -2.2542 |
+| q4_none | replace | 30.0000 | 0 |  | 6.8840 | cpu | -2.3062 |
+| q_L3 | add | 30.0000 | 0 | 32.0000 | 351.0653 | cpu | -2.2590 |
+| q_L3 | replace | 100.0000 | 1 | 32.0000 | 275.1169 | cpu | -2.3272 |
+| q_L6 | add | 100.0000 | 0 | 56.0000 | 871.8156 | cpu | -2.2655 |
+| q_L6 | replace | 100.0000 | 0 | 56.0000 | 759.1033 | cpu | -2.3320 |
+| q_all | add | 30.0000 | 0 | 24.0000 | 241.0348 | cpu | -2.2564 |
+| q_all | replace | 30.0000 | 0 | 24.0000 | 181.9540 | cpu | -2.3261 |
+| q_frozen | add | 10.0000 | 0 |  | 3.1387 | cpu | -2.2419 |
+| q_frozen | replace | 30.0000 | 1 |  | 3.3585 | cpu | -2.3048 |
+| q_n2 | add | 10.0000 | 0 | 12.0000 | 79.7728 | cpu | -2.2412 |
+| q_n2 | replace | 10.0000 | 1 | 12.0000 | 58.2938 | cpu | -2.3457 |
+| q_n8 | add | 30.0000 | 8 | 48.0000 | 1543.1925 | cuda | -2.2740 |
+| q_n8 | replace | 30.0000 | 8 | 48.0000 | 1333.1079 | cuda | -2.3563 |
+| q_zz | add | 30.0000 | 0 |  | 6.2991 | cpu | -2.2488 |
+| q_zz | replace | 10.0000 | 2 |  | 7.0267 | cpu | -2.3216 |
+| tanh | add | 10.0000 | 0 |  | 1.0105 | cpu | -2.2523 |
+| tanh | replace | 10.0000 | 0 |  | 0.6669 | cpu | -2.2942 |
+| trig | add | 100.0000 | 0 |  | 0.7728 | cpu | -2.2550 |
+| trig | replace | 30.0000 | 0 |  | 0.7024 | cpu | -2.3129 |
+| trig2 | add | 10.0000 | 0 | 12.0000 | 24.5422 | cpu | -2.2344 |
+| trig2 | replace | 10.0000 | 1 | 12.0000 | 17.0908 | cpu | -2.3483 |
+| trig6 | add | 100.0000 | 0 | 36.0000 | 38.1790 | cpu | -2.2602 |
+| trig6 | replace | 100.0000 | 0 | 36.0000 | 33.3220 | cpu | -2.3185 |
+| trig8 | add | 100.0000 | 4 |  | 1.8048 | cpu | -2.2703 |
+| trig8 | replace | 100.0000 | 0 |  | 1.6603 | cpu | -2.3019 |
+| trig_full | add | 300.0000 | 22 | 632.0000 | 419.5483 | cpu | -2.3007 |
+| trig_full | replace | 300.0000 | 24 | 632.0000 | 380.4199 | cpu | -2.3398 |
+| trig_full_xg | add | 300.0000 | 0 | 632.0000 | 552.8327 | cpu | -2.3063 |
+| trig_full_xg | replace | 1000.0000 | 0 | 632.0000 | 551.8865 | cpu | -2.3320 |
+| trig_pair | add | 100.0000 | 12 | 120.0000 | 259.7884 | cpu | -2.2863 |
+| trig_pair | replace | 300.0000 | 24 | 120.0000 | 231.1965 | cpu | -2.3132 |
+| trig_pair_xg | add | 100.0000 | 0 | 120.0000 | 392.9573 | cpu | -2.2863 |
+| trig_pair_xg | replace | 300.0000 | 0 | 120.0000 | 383.1030 | cpu | -2.3132 |
+
+Stage H full-protocol selection:
+
+| config | mode | lam_boundary | lam_modal | pca_evr | n_effective | sec |
+|---|---|---|---|---|---|---|
+| lin6 | add | 0 | 10.000 | 0.807 | 18.000 | 61.071 |
+| lin6 | replace | 0 | 10.000 | 0.807 | 18.000 | 56.563 |
+| lin_fs1 | add | 0 | 10.000 | 0.683 | 8.000 | 33.359 |
+| lin_fs1 | replace | 0 | 10.000 | 0.683 | 8.000 | 25.133 |
+| q1_L4 | add | 0 | 30.000 | 0.683 | 40.000 | 782.223 |
+| q1_L4 | replace | 1 | 30.000 | 0.683 | 40.000 | 639.321 |
+| q1_n6 | add | 0 | 10.000 | 0.807 | 36.000 | 1985.849 |
+| q1_n6 | replace | 8 | 100.000 | 0.807 | 36.000 | 1775.764 |
+| trig6 | add | 0 | 100.000 | 0.807 | 36.000 | 38.179 |
+| trig6 | replace | 0 | 100.000 | 0.807 | 36.000 | 33.322 |
+
+### S19.6 Noise and finite measurement
+
+Training under local depolarizing noise (p1, p2) = (0.001, 0.01) "lo" and (0.005, 0.05) "hi", penalty fixed at the stored q1
+value of the fold, best of three seeds (family F2, noise):
+
+| A | B | mode | delta | ci_lo | ci_hi | equiv_bound | L1_p_holm | L2_p_holm | L3_p_holm | classification |
+|---|---|---|---|---|---|---|---|---|---|---|
+| q1_noise_lo | q1 | add | 0.0051 | 0.0012 | 0.0092 | 0.0085 | 0.2750 | 1.0000 | 1.0000 | not supported |
+| q1_noise_lo | lin | add | -0.0410 | -0.0638 | -0.0162 | 0.0605 | 0.0513 | 1.0000 | 1.0000 | not supported |
+| q1_noise_lo | trig | add | 0.0046 | -0.0123 | 0.0212 | 0.0184 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1_noise_hi | q1 | add | 0.0154 | 0.0079 | 0.0232 | 0.0219 | 0.0032 | 0.5088 | 1.0000 | inconclusive |
+| q1_noise_hi | lin | add | -0.0306 | -0.0520 | -0.0073 | 0.0488 | 0.3240 | 1.0000 | 1.0000 | not supported |
+| q1_noise_hi | trig | add | 0.0149 | -0.0015 | 0.0310 | 0.0284 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1_noise_lo | q1 | replace | 0.0011 | -0.0055 | 0.0075 | 0.0065 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1_noise_lo | lin | replace | -0.0294 | -0.0698 | 0.0169 | 0.0640 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1_noise_lo | trig | replace | -0.0012 | -0.0254 | 0.0248 | 0.0218 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1_noise_hi | q1 | replace | 0.0151 | 0.0047 | 0.0261 | 0.0243 | 0.0962 | 1.0000 | 1.0000 | not supported |
+| q1_noise_hi | lin | replace | -0.0154 | -0.0590 | 0.0337 | 0.0527 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1_noise_hi | trig | replace | 0.0128 | -0.0137 | 0.0413 | 0.0366 | 1.0000 | 1.0000 | 1.0000 | not supported |
+
+Evaluation of the exactly trained q1 under noise and finite shots (descriptive; Δ = mean held-out log-likelihood per leaf
+minus exact readout; 95% plot-bootstrap CI; draw_sd = SD over 10 shot draws):
+
+| mode | channel | level | delta_vs_exact | ci_lo | ci_hi | draw_sd |
+|---|---|---|---|---|---|---|
+| add | amplitude_damping | 0.00100 | 0.00073 | 0.00047 | 0.00099 | 0.00000 |
+| add | amplitude_damping | 0.01000 | 0.00609 | 0.00360 | 0.00858 | 0.00000 |
+| add | amplitude_damping | 0.05000 | 0.01366 | 0.00248 | 0.02474 | 0.00000 |
+| add | depolarizing | 0.00100 | 0.00046 | 0.00033 | 0.00060 | 0.00000 |
+| add | depolarizing | 0.00200 | 0.00092 | 0.00066 | 0.00119 | 0.00000 |
+| add | depolarizing | 0.00500 | 0.00223 | 0.00159 | 0.00290 | 0.00000 |
+| add | depolarizing | 0.01000 | 0.00423 | 0.00300 | 0.00553 | 0.00000 |
+| add | depolarizing | 0.02000 | 0.00767 | 0.00536 | 0.01011 | 0.00000 |
+| add | depolarizing | 0.05000 | 0.01459 | 0.00972 | 0.01971 | 0.00000 |
+| add | depolarizing | 0.10000 | 0.01987 | 0.01229 | 0.02785 | 0.00000 |
+| add | readout | 0.01000 | 0.00084 | 0.00061 | 0.00109 | 0.00000 |
+| add | readout | 0.02000 | 0.00166 | 0.00120 | 0.00216 | 0.00000 |
+| add | readout | 0.05000 | 0.00404 | 0.00289 | 0.00526 | 0.00000 |
+| add | shots | 128.00000 | -0.00210 | -0.00277 | -0.00145 | 0.00162 |
+| add | shots | 512.00000 | -0.00061 | -0.00099 | -0.00024 | 0.00071 |
+| add | shots | 1024.00000 | -0.00022 | -0.00048 | 0.00003 | 0.00061 |
+| add | shots | 4096.00000 | -0.00005 | -0.00017 | 0.00008 | 0.00022 |
+| add | shots | 10000.00000 | 0.00001 | -0.00007 | 0.00009 | 0.00016 |
+| replace | amplitude_damping | 0.00100 | 0.00052 | -0.00039 | 0.00143 | 0.00000 |
+| replace | amplitude_damping | 0.01000 | 0.00169 | -0.00673 | 0.01011 | 0.00000 |
+| replace | amplitude_damping | 0.05000 | -0.02139 | -0.05068 | 0.00802 | 0.00000 |
+| replace | depolarizing | 0.00100 | 0.00027 | -0.00011 | 0.00066 | 0.00000 |
+| replace | depolarizing | 0.00200 | 0.00052 | -0.00024 | 0.00131 | 0.00000 |
+| replace | depolarizing | 0.00500 | 0.00119 | -0.00069 | 0.00312 | 0.00000 |
+| replace | depolarizing | 0.01000 | 0.00200 | -0.00170 | 0.00579 | 0.00000 |
+| replace | depolarizing | 0.02000 | 0.00266 | -0.00448 | 0.00996 | 0.00000 |
+| replace | depolarizing | 0.05000 | -0.00064 | -0.01664 | 0.01571 | 0.00000 |
+| replace | depolarizing | 0.10000 | -0.01331 | -0.04021 | 0.01394 | 0.00000 |
+| replace | readout | 0.01000 | 0.00052 | -0.00023 | 0.00129 | 0.00000 |
+| replace | readout | 0.02000 | 0.00099 | -0.00051 | 0.00253 | 0.00000 |
+| replace | readout | 0.05000 | 0.00205 | -0.00173 | 0.00593 | 0.00000 |
+| replace | shots | 128.00000 | -0.00101 | -0.00179 | -0.00025 | 0.00107 |
+| replace | shots | 512.00000 | -0.00027 | -0.00063 | 0.00009 | 0.00079 |
+| replace | shots | 1024.00000 | 0.00001 | -0.00025 | 0.00028 | 0.00051 |
+| replace | shots | 4096.00000 | -0.00014 | -0.00028 | 0.00000 | 0.00018 |
+| replace | shots | 10000.00000 | -0.00001 | -0.00010 | 0.00007 | 0.00012 |
+
+Stage H shots (S = 100, 1,000, 10,000; 10 draws):
+
+| mode | shots | delta_vs_exact | ci_lo | ci_hi | draw_sd |
+|---|---|---|---|---|---|
+| add | 100 | -0.00230 | -0.00328 | -0.00140 | 0.00089 |
+| add | 1000 | -0.00043 | -0.00069 | -0.00016 | 0.00045 |
+| add | 10000 | 0.00001 | -0.00007 | 0.00009 | 0.00016 |
+| replace | 100 | -0.00129 | -0.00222 | -0.00038 | 0.00110 |
+| replace | 1000 | 0.00006 | -0.00022 | 0.00034 | 0.00032 |
+| replace | 10000 | -0.00001 | -0.00010 | 0.00007 | 0.00012 |
+
+### S19.7 Penalty asymmetry (family F2, asym): linear head with its input scale fixed at 1
+
+| A | B | mode | delta | ci_lo | ci_hi | equiv_bound | L1_p_holm | L2_p_holm | L3_p_holm | classification |
+|---|---|---|---|---|---|---|---|---|---|---|
+| lin_fs1 | lin | add | -0.0045 | -0.0105 | 0.0025 | 0.0097 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1 | lin_fs1 | add | -0.0415 | -0.0628 | -0.0196 | 0.0594 | 0.0120 | 1.0000 | 1.0000 | inconclusive |
+| trig | lin_fs1 | add | -0.0410 | -0.0634 | -0.0173 | 0.0599 | 0.0364 | 1.0000 | 0.0879 | inconclusive |
+| lin_fs1 | lin | replace | 0.0075 | 0.0001 | 0.0155 | 0.0142 | 0.9988 | 1.0000 | 1.0000 | not supported |
+| q1 | lin_fs1 | replace | -0.0380 | -0.0719 | 0.0006 | 0.0670 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| trig | lin_fs1 | replace | -0.0357 | -0.0626 | -0.0071 | 0.0583 | 0.3611 | 1.0000 | 1.0000 | not supported |
+
+### S19.8 Fourier analysis of the trained circuits
+
+Interaction share = share of spectral variance in terms with two or more nonzero frequency components (uniform measure on the
+angle torus); additive R² = R² of the trained circuit contribution on held-out inputs regressed on per-input harmonics plus a
+constant. Stage H (25 folds × 2 modes per circuit; refits reproduce the stored fits):
+
+| config | mode | interaction_share_median | interaction_share_max | additive_r2_median | additive_r2_min | f_sd_median |
+|---|---|---|---|---|---|---|
+| q1 | add | 0.9839 | 0.9996 | 0.1949 | 0.0785 | 0.1678 |
+| q1 | replace | 0.9981 | 1.0000 | 0.7397 | 0.3364 | 0.3339 |
+| q2_L1 | add | 1.0000 | 1.0000 | 0.2141 | 0.0706 | 0.2007 |
+| q2_L1 | replace | 1.0000 | 1.0000 | 0.9129 | 0.4579 | 0.3490 |
+| q3_noreup | add | 0.9998 | 1.0000 | 0.2951 | 0.0791 | 0.2082 |
+| q3_noreup | replace | 1.0000 | 1.0000 | 0.8145 | 0.4474 | 0.3674 |
+| q4_chain | add | 0.7071 | 0.8606 | 0.3199 | 0.1229 | 0.2283 |
+| q4_chain | replace | 0.5816 | 0.9632 | 0.8217 | 0.4269 | 0.3149 |
+| q4_none | add | 0.0000 | 0.0000 | 1.0000 | 1.0000 | 0.2187 |
+| q4_none | replace | 0.0000 | 0.0000 | 1.0000 | 1.0000 | 0.3534 |
+| q_frozen | add | 0.9999 | 1.0000 | 0.2711 | 0.0749 | 0.1790 |
+| q_frozen | replace | 0.9998 | 0.9999 | 0.8390 | 0.2442 | 0.3323 |
+| q_zz | add | 0.8824 | 0.9813 | 0.2836 | 0.1462 | 0.2181 |
+| q_zz | replace | 0.6914 | 0.8673 | 0.7618 | 0.5480 | 0.3782 |
+
+Stage I widths and depths (medians over 25 folds):
+
+| config | mode | n | L | interaction_share | additive_R2_heldout | f_sd_heldout | max_order |
+|---|---|---|---|---|---|---|---|
+| q1_L4 | add | 4 | 4 | 0.9535 | 0.2026 | 0.1555 | 4 |
+| q1_L4 | replace | 4 | 4 | 0.9301 | 0.6784 | 0.3127 | 4 |
+| q1_n6 | add | 6 | 2 | 0.9952 | 0.1917 | 0.2661 | 6 |
+| q1_n6 | replace | 6 | 2 | 1.0000 | 0.8426 | 0.3105 | 6 |
+| q_L3 | add | 4 | 3 | 0.9453 | 0.2011 | 0.1718 | 4 |
+| q_L3 | replace | 4 | 3 | 0.8818 | 0.6922 | 0.2885 | 4 |
+| q_L6 | add | 4 | 6 | 0.9706 | 0.2250 | 0.1067 | 4 |
+| q_L6 | replace | 4 | 6 | 0.9470 | 0.5707 | 0.2594 | 4 |
+| q_all | add | 4 | 2 | 0.7208 | 0.4260 | 0.1836 | 4 |
+| q_all | replace | 4 | 2 | 0.5682 | 0.8479 | 0.3079 | 4 |
+| q_n2 | add | 2 | 2 | 0.5295 | 0.4752 | 0.1794 | 2 |
+| q_n2 | replace | 2 | 2 | 0.5461 | 0.7573 | 0.2502 | 2 |
+| q_n8 | add | 8 | 2 | 1.0000 | 0.1875 | 0.2585 | 8 |
+| q_n8 | replace | 8 | 2 | 1.0000 | 0.5142 | 0.3590 | 8 |
+
+### S19.9 Optimisation: seed stability, circuit-parameter diagnostics and gradient variance
+
+Ten seeds per fit (q1, trig, lin at the stored Stage B penalty; trig_full at its selected penalty). best10_minus_best3 = change
+in held-out log-likelihood when the lowest training objective of 10 seeds is kept instead of 3:
+
+| config | mode | sd_over_seeds_median | sd_over_seeds_max | range_median | train_obj_range_median | best10_minus_best3_mean |
+|---|---|---|---|---|---|---|
+| lin | add | 0.00406 | 0.00851 | 0.01226 | 2.64832 | -0.00036 |
+| lin | replace | 0.00073 | 0.02768 | 0.00257 | 0.30728 | -0.00195 |
+| q1 | add | 0.01028 | 0.04855 | 0.02757 | 1.91625 | -0.00113 |
+| q1 | replace | 0.01473 | 0.03451 | 0.04755 | 4.80162 | -0.00253 |
+| trig | add | 0.00443 | 0.00895 | 0.01258 | 1.02551 | -0.00110 |
+| trig | replace | 0.00536 | 0.02907 | 0.01662 | 1.15837 | -0.00258 |
+| trig_full | add | 0.00628 | 0.02142 | 0.01729 | 0.72839 | -0.00352 |
+| trig_full | replace | 0.01455 | 0.02687 | 0.04359 | 3.43755 | 0.00221 |
+
+q1: median distance travelled by the circuit angles during training and gradient norms of the training objective (θ only, and
+all parameters at initialisation):
+
+| mode | theta_disp | grad_theta_init | grad_theta_opt | grad_all_init |
+|---|---|---|---|---|
+| add | 2.57903 | 6.50193 | 0.00006 | 37.84664 |
+| replace | 2.65642 | 13.95513 | 0.00005 | 44.40695 |
+
+Variance of ∂(training objective)/∂θ over 200 random initialisations θ ~ U(−π, π), fold r0f0, additive mode, λ = 10:
+
+| config | n | L | var_mean | var_first_RY | sec |
+|---|---|---|---|---|---|
+| q_n2_L1 | 2 | 1 | 0.39800152 | 0.39800152 | 1.51537728 |
+| q_n2_L2 | 2 | 2 | 11.61239255 | 14.95284285 | 1.66610384 |
+| q_n2_L4 | 2 | 4 | 4.09445780 | 4.54936416 | 3.13017082 |
+| q_n2_L6 | 2 | 6 | 2.94685588 | 2.08089840 | 4.71992517 |
+| q_n4_L1 | 4 | 1 | 0.14147570 | 0.14147570 | 3.39484143 |
+| q_n4_L2 | 4 | 2 | 0.27642422 | 0.14294870 | 7.37082052 |
+| q_n4_L4 | 4 | 4 | 0.52303547 | 0.23863798 | 17.48450136 |
+| q_n4_L6 | 4 | 6 | 0.25432671 | 0.14447728 | 35.33881593 |
+| q_n6_L1 | 6 | 1 | 0.08561352 | 0.08561352 | 26.97735715 |
+| q_n6_L2 | 6 | 2 | 0.20334943 | 0.10964298 | 46.01670122 |
+| q_n6_L4 | 6 | 4 | 0.11412137 | 0.05215642 | 100.97659659 |
+| q_n6_L6 | 6 | 6 | 0.07880855 | 0.04230102 | 167.02653050 |
+| q_n8_L1 | 8 | 1 | 0.06353835 | 0.06353835 | 87.42910647 |
+| q_n8_L2 | 8 | 2 | 0.07113309 | 0.03512177 | 190.62790203 |
+| q_n8_L4 | 8 | 4 | 0.03064265 | 0.01667299 | 401.21211410 |
+| q_n8_L6 | 8 | 6 | 0.02407247 | 0.01527963 | 581.66710949 |
+
+### S19.10 Alternative fold map (family I6)
+
+A second 5 × 5 plot-grouped fold map (permutation seeds SEED + 100 + r), full protocol. It is not an independent cohort.
+
+| A | B | mode | delta | ci_lo | ci_hi | equiv_bound | L1_p_holm | L2_p_holm | L3_p_holm | classification |
+|---|---|---|---|---|---|---|---|---|---|---|
+| q1 | lin | add | -0.0294 | -0.0597 | 0.0055 | 0.0552 | 0.3636 | 1.0000 | 1.0000 | not supported |
+| q1 | trig | add | 0.0080 | -0.0137 | 0.0303 | 0.0264 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1 | trig_full | add | 0.0474 | 0.0176 | 0.0760 | 0.0716 | 0.0192 | 1.0000 | 0.5473 | inconclusive |
+| trig_full | lin | add | -0.0768 | -0.1252 | -0.0236 | 0.1176 | 0.0560 | 1.0000 | 0.4585 | not supported |
+| q1 | lin | replace | -0.0206 | -0.0677 | 0.0300 | 0.0608 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1 | trig | replace | -0.0000 | -0.0317 | 0.0311 | 0.0266 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| q1 | trig_full | replace | 0.0395 | 0.0093 | 0.0677 | 0.0632 | 0.0726 | 1.0000 | 0.6377 | not supported |
+| trig_full | lin | replace | -0.0602 | -0.1046 | -0.0113 | 0.0980 | 0.0780 | 1.0000 | 0.0619 | not supported |
+
+### S19.11 Classical-simulation cost
+
+Forward plus backward pass for 1,600 inputs (median wall time, peak memory), state vector (sv) and density matrix (dm), one CPU
+thread and GPU (float64). These are costs of simulating the circuits on classical hardware, not quantum-hardware run times.
+
+| kind | n | L | device | sec_median | sec_min | reps | peak_mib |
+|---|---|---|---|---|---|---|---|
+| sv | 2 | 2 | cpu | 0.0020 | 0.0019 | 20 | 585.5898 |
+| sv | 3 | 2 | cpu | 0.0044 | 0.0043 | 20 | 589.1875 |
+| sv | 4 | 2 | cpu | 0.0087 | 0.0085 | 20 | 600.6055 |
+| sv | 5 | 2 | cpu | 0.0189 | 0.0181 | 20 | 611.8750 |
+| sv | 6 | 2 | cpu | 0.0477 | 0.0440 | 20 | 657.3750 |
+| sv | 7 | 2 | cpu | 0.0905 | 0.0870 | 20 | 770.6055 |
+| sv | 8 | 2 | cpu | 0.2045 | 0.1834 | 20 | 938.9336 |
+| sv | 9 | 2 | cpu | 0.4925 | 0.4873 | 5 | 1545.7344 |
+| sv | 10 | 2 | cpu | 1.1765 | 1.1653 | 5 | 2159.2461 |
+| sv | 11 | 2 | cpu | 5.7607 | 5.7076 | 5 | 2561.1406 |
+| sv | 12 | 2 | cpu | 13.4418 | 13.1066 | 5 | 4639.4258 |
+| sv | 4 | 1 | cpu | 0.0037 | 0.0037 | 20 | 589.9375 |
+| sv | 4 | 4 | cpu | 0.0196 | 0.0189 | 20 | 616.5938 |
+| sv | 4 | 6 | cpu | 0.0299 | 0.0286 | 20 | 635.0938 |
+| dm | 2 | 2 | cpu | 0.0182 | 0.0177 | 10 | 599.1680 |
+| dm | 3 | 2 | cpu | 0.1192 | 0.1181 | 10 | 666.5039 |
+| dm | 4 | 2 | cpu | 0.6408 | 0.6335 | 10 | 985.0273 |
+| dm | 5 | 2 | cpu | 3.6889 | 3.5769 | 10 | 3090.1992 |
+| dm | 6 | 2 | cpu | 33.6273 | 32.2043 | 3 | 5627.5469 |
+| lin | 4 | 0 | cpu | 0.0002 | 0.0002 | 20 | 575.2617 |
+| trig | 4 | 0 | cpu | 0.0004 | 0.0003 | 20 | 580.1797 |
+| trig_full | 4 | 0 | cpu | 0.0184 | 0.0183 | 20 | 623.2812 |
+| mlp16 | 4 | 0 | cpu | 0.0003 | 0.0003 | 20 | 579.1328 |
+| sv | 2 | 2 | cuda | 0.0048 | 0.0048 | 20 | 17.4307 |
+| sv | 3 | 2 | cuda | 0.0082 | 0.0075 | 20 | 19.0703 |
+| sv | 4 | 2 | cuda | 0.0127 | 0.0127 | 20 | 22.8096 |
+| sv | 5 | 2 | cuda | 0.0206 | 0.0191 | 20 | 31.3340 |
+| sv | 6 | 2 | cuda | 0.0361 | 0.0360 | 20 | 52.4756 |
+| sv | 7 | 2 | cuda | 0.0831 | 0.0830 | 20 | 95.5703 |
+| sv | 8 | 2 | cuda | 0.1870 | 0.1870 | 20 | 189.1338 |
+| sv | 9 | 2 | cuda | 0.4175 | 0.4172 | 5 | 398.6348 |
+| sv | 10 | 2 | cuda | 0.9180 | 0.9178 | 5 | 889.0107 |
+| sv | 11 | 2 | cuda | 2.0141 | 2.0140 | 5 | 1845.6367 |
+| sv | 12 | 2 | cuda | 4.4159 | 4.4156 | 5 | 3967.7627 |
+| sv | 4 | 1 | cuda | 0.0051 | 0.0050 | 20 | 19.2842 |
+| sv | 4 | 4 | cuda | 0.0286 | 0.0284 | 20 | 29.8604 |
+| sv | 4 | 6 | cuda | 0.0444 | 0.0444 | 20 | 36.9111 |
+| dm | 2 | 2 | cuda | 0.0075 | 0.0074 | 10 | 23.2222 |
+| dm | 3 | 2 | cuda | 0.0134 | 0.0134 | 10 | 53.5566 |
+| dm | 4 | 2 | cuda | 0.0417 | 0.0417 | 10 | 199.5337 |
+| dm | 5 | 2 | cuda | 0.1891 | 0.1889 | 10 | 933.0889 |
+| dm | 6 | 2 | cuda | 0.8678 | 0.8676 | 3 | 4141.9565 |
+| lin | 4 | 0 | cuda | 0.0003 | 0.0003 | 20 | 0.1494 |
+| trig | 4 | 0 | cuda | 0.0005 | 0.0004 | 20 | 0.6846 |
+| trig_full | 4 | 0 | cuda | 0.0030 | 0.0029 | 20 | 34.3574 |
+| mlp16 | 4 | 0 | cuda | 0.0010 | 0.0010 | 20 | 16.7910 |
+
+Analytic resources per circuit (gates, CNOTs, depth bound; circuit executions per prediction for shot precision ε, S = 1/ε²):
+
+| circuit | n | L | encoding_gates | trainable_rotations | cnot | total | depth_upper_bound | executions_per_prediction_eps0.1 | executions_per_prediction_eps0.03 | executions_per_prediction_eps0.01 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| q1 | 4 | 2 | 8 | 12 | 8 | 28 | 13 | 100 | 1111 | 10000 |
+| q2_L1 | 4 | 1 | 4 | 4 | 4 | 12 | 6 | 100 | 1111 | 10000 |
+| q3_noreup | 4 | 2 | 4 | 12 | 8 | 24 | 13 | 100 | 1111 | 10000 |
+| q4_none | 4 | 2 | 8 | 12 | 0 | 20 | 7 | 100 | 1111 | 10000 |
+| q4_chain | 4 | 2 | 8 | 12 | 6 | 26 | 11 | 100 | 1111 | 10000 |
+| q_all | 4 | 2 | 8 | 12 | 12 | 32 | 17 | 100 | 1111 | 10000 |
+| q_L3 | 4 | 3 | 12 | 20 | 12 | 44 | 20 | 100 | 1111 | 10000 |
+| q1_L4 | 4 | 4 | 16 | 28 | 16 | 60 | 27 | 100 | 1111 | 10000 |
+| q_L6 | 4 | 6 | 24 | 44 | 24 | 92 | 41 | 100 | 1111 | 10000 |
+| q_n2 | 2 | 2 | 4 | 6 | 2 | 12 | 7 | 100 | 1111 | 10000 |
+| q1_n6 | 6 | 2 | 12 | 18 | 12 | 42 | 17 | 100 | 1111 | 10000 |
+| q_n8 | 8 | 2 | 16 | 24 | 16 | 56 | 21 | 100 | 1111 | 10000 |
+
+### S19.12 Deviations (Stages H and I)
+
+| ID | Deviation |
+|---|---|
+| H-D1 | Exact reproduction of Stage B (|Δ| < 1e-9) failed on the analysis machine; replaced by the report in S19.1; L1/L3 of F1 use the stored Stage B per-leaf values. |
+| H-D2 | The Stage H runner was edited while the Stage H full run was in progress (an optional extended or reduced penalty grid for Stage I heads, two extra diagnostic fields). The code path of every Stage H head is unchanged. |
+| H-D3 | GPU execution (float64) for density-matrix fits and q_n8. GPU and CPU agree to 2e-7 (q1) and 6.5e-8 (noisy q1), the order of CPU-to-CPU platform differences. On the GPU, single-qubit gates are applied in an elementwise form (agreement 1e-15). Each task records its device. |
+| I-A1 | trig_full / trig_pair selected λ at the top of the Stage B grid in the first smoke task; extended-grid sensitivity heads (Stage B grid plus 1,000, 3,000, 10,000) added; primary analysis unchanged. |
+| I-A2 | New Stage I circuits use a fused simulator (agreement 4.3e-14, values and gradients); q_n8 selects λ from {10, 30, 100} (compute budget). |
+
+## S20. Tables and figures moved from the main text
+
+**Covariate contrasts of Experiment I** (Table 5 of the earlier version). Grouped cross-validation, 460 leaves, 81 plots;
+difference in held-out log-likelihood per leaf; plot-cluster bootstrap with 20,000 resamples; Holm over the 13 contrasts.
+
+| Contrast | Delta (nats/leaf) | 95% CI lo | 95% CI hi | Holm p, plot bootstrap | Holm p, corrected t | code |
+|---|---|---|---|---|---|---|
+| Design over calendar | 0.035 | -0.016 | 0.076 | 1.000 | 1.000 | 1 D-cal |
+| Layout over calendar | 0.003 | -0.020 | 0.020 | 1.000 | 1.000 | 2 X-cal |
+| Color over calendar | 0.147 | 0.074 | 0.217 | 0.003 | 0.124 | 3 R-cal |
+| Color over design | 0.108 | 0.039 | 0.177 | 0.030 | 0.303 | 4 DR-D |
+| Embedding instead of color | -0.089 | -0.144 | -0.032 | 0.025 | 0.226 | 5 E-R |
+| Lesion area over calendar | 0.150 | 0.010 | 0.241 | 0.307 | 0.124 | 6 P-cal |
+| Color over lesion area | 0.112 | 0.043 | 0.181 | 0.025 | 0.226 | 7 RP-P |
+| Layout over design and color | -0.004 | -0.021 | 0.013 | 1.000 | 1.000 | 8 DXR-DR |
+| Embedding over design, layout, and color | -0.008 | -0.052 | 0.032 | 1.000 | 1.000 | 9 DXRE-DXR |
+| Separate instead of shared penalty, design and color | -0.010 | -0.021 | -0.001 | 0.226 | 1.000 | 10 DR decoupled-coupled |
+| Separate instead of shared penalty, calendar | 0.002 | -0.013 | 0.017 | 1.000 | 1.000 | 11 cal decoupled-coupled |
+| Smooth instead of constant baseline, design and color | 0.012 | -0.008 | 0.031 | 1.000 | 1.000 | 12 DR B1-A1 |
+| Smooth instead of constant baseline, calendar | 0.026 | -0.013 | 0.064 | 1.000 | 1.000 | 13 cal B1-A1 |
+
+**Fig. S1. One leaf before its first counted lesion object** (Fig. 1 of the earlier version). (a) Aligned images and segmentation
+masks; the circle marks the largest lesion-class patch in the last image before the event. (b) Size of the largest connected
+lesion-class patch in each image. The dashed line shows the size filter, and the shaded band is the interval that contains the
+event. (c) Close-ups of the circled patch. For 31 May, the later of two images is shown. The 1 June image, in which the object
+was counted, was not part of the downloaded data. Images from J. Anderegg, ETH Zurich (2025), doi:10.3929/ethz-b-000739194,
+CC BY 4.0.
+
+![Fig. S1. One leaf before its first counted lesion object.](ieee_latex/figures/fig_leaf_sequence.pdf){width=95%}
+
+**Forward forecasting** (Table 8 of the earlier version): see S5a, which holds every value of that table.
+
+**Reliability plots.**
+
+Reliability of the predicted 3-day risk in 10 equal-count bins: (a) within a season; (b) trained on 2023 and tested on 2024;
+(c) trained on 2024 and tested on 2023. The dashed line marks perfect calibration. (Fig. 4 of the earlier version; moved to the
+supplement to make room for Experiment V. Transfer numbers are in the table "Transfer Between Seasons" of the article.)
+
+![Reliability of the predicted 3-day risk.](ieee_latex/figures/fig_reliability_3day.pdf){width=95%}
+
+## S21. Stage J: positive controls, statistical operating characteristics, mechanism and resources (**post hoc**)
+
+Plan and pre-registered rules: doc 39 (written before any Stage J code ran; addendum A1: replicates 6 -> 10 after a timing
+pilot). Execution log, decisions and deviations: doc 40. Simulation only; no quantum hardware.
+
+### S21.1 Synthetic survival generator
+h(u | x) = h0(u) exp{f(x)}, H0(u) = ((u - 135)/20)^3 on calendar days 140-190; x ~ N(0, (1 - rho) I + rho 11'), p = 4;
+delayed entry e ~ U(140, 165); event drawn given survival to e; daily inspections for at most 20 days; random or
+covariate-dependent dropout calibrated to a target censoring fraction; f rescaled to SD = SNR. Mechanisms: linear, additive
+nonlinear, sparse / dense pairwise, sparse / dense higher order, circuit teacher (a random baseline circuit). Base: N = 460,
+SNR 0.75, 30% censoring, rho = 0; one factor varied at a time (N 150 / 1,000; SNR 0.3 / 1.5; censoring 5% / 60%;
+covariate-dependent censoring; rho = 0.6) for linear, sparse pairwise and teacher. 10 replicates, 2,000 test leaves.
+Uniform tuning for every head: lambda in {1, 3, ..., 3000} by inner 3-fold CV, 3 outer seeds; trees by the same CV over their
+grids. Reported: regret = oracle minus model held-out log-likelihood per leaf (lower is better).
+
+Mean regret by cell and head:
+
+| cell | fx_rff200 | gbm | lin | mlp16 | q1 | q4_none | q_tf | rf | trig | trig_full | trig_pair | trig_rp24 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| additive__base | 0.0734 | 0.0747 | 0.1207 | 0.0869 | 0.1149 | 0.0460 | 0.1132 | 0.0833 | 0.0520 | 0.0981 | 0.0837 | 0.1517 |
+| high_dense__base | 0.1256 | 0.1482 | 0.1378 | 0.1476 | 0.1462 | 0.1457 | 0.1585 | 0.1389 | 0.1456 | 0.1464 | 0.1462 | 0.1460 |
+| high_sparse__base | 0.1146 | 0.1440 | 0.1375 | 0.1339 | 0.1593 | 0.1471 | 0.1248 | 0.1360 | 0.1465 | 0.1433 | 0.1444 | 0.1456 |
+| linear__N1000 |  |  | 0.0036 |  | 0.0255 |  |  |  | 0.0179 | 0.0452 |  | 0.0649 |
+| linear__N150 |  |  | 0.0314 |  | 0.1735 |  |  |  | 0.1164 | 0.1609 |  | 0.1803 |
+| linear__base | 0.0872 | 0.0566 | 0.0079 | 0.0239 | 0.0790 | 0.0409 | 0.0888 | 0.0677 | 0.0471 | 0.0993 | 0.0776 | 0.1434 |
+| linear__cens05 |  |  | 0.0074 |  | 0.0764 |  |  |  | 0.0366 | 0.0944 |  | 0.1709 |
+| linear__cens60 |  |  | 0.0129 |  | 0.0826 |  |  |  | 0.0611 | 0.1049 |  | 0.1215 |
+| linear__censcov |  |  | 0.0138 |  | 0.0956 |  |  |  | 0.0554 | 0.1077 |  | 0.1426 |
+| linear__rho06 |  |  | 0.0108 |  | 0.1043 |  |  |  | 0.0668 | 0.0873 |  | 0.1280 |
+| linear__snr03 |  |  | 0.0104 |  | 0.0377 |  |  |  | 0.0313 | 0.0409 |  | 0.0411 |
+| linear__snr15 |  |  | 0.0130 |  | 0.0832 |  |  |  | 0.0703 | 0.0800 |  | 0.3119 |
+| pair_dense__base | 0.0984 | 0.1374 | 0.1533 | 0.0941 | 0.1587 | 0.1619 | 0.1505 | 0.1233 | 0.1666 | 0.1362 | 0.1462 | 0.1599 |
+| pair_sparse__N1000 |  |  | 0.1642 |  | 0.0522 |  |  |  | 0.1748 | 0.0883 |  | 0.1600 |
+| pair_sparse__N150 |  |  | 0.2172 |  | 0.2060 |  |  |  | 0.1916 | 0.2089 |  | 0.1973 |
+| pair_sparse__base | 0.1009 | 0.1349 | 0.1695 | 0.1097 | 0.1440 | 0.1793 | 0.1233 | 0.1291 | 0.1776 | 0.1597 | 0.1658 | 0.1806 |
+| pair_sparse__cens05 |  |  | 0.2151 |  | 0.2126 |  |  |  | 0.2220 | 0.1927 |  | 0.2203 |
+| pair_sparse__cens60 |  |  | 0.1209 |  | 0.1199 |  |  |  | 0.1161 | 0.1146 |  | 0.1159 |
+| pair_sparse__censcov |  |  | 0.1686 |  | 0.1727 |  |  |  | 0.1746 | 0.1619 |  | 0.1720 |
+| pair_sparse__rho06 |  |  | 0.1605 |  | 0.1381 |  |  |  | 0.1407 | 0.1521 |  | 0.1538 |
+| pair_sparse__snr03 |  |  | 0.0506 |  | 0.0468 |  |  |  | 0.0495 | 0.0486 |  | 0.0464 |
+| pair_sparse__snr15 |  |  | 0.4320 |  | 0.1696 |  |  |  | 0.4467 | 0.1896 |  | 0.4263 |
+| teacher__N1000 |  |  | 0.1616 |  | 0.0485 |  |  |  | 0.1134 | 0.1082 |  | 0.1371 |
+| teacher__N150 |  |  | 0.1817 |  | 0.1865 |  |  |  | 0.1753 | 0.1843 |  | 0.1921 |
+| teacher__base | 0.1473 | 0.1350 | 0.1645 | 0.1409 | 0.0751 | 0.1205 | 0.1065 | 0.1286 | 0.1335 | 0.1301 | 0.1233 | 0.1605 |
+| teacher__cens05 |  |  | 0.1939 |  | 0.0888 |  |  |  | 0.1480 | 0.1662 |  | 0.1828 |
+| teacher__cens60 |  |  | 0.1145 |  | 0.0858 |  |  |  | 0.0894 | 0.0987 |  | 0.1183 |
+| teacher__censcov |  |  | 0.1675 |  | 0.0895 |  |  |  | 0.1278 | 0.1338 |  | 0.1496 |
+| teacher__rho06 |  |  | 0.1436 |  | 0.1098 |  |  |  | 0.1129 | 0.1165 |  | 0.1521 |
+| teacher__snr03 |  |  | 0.0333 |  | 0.0388 |  |  |  | 0.0341 | 0.0355 |  | 0.0387 |
+| teacher__snr15 |  |  | 0.4596 |  | 0.1548 |  |  |  | 0.3433 | 0.3108 |  | 0.3780 |
+
+Per-cell detail (mean, 95% t half-width, C-index, oracle C-index, lambda at the grid top, generalisation gap):
+
+| cell | mech | head | regret_mean | regret_sd | n | cindex | cindex_oracle | lam_top | cens_frac | sec | regret_ci_half | generalisation_gap |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| additive__base | additive | fx_rff200 | 0.0734 | 0.0141 | 10 | 0.6108 | 0.6325 | 0 | 0.2568 | 11.6769 | 0.0101 | 0.0852 |
+| additive__base | additive | gbm | 0.0747 | 0.0139 | 10 | 0.6154 | 0.6325 | 0 | 0.2568 | 18.5948 | 0.0099 | 0.1509 |
+| additive__base | additive | lin | 0.1207 | 0.0106 | 10 | 0.5903 | 0.6325 | 1 | 0.2568 | 75.9925 | 0.0076 | 0.0205 |
+| additive__base | additive | mlp16 | 0.0869 | 0.0158 | 10 | 0.6012 | 0.6325 | 0 | 0.2568 | 47.4732 | 0.0113 | 0.0551 |
+| additive__base | additive | q1 | 0.1149 | 0.0318 | 10 | 0.5875 | 0.6325 | 0 | 0.2568 | 199.2085 | 0.0227 | 0.0900 |
+| additive__base | additive | q4_none | 0.0460 | 0.0092 | 10 | 0.6199 | 0.6325 | 0 | 0.2568 | 214.0698 | 0.0066 | 0.0589 |
+| additive__base | additive | q_tf | 0.1132 | 0.0338 | 10 | 0.5946 | 0.6325 | 0 | 0.2568 | 253.7387 | 0.0242 | 0.0704 |
+| additive__base | additive | rf | 0.0833 | 0.0100 | 10 | 0.6130 | 0.6325 | 0 | 0.2568 | 99.0909 | 0.0071 | 0.1783 |
+| additive__base | additive | trig | 0.0520 | 0.0103 | 10 | 0.6177 | 0.6325 | 0 | 0.2568 | 27.5505 | 0.0074 | 0.0589 |
+| additive__base | additive | trig_full | 0.0981 | 0.0192 | 10 | 0.6021 | 0.6325 | 0 | 0.2568 | 460.0201 | 0.0138 | 0.0890 |
+| additive__base | additive | trig_pair | 0.0837 | 0.0231 | 10 | 0.6101 | 0.6325 | 0 | 0.2568 | 259.2115 | 0.0165 | 0.0793 |
+| additive__base | additive | trig_rp24 | 0.1517 | 0.0225 | 10 | 0.5658 | 0.6325 | 0 | 0.2568 | 59.4784 | 0.0161 | 0.0557 |
+| high_dense__base | high_dense | fx_rff200 | 0.1256 | 0.0143 | 10 | 0.5408 | 0.5966 | 0 | 0.2692 | 8.3293 | 0.0102 | 0.0661 |
+| high_dense__base | high_dense | gbm | 0.1482 | 0.0200 | 10 | 0.4962 | 0.5966 | 0 | 0.2692 | 13.3694 | 0.0143 | 0.0845 |
+| high_dense__base | high_dense | lin | 0.1378 | 0.0187 | 10 | 0.4963 | 0.5966 | 0 | 0.2692 | 59.6721 | 0.0134 | 0.0369 |
+| high_dense__base | high_dense | mlp16 | 0.1476 | 0.0203 | 10 | 0.5002 | 0.5966 | 1 | 0.2692 | 26.7522 | 0.0145 | 0.0520 |
+| high_dense__base | high_dense | q1 | 0.1462 | 0.0185 | 10 | 0.5018 | 0.5966 | 2 | 0.2692 | 161.2252 | 0.0132 | 0.0417 |
+| high_dense__base | high_dense | q4_none | 0.1457 | 0.0161 | 10 | 0.4972 | 0.5966 | 4 | 0.2692 | 178.5322 | 0.0115 | 0.0344 |
+| high_dense__base | high_dense | q_tf | 0.1585 | 0.0294 | 10 | 0.5030 | 0.5966 | 3 | 0.2692 | 239.0846 | 0.0210 | 0.0800 |
+| high_dense__base | high_dense | rf | 0.1389 | 0.0157 | 10 | 0.4978 | 0.5966 | 0 | 0.2692 | 75.1233 | 0.0112 | 0.1129 |
+| high_dense__base | high_dense | trig | 0.1456 | 0.0156 | 10 | 0.4964 | 0.5966 | 5 | 0.2692 | 21.3393 | 0.0111 | 0.0330 |
+| high_dense__base | high_dense | trig_full | 0.1464 | 0.0159 | 10 | 0.5012 | 0.5966 | 10 | 0.2692 | 457.1855 | 0.0114 | 0.0476 |
+| high_dense__base | high_dense | trig_pair | 0.1462 | 0.0158 | 10 | 0.4972 | 0.5966 | 8 | 0.2692 | 265.2078 | 0.0113 | 0.0399 |
+| high_dense__base | high_dense | trig_rp24 | 0.1460 | 0.0162 | 10 | 0.4944 | 0.5966 | 1 | 0.2692 | 56.1374 | 0.0116 | 0.0427 |
+| high_sparse__base | high_sparse | fx_rff200 | 0.1146 | 0.0155 | 10 | 0.5458 | 0.5963 | 1 | 0.2621 | 8.3376 | 0.0111 | 0.0773 |
+| high_sparse__base | high_sparse | gbm | 0.1440 | 0.0147 | 10 | 0.5015 | 0.5963 | 0 | 0.2621 | 11.9529 | 0.0105 | 0.0712 |
+| high_sparse__base | high_sparse | lin | 0.1375 | 0.0132 | 10 | 0.4978 | 0.5963 | 0 | 0.2621 | 59.5530 | 0.0094 | 0.0189 |
+| high_sparse__base | high_sparse | mlp16 | 0.1339 | 0.0225 | 10 | 0.5176 | 0.5963 | 0 | 0.2621 | 30.7211 | 0.0161 | 0.0446 |
+| high_sparse__base | high_sparse | q1 | 0.1593 | 0.0271 | 10 | 0.5059 | 0.5963 | 1 | 0.2621 | 149.4004 | 0.0194 | 0.0698 |
+| high_sparse__base | high_sparse | q4_none | 0.1471 | 0.0098 | 10 | 0.4978 | 0.5963 | 3 | 0.2621 | 171.1023 | 0.0070 | 0.0324 |
+| high_sparse__base | high_sparse | q_tf | 0.1248 | 0.0404 | 10 | 0.5297 | 0.5963 | 0 | 0.2621 | 232.9436 | 0.0289 | 0.0747 |
+| high_sparse__base | high_sparse | rf | 0.1360 | 0.0098 | 10 | 0.5089 | 0.5963 | 0 | 0.2621 | 77.2511 | 0.0070 | 0.1236 |
+| high_sparse__base | high_sparse | trig | 0.1465 | 0.0107 | 10 | 0.4994 | 0.5963 | 3 | 0.2621 | 26.0687 | 0.0076 | 0.0323 |
+| high_sparse__base | high_sparse | trig_full | 0.1433 | 0.0123 | 10 | 0.5064 | 0.5963 | 6 | 0.2621 | 430.6385 | 0.0088 | 0.0388 |
+| high_sparse__base | high_sparse | trig_pair | 0.1444 | 0.0106 | 10 | 0.5012 | 0.5963 | 4 | 0.2621 | 251.9359 | 0.0076 | 0.0288 |
+| high_sparse__base | high_sparse | trig_rp24 | 0.1456 | 0.0117 | 10 | 0.5035 | 0.5963 | 4 | 0.2621 | 54.8196 | 0.0083 | 0.0200 |
+| linear__N1000 | linear | lin | 0.0036 | 0.0033 | 10 | 0.6367 | 0.6375 | 0 | 0.2581 | 85.1912 | 0.0024 | 0.0076 |
+| linear__N1000 | linear | q1 | 0.0255 | 0.0112 | 10 | 0.6293 | 0.6375 | 0 | 0.2581 | 481.0769 | 0.0080 | 0.0273 |
+| linear__N1000 | linear | trig | 0.0179 | 0.0060 | 10 | 0.6321 | 0.6375 | 0 | 0.2581 | 56.3723 | 0.0043 | 0.0295 |
+| linear__N1000 | linear | trig_full | 0.0452 | 0.0271 | 10 | 0.6275 | 0.6375 | 0 | 0.2581 | 1247.1682 | 0.0194 | 0.0269 |
+| linear__N1000 | linear | trig_rp24 | 0.0649 | 0.0503 | 10 | 0.6153 | 0.6375 | 0 | 0.2581 | 90.2871 | 0.0360 | 0.0252 |
+| linear__N150 | linear | lin | 0.0314 | 0.0163 | 10 | 0.6342 | 0.6366 | 3 | 0.2602 | 51.8755 | 0.0117 | 0.0518 |
+| linear__N150 | linear | q1 | 0.1735 | 0.0400 | 10 | 0.5477 | 0.6366 | 0 | 0.2602 | 132.4852 | 0.0286 | 0.0813 |
+| linear__N150 | linear | trig | 0.1164 | 0.0330 | 10 | 0.6016 | 0.6366 | 1 | 0.2602 | 19.7943 | 0.0236 | 0.1092 |
+| linear__N150 | linear | trig_full | 0.1609 | 0.0360 | 10 | 0.5695 | 0.6366 | 3 | 0.2602 | 189.8734 | 0.0257 | 0.1021 |
+| linear__N150 | linear | trig_rp24 | 0.1803 | 0.0247 | 10 | 0.5419 | 0.6366 | 0 | 0.2602 | 34.5324 | 0.0176 | 0.0565 |
+| linear__base | linear | fx_rff200 | 0.0872 | 0.0181 | 10 | 0.6128 | 0.6392 | 0 | 0.2676 | 10.8740 | 0.0129 | 0.1026 |
+| linear__base | linear | gbm | 0.0566 | 0.0102 | 10 | 0.6266 | 0.6392 | 0 | 0.2676 | 18.8865 | 0.0073 | 0.1679 |
+| linear__base | linear | lin | 0.0079 | 0.0054 | 10 | 0.6385 | 0.6392 | 1 | 0.2676 | 74.8999 | 0.0039 | 0.0146 |
+| linear__base | linear | mlp16 | 0.0239 | 0.0083 | 10 | 0.6329 | 0.6392 | 0 | 0.2676 | 43.6508 | 0.0059 | 0.0330 |
+| linear__base | linear | q1 | 0.0790 | 0.0352 | 10 | 0.6143 | 0.6392 | 0 | 0.2676 | 221.2012 | 0.0252 | 0.0637 |
+| linear__base | linear | q4_none | 0.0409 | 0.0138 | 10 | 0.6297 | 0.6392 | 0 | 0.2676 | 250.3794 | 0.0099 | 0.0455 |
+| linear__base | linear | q_tf | 0.0888 | 0.0416 | 10 | 0.6095 | 0.6392 | 0 | 0.2676 | 264.9221 | 0.0298 | 0.0813 |
+| linear__base | linear | rf | 0.0677 | 0.0129 | 10 | 0.6256 | 0.6392 | 0 | 0.2676 | 104.1119 | 0.0092 | 0.2532 |
+| linear__base | linear | trig | 0.0471 | 0.0176 | 10 | 0.6276 | 0.6392 | 0 | 0.2676 | 38.1393 | 0.0126 | 0.0475 |
+| linear__base | linear | trig_full | 0.0993 | 0.0429 | 10 | 0.6104 | 0.6392 | 1 | 0.2676 | 549.4956 | 0.0307 | 0.0697 |
+| linear__base | linear | trig_pair | 0.0776 | 0.0268 | 10 | 0.6204 | 0.6392 | 0 | 0.2676 | 346.1154 | 0.0192 | 0.0578 |
+| linear__base | linear | trig_rp24 | 0.1434 | 0.0607 | 10 | 0.5732 | 0.6392 | 0 | 0.2676 | 53.9635 | 0.0434 | 0.0539 |
+| linear__cens05 | linear | lin | 0.0074 | 0.0040 | 10 | 0.6333 | 0.6340 | 0 | 0.0549 | 52.2965 | 0.0029 | 0.0139 |
+| linear__cens05 | linear | q1 | 0.0764 | 0.0628 | 10 | 0.6106 | 0.6340 | 0 | 0.0549 | 272.1895 | 0.0449 | 0.0503 |
+| linear__cens05 | linear | trig | 0.0366 | 0.0101 | 10 | 0.6275 | 0.6340 | 0 | 0.0549 | 26.2232 | 0.0072 | 0.0477 |
+| linear__cens05 | linear | trig_full | 0.0944 | 0.0277 | 10 | 0.6136 | 0.6340 | 0 | 0.0549 | 125.4166 | 0.0198 | 0.0410 |
+| linear__cens05 | linear | trig_rp24 | 0.1709 | 0.0583 | 10 | 0.5735 | 0.6340 | 0 | 0.0549 | 65.4202 | 0.0417 | 0.0557 |
+| linear__cens60 | linear | lin | 0.0129 | 0.0042 | 10 | 0.6496 | 0.6532 | 3 | 0.5141 | 53.2944 | 0.0030 | 0.0215 |
+| linear__cens60 | linear | q1 | 0.0826 | 0.0364 | 10 | 0.5924 | 0.6532 | 1 | 0.5141 | 161.3824 | 0.0260 | 0.0594 |
+| linear__cens60 | linear | trig | 0.0611 | 0.0171 | 10 | 0.6207 | 0.6532 | 0 | 0.5141 | 17.8953 | 0.0122 | 0.0623 |
+| linear__cens60 | linear | trig_full | 0.1049 | 0.0375 | 10 | 0.5937 | 0.6532 | 1 | 0.5141 | 65.4913 | 0.0268 | 0.1354 |
+| linear__cens60 | linear | trig_rp24 | 0.1215 | 0.0225 | 10 | 0.5601 | 0.6532 | 0 | 0.5141 | 33.9265 | 0.0161 | 0.0616 |
+| linear__censcov | linear | lin | 0.0138 | 0.0093 | 10 | 0.6215 | 0.6239 | 0 | 0.2507 | 55.8445 | 0.0066 | 0.0250 |
+| linear__censcov | linear | q1 | 0.0956 | 0.0473 | 10 | 0.5907 | 0.6239 | 0 | 0.2507 | 213.6218 | 0.0339 | 0.0451 |
+| linear__censcov | linear | trig | 0.0554 | 0.0142 | 10 | 0.6109 | 0.6239 | 0 | 0.2507 | 24.9859 | 0.0101 | 0.0749 |
+| linear__censcov | linear | trig_full | 0.1077 | 0.0294 | 10 | 0.5907 | 0.6239 | 1 | 0.2507 | 96.7957 | 0.0211 | 0.0589 |
+| linear__censcov | linear | trig_rp24 | 0.1426 | 0.0342 | 10 | 0.5606 | 0.6239 | 0 | 0.2507 | 45.0923 | 0.0245 | 0.0606 |
+| linear__rho06 | linear | lin | 0.0108 | 0.0078 | 10 | 0.6348 | 0.6370 | 0 | 0.2618 | 53.7704 | 0.0056 | 0.0188 |
+| linear__rho06 | linear | q1 | 0.1043 | 0.0347 | 10 | 0.6047 | 0.6370 | 0 | 0.2618 | 178.8467 | 0.0248 | 0.0747 |
+| linear__rho06 | linear | trig | 0.0668 | 0.0227 | 10 | 0.6218 | 0.6370 | 0 | 0.2618 | 23.7874 | 0.0162 | 0.0799 |
+| linear__rho06 | linear | trig_full | 0.0873 | 0.0284 | 10 | 0.6165 | 0.6370 | 0 | 0.2618 | 87.9590 | 0.0203 | 0.0727 |
+| linear__rho06 | linear | trig_rp24 | 0.1280 | 0.0389 | 10 | 0.5967 | 0.6370 | 0 | 0.2618 | 42.7216 | 0.0278 | 0.0682 |
+| linear__snr03 | linear | lin | 0.0104 | 0.0066 | 10 | 0.5631 | 0.5658 | 1 | 0.2604 | 45.7663 | 0.0047 | 0.0188 |
+| linear__snr03 | linear | q1 | 0.0377 | 0.0121 | 10 | 0.5246 | 0.5658 | 1 | 0.2604 | 188.0946 | 0.0086 | 0.0268 |
+| linear__snr03 | linear | trig | 0.0313 | 0.0087 | 10 | 0.5414 | 0.5658 | 0 | 0.2604 | 17.9920 | 0.0062 | 0.0378 |
+| linear__snr03 | linear | trig_full | 0.0409 | 0.0115 | 10 | 0.5309 | 0.5658 | 5 | 0.2604 | 97.4961 | 0.0082 | 0.0564 |
+| linear__snr03 | linear | trig_rp24 | 0.0411 | 0.0074 | 10 | 0.5158 | 0.5658 | 1 | 0.2604 | 47.5499 | 0.0053 | 0.0313 |
+| linear__snr15 | linear | lin | 0.0130 | 0.0084 | 10 | 0.7162 | 0.7169 | 2 | 0.2757 | 47.3596 | 0.0060 | 0.0200 |
+| linear__snr15 | linear | q1 | 0.0832 | 0.0875 | 10 | 0.7027 | 0.7169 | 0 | 0.2757 | 275.7023 | 0.0626 | 0.0390 |
+| linear__snr15 | linear | trig | 0.0703 | 0.0591 | 10 | 0.7083 | 0.7169 | 0 | 0.2757 | 27.5533 | 0.0422 | 0.0792 |
+| linear__snr15 | linear | trig_full | 0.0800 | 0.0344 | 10 | 0.7091 | 0.7169 | 0 | 0.2757 | 131.0196 | 0.0246 | 0.0551 |
+| linear__snr15 | linear | trig_rp24 | 0.3119 | 0.1360 | 10 | 0.6502 | 0.7169 | 0 | 0.2757 | 59.1798 | 0.0973 | 0.0465 |
+| pair_dense__base | pair_dense | fx_rff200 | 0.0984 | 0.0313 | 10 | 0.5889 | 0.6166 | 0 | 0.2639 | 9.9012 | 0.0224 | 0.0972 |
+| pair_dense__base | pair_dense | gbm | 0.1374 | 0.0143 | 10 | 0.5505 | 0.6166 | 0 | 0.2639 | 16.0348 | 0.0102 | 0.1433 |
+| pair_dense__base | pair_dense | lin | 0.1533 | 0.0090 | 10 | 0.5047 | 0.6166 | 0 | 0.2639 | 68.4204 | 0.0064 | 0.0225 |
+| pair_dense__base | pair_dense | mlp16 | 0.0941 | 0.0415 | 10 | 0.5844 | 0.6166 | 0 | 0.2639 | 36.7634 | 0.0297 | 0.1107 |
+| pair_dense__base | pair_dense | q1 | 0.1587 | 0.0406 | 10 | 0.5284 | 0.6166 | 1 | 0.2639 | 172.8654 | 0.0291 | 0.0677 |
+| pair_dense__base | pair_dense | q4_none | 0.1619 | 0.0111 | 10 | 0.5051 | 0.6166 | 3 | 0.2639 | 178.7223 | 0.0079 | 0.0260 |
+| pair_dense__base | pair_dense | q_tf | 0.1505 | 0.0364 | 10 | 0.5326 | 0.6166 | 1 | 0.2639 | 233.7288 | 0.0260 | 0.0657 |
+| pair_dense__base | pair_dense | rf | 0.1233 | 0.0140 | 10 | 0.5698 | 0.6166 | 0 | 0.2639 | 90.4912 | 0.0100 | 0.2610 |
+| pair_dense__base | pair_dense | trig | 0.1666 | 0.0179 | 10 | 0.5052 | 0.6166 | 3 | 0.2639 | 24.5578 | 0.0128 | 0.0420 |
+| pair_dense__base | pair_dense | trig_full | 0.1362 | 0.0317 | 10 | 0.5540 | 0.6166 | 4 | 0.2639 | 512.8695 | 0.0227 | 0.0512 |
+| pair_dense__base | pair_dense | trig_pair | 0.1462 | 0.0202 | 10 | 0.5515 | 0.6166 | 1 | 0.2639 | 263.8657 | 0.0144 | 0.0898 |
+| pair_dense__base | pair_dense | trig_rp24 | 0.1599 | 0.0153 | 10 | 0.5154 | 0.6166 | 2 | 0.2639 | 54.2019 | 0.0110 | 0.0365 |
+| pair_sparse__N1000 | pair_sparse | lin | 0.1642 | 0.0153 | 10 | 0.5052 | 0.6302 | 0 | 0.2668 | 80.5017 | 0.0109 | 0.0040 |
+| pair_sparse__N1000 | pair_sparse | q1 | 0.0522 | 0.0481 | 10 | 0.6098 | 0.6302 | 0 | 0.2668 | 380.1283 | 0.0344 | 0.0248 |
+| pair_sparse__N1000 | pair_sparse | trig | 0.1748 | 0.0179 | 10 | 0.4969 | 0.6302 | 4 | 0.2668 | 39.5856 | 0.0128 | 0.0114 |
+| pair_sparse__N1000 | pair_sparse | trig_full | 0.0883 | 0.0402 | 10 | 0.6077 | 0.6302 | 0 | 0.2668 | 1127.4615 | 0.0287 | 0.0390 |
+| pair_sparse__N1000 | pair_sparse | trig_rp24 | 0.1600 | 0.0258 | 10 | 0.5393 | 0.6302 | 0 | 0.2668 | 77.8226 | 0.0185 | 0.0355 |
+| pair_sparse__N150 | pair_sparse | lin | 0.2172 | 0.0311 | 10 | 0.5002 | 0.6229 | 1 | 0.2663 | 53.3642 | 0.0222 | 0.1076 |
+| pair_sparse__N150 | pair_sparse | q1 | 0.2060 | 0.0507 | 10 | 0.5013 | 0.6229 | 3 | 0.2663 | 125.8608 | 0.0363 | 0.1041 |
+| pair_sparse__N150 | pair_sparse | trig | 0.1916 | 0.0240 | 10 | 0.5044 | 0.6229 | 6 | 0.2663 | 18.3279 | 0.0172 | 0.0670 |
+| pair_sparse__N150 | pair_sparse | trig_full | 0.2089 | 0.0398 | 10 | 0.5067 | 0.6229 | 7 | 0.2663 | 57.6137 | 0.0285 | 0.1287 |
+| pair_sparse__N150 | pair_sparse | trig_rp24 | 0.1973 | 0.0433 | 10 | 0.5075 | 0.6229 | 3 | 0.2663 | 29.4437 | 0.0310 | 0.0860 |
+| pair_sparse__base | pair_sparse | fx_rff200 | 0.1009 | 0.0145 | 10 | 0.5855 | 0.6209 | 0 | 0.2602 | 10.1338 | 0.0104 | 0.0926 |
+| pair_sparse__base | pair_sparse | gbm | 0.1349 | 0.0157 | 10 | 0.5565 | 0.6209 | 0 | 0.2602 | 16.0623 | 0.0112 | 0.1750 |
+| pair_sparse__base | pair_sparse | lin | 0.1695 | 0.0082 | 10 | 0.4974 | 0.6209 | 0 | 0.2602 | 72.4530 | 0.0059 | 0.0124 |
+| pair_sparse__base | pair_sparse | mlp16 | 0.1097 | 0.0422 | 10 | 0.5838 | 0.6209 | 0 | 0.2602 | 34.7020 | 0.0302 | 0.1003 |
+| pair_sparse__base | pair_sparse | q1 | 0.1440 | 0.0616 | 10 | 0.5457 | 0.6209 | 0 | 0.2602 | 165.6720 | 0.0441 | 0.0415 |
+| pair_sparse__base | pair_sparse | q4_none | 0.1793 | 0.0129 | 10 | 0.4977 | 0.6209 | 5 | 0.2602 | 178.3885 | 0.0092 | 0.0171 |
+| pair_sparse__base | pair_sparse | q_tf | 0.1233 | 0.0503 | 10 | 0.5682 | 0.6209 | 0 | 0.2602 | 241.1662 | 0.0360 | 0.0452 |
+| pair_sparse__base | pair_sparse | rf | 0.1291 | 0.0071 | 10 | 0.5672 | 0.6209 | 0 | 0.2602 | 98.9534 | 0.0051 | 0.2480 |
+| pair_sparse__base | pair_sparse | trig | 0.1776 | 0.0102 | 10 | 0.4989 | 0.6209 | 7 | 0.2602 | 27.9868 | 0.0073 | 0.0082 |
+| pair_sparse__base | pair_sparse | trig_full | 0.1597 | 0.0358 | 10 | 0.5397 | 0.6209 | 2 | 0.2602 | 477.5590 | 0.0256 | 0.0578 |
+| pair_sparse__base | pair_sparse | trig_pair | 0.1658 | 0.0291 | 10 | 0.5427 | 0.6209 | 1 | 0.2602 | 244.6884 | 0.0209 | 0.0743 |
+| pair_sparse__base | pair_sparse | trig_rp24 | 0.1806 | 0.0168 | 10 | 0.5136 | 0.6209 | 0 | 0.2602 | 49.6824 | 0.0120 | 0.0447 |
+| pair_sparse__cens05 | pair_sparse | lin | 0.2151 | 0.0241 | 10 | 0.4988 | 0.6226 | 1 | 0.0502 | 52.9164 | 0.0173 | 0.0480 |
+| pair_sparse__cens05 | pair_sparse | q1 | 0.2126 | 0.0197 | 10 | 0.5330 | 0.6226 | 1 | 0.0502 | 209.7442 | 0.0141 | 0.0904 |
+| pair_sparse__cens05 | pair_sparse | trig | 0.2220 | 0.0123 | 10 | 0.5065 | 0.6226 | 4 | 0.0502 | 24.3931 | 0.0088 | 0.0512 |
+| pair_sparse__cens05 | pair_sparse | trig_full | 0.1927 | 0.0433 | 10 | 0.5502 | 0.6226 | 5 | 0.0502 | 113.8968 | 0.0310 | 0.0797 |
+| pair_sparse__cens05 | pair_sparse | trig_rp24 | 0.2203 | 0.0170 | 10 | 0.5142 | 0.6226 | 0 | 0.0502 | 49.8080 | 0.0122 | 0.0644 |
+| pair_sparse__cens60 | pair_sparse | lin | 0.1209 | 0.0180 | 10 | 0.4905 | 0.6352 | 0 | 0.5132 | 48.7116 | 0.0129 | 0.0278 |
+| pair_sparse__cens60 | pair_sparse | q1 | 0.1199 | 0.0168 | 10 | 0.5052 | 0.6352 | 4 | 0.5132 | 214.0482 | 0.0120 | 0.0318 |
+| pair_sparse__cens60 | pair_sparse | trig | 0.1161 | 0.0131 | 10 | 0.5022 | 0.6352 | 7 | 0.5132 | 20.4264 | 0.0094 | 0.0131 |
+| pair_sparse__cens60 | pair_sparse | trig_full | 0.1146 | 0.0172 | 10 | 0.5225 | 0.6352 | 5 | 0.5132 | 69.8797 | 0.0123 | 0.0402 |
+| pair_sparse__cens60 | pair_sparse | trig_rp24 | 0.1159 | 0.0161 | 10 | 0.5268 | 0.6352 | 0 | 0.5132 | 29.7015 | 0.0115 | 0.0294 |
+| pair_sparse__censcov | pair_sparse | lin | 0.1686 | 0.0145 | 10 | 0.5011 | 0.6199 | 0 | 0.2544 | 53.7248 | 0.0104 | 0.0169 |
+| pair_sparse__censcov | pair_sparse | q1 | 0.1727 | 0.0161 | 10 | 0.5177 | 0.6199 | 3 | 0.2544 | 229.8775 | 0.0115 | 0.0269 |
+| pair_sparse__censcov | pair_sparse | trig | 0.1746 | 0.0102 | 10 | 0.4993 | 0.6199 | 2 | 0.2544 | 18.1265 | 0.0073 | 0.0184 |
+| pair_sparse__censcov | pair_sparse | trig_full | 0.1619 | 0.0184 | 10 | 0.5341 | 0.6199 | 5 | 0.2544 | 95.1052 | 0.0132 | 0.0465 |
+| pair_sparse__censcov | pair_sparse | trig_rp24 | 0.1720 | 0.0094 | 10 | 0.5154 | 0.6199 | 0 | 0.2544 | 38.0104 | 0.0068 | 0.0317 |
+| pair_sparse__rho06 | pair_sparse | lin | 0.1605 | 0.0178 | 10 | 0.4960 | 0.6192 | 0 | 0.2618 | 52.3823 | 0.0128 | -0.0003 |
+| pair_sparse__rho06 | pair_sparse | q1 | 0.1381 | 0.0394 | 10 | 0.5541 | 0.6192 | 0 | 0.2618 | 250.1639 | 0.0282 | 0.0430 |
+| pair_sparse__rho06 | pair_sparse | trig | 0.1407 | 0.0244 | 10 | 0.5567 | 0.6192 | 0 | 0.2618 | 17.5392 | 0.0175 | 0.0509 |
+| pair_sparse__rho06 | pair_sparse | trig_full | 0.1521 | 0.0160 | 10 | 0.5432 | 0.6192 | 3 | 0.2618 | 88.5938 | 0.0115 | 0.0628 |
+| pair_sparse__rho06 | pair_sparse | trig_rp24 | 0.1538 | 0.0205 | 10 | 0.5363 | 0.6192 | 0 | 0.2618 | 41.3270 | 0.0147 | 0.0499 |
+| pair_sparse__snr03 | pair_sparse | lin | 0.0506 | 0.0143 | 10 | 0.5025 | 0.5609 | 2 | 0.2597 | 51.8716 | 0.0103 | 0.0322 |
+| pair_sparse__snr03 | pair_sparse | q1 | 0.0468 | 0.0074 | 10 | 0.5030 | 0.5609 | 4 | 0.2597 | 189.2102 | 0.0053 | 0.0308 |
+| pair_sparse__snr03 | pair_sparse | trig | 0.0495 | 0.0118 | 10 | 0.4989 | 0.5609 | 5 | 0.2597 | 20.8004 | 0.0084 | 0.0291 |
+| pair_sparse__snr03 | pair_sparse | trig_full | 0.0486 | 0.0091 | 10 | 0.5048 | 0.5609 | 10 | 0.2597 | 85.4195 | 0.0065 | 0.0369 |
+| pair_sparse__snr03 | pair_sparse | trig_rp24 | 0.0464 | 0.0075 | 10 | 0.5042 | 0.5609 | 4 | 0.2597 | 37.5992 | 0.0054 | 0.0268 |
+| pair_sparse__snr15 | pair_sparse | lin | 0.4320 | 0.0165 | 10 | 0.4976 | 0.6962 | 0 | 0.2660 | 57.1164 | 0.0118 | 0.0327 |
+| pair_sparse__snr15 | pair_sparse | q1 | 0.1696 | 0.1318 | 10 | 0.6636 | 0.6962 | 0 | 0.2660 | 211.4611 | 0.0943 | 0.0706 |
+| pair_sparse__snr15 | pair_sparse | trig | 0.4467 | 0.0170 | 10 | 0.5054 | 0.6962 | 2 | 0.2660 | 19.5327 | 0.0121 | 0.0486 |
+| pair_sparse__snr15 | pair_sparse | trig_full | 0.1896 | 0.0417 | 10 | 0.6761 | 0.6962 | 0 | 0.2660 | 112.3532 | 0.0298 | 0.0971 |
+| pair_sparse__snr15 | pair_sparse | trig_rp24 | 0.4263 | 0.0663 | 10 | 0.5614 | 0.6962 | 0 | 0.2660 | 45.8883 | 0.0474 | 0.0913 |
+| teacher__N1000 | teacher | lin | 0.1616 | 0.0171 | 10 | 0.5508 | 0.6361 | 0 | 0.2569 | 98.0508 | 0.0122 | -0.0002 |
+| teacher__N1000 | teacher | q1 | 0.0485 | 0.0220 | 10 | 0.6200 | 0.6361 | 0 | 0.2569 | 312.0914 | 0.0157 | 0.0359 |
+| teacher__N1000 | teacher | trig | 0.1134 | 0.0089 | 10 | 0.5932 | 0.6361 | 0 | 0.2569 | 44.7002 | 0.0063 | 0.0312 |
+| teacher__N1000 | teacher | trig_full | 0.1082 | 0.0178 | 10 | 0.6004 | 0.6361 | 0 | 0.2569 | 1086.4812 | 0.0127 | 0.1003 |
+| teacher__N1000 | teacher | trig_rp24 | 0.1371 | 0.0168 | 10 | 0.5800 | 0.6361 | 0 | 0.2569 | 103.8224 | 0.0120 | 0.0303 |
+| teacher__N150 | teacher | lin | 0.1817 | 0.0153 | 10 | 0.5452 | 0.6413 | 1 | 0.2586 | 64.3616 | 0.0110 | 0.0611 |
+| teacher__N150 | teacher | q1 | 0.1865 | 0.0358 | 10 | 0.5623 | 0.6413 | 0 | 0.2586 | 208.6492 | 0.0256 | 0.1186 |
+| teacher__N150 | teacher | trig | 0.1753 | 0.0237 | 10 | 0.5748 | 0.6413 | 0 | 0.2586 | 25.7037 | 0.0170 | 0.0973 |
+| teacher__N150 | teacher | trig_full | 0.1843 | 0.0176 | 10 | 0.5602 | 0.6413 | 5 | 0.2586 | 69.5047 | 0.0126 | 0.1307 |
+| teacher__N150 | teacher | trig_rp24 | 0.1921 | 0.0197 | 10 | 0.5401 | 0.6413 | 1 | 0.2586 | 38.3676 | 0.0141 | 0.0921 |
+| teacher__base | teacher | fx_rff200 | 0.1473 | 0.0197 | 10 | 0.5622 | 0.6379 | 0 | 0.2618 | 92.2735 | 0.0141 | 0.0817 |
+| teacher__base | teacher | gbm | 0.1350 | 0.0167 | 10 | 0.5851 | 0.6379 | 0 | 0.2618 | 88.1414 | 0.0119 | 0.1062 |
+| teacher__base | teacher | lin | 0.1645 | 0.0187 | 10 | 0.5425 | 0.6379 | 0 | 0.2618 | 145.1649 | 0.0134 | 0.0210 |
+| teacher__base | teacher | mlp16 | 0.1409 | 0.0157 | 10 | 0.5705 | 0.6379 | 0 | 0.2618 | 117.5201 | 0.0112 | 0.0476 |
+| teacher__base | teacher | q1 | 0.0751 | 0.0211 | 10 | 0.6097 | 0.6379 | 0 | 0.2618 | 240.5981 | 0.0151 | 0.0698 |
+| teacher__base | teacher | q4_none | 0.1205 | 0.0163 | 10 | 0.5891 | 0.6379 | 0 | 0.2618 | 256.3792 | 0.0117 | 0.0445 |
+| teacher__base | teacher | q_tf | 0.1065 | 0.0319 | 10 | 0.5982 | 0.6379 | 0 | 0.2618 | 309.6724 | 0.0229 | 0.0660 |
+| teacher__base | teacher | rf | 0.1286 | 0.0190 | 10 | 0.5870 | 0.6379 | 0 | 0.2618 | 154.7411 | 0.0136 | 0.1718 |
+| teacher__base | teacher | trig | 0.1335 | 0.0180 | 10 | 0.5865 | 0.6379 | 0 | 0.2618 | 109.2995 | 0.0129 | 0.0623 |
+| teacher__base | teacher | trig_full | 0.1301 | 0.0261 | 10 | 0.5889 | 0.6379 | 2 | 0.2618 | 479.1145 | 0.0187 | 0.0841 |
+| teacher__base | teacher | trig_pair | 0.1233 | 0.0293 | 10 | 0.5913 | 0.6379 | 0 | 0.2618 | 305.8720 | 0.0210 | 0.0808 |
+| teacher__base | teacher | trig_rp24 | 0.1605 | 0.0249 | 10 | 0.5595 | 0.6379 | 0 | 0.2618 | 138.4499 | 0.0178 | 0.0483 |
+| teacher__cens05 | teacher | lin | 0.1939 | 0.0160 | 10 | 0.5527 | 0.6339 | 0 | 0.0539 | 41.2283 | 0.0115 | 0.0230 |
+| teacher__cens05 | teacher | q1 | 0.0888 | 0.0336 | 10 | 0.6093 | 0.6339 | 0 | 0.0539 | 351.0222 | 0.0241 | 0.0587 |
+| teacher__cens05 | teacher | trig | 0.1480 | 0.0152 | 10 | 0.5885 | 0.6339 | 0 | 0.0539 | 14.8299 | 0.0109 | 0.0644 |
+| teacher__cens05 | teacher | trig_full | 0.1662 | 0.0188 | 10 | 0.5835 | 0.6339 | 1 | 0.0539 | 101.6127 | 0.0134 | 0.1097 |
+| teacher__cens05 | teacher | trig_rp24 | 0.1828 | 0.0284 | 10 | 0.5671 | 0.6339 | 0 | 0.0539 | 53.6835 | 0.0203 | 0.0608 |
+| teacher__cens60 | teacher | lin | 0.1145 | 0.0074 | 10 | 0.5563 | 0.6550 | 1 | 0.5185 | 46.4603 | 0.0053 | 0.0273 |
+| teacher__cens60 | teacher | q1 | 0.0858 | 0.0080 | 10 | 0.5993 | 0.6550 | 0 | 0.5185 | 781.0443 | 0.0057 | 0.0795 |
+| teacher__cens60 | teacher | trig | 0.0894 | 0.0107 | 10 | 0.5945 | 0.6550 | 0 | 0.5185 | 18.6627 | 0.0076 | 0.0634 |
+| teacher__cens60 | teacher | trig_full | 0.0987 | 0.0085 | 10 | 0.5880 | 0.6550 | 0 | 0.5185 | 76.9978 | 0.0061 | 0.0783 |
+| teacher__cens60 | teacher | trig_rp24 | 0.1183 | 0.0147 | 10 | 0.5557 | 0.6550 | 0 | 0.5185 | 44.5324 | 0.0105 | 0.0525 |
+| teacher__censcov | teacher | lin | 0.1675 | 0.0133 | 10 | 0.5470 | 0.6405 | 2 | 0.2496 | 46.7009 | 0.0095 | 0.0252 |
+| teacher__censcov | teacher | q1 | 0.0895 | 0.0332 | 10 | 0.6067 | 0.6405 | 0 | 0.2496 | 750.9674 | 0.0238 | 0.0689 |
+| teacher__censcov | teacher | trig | 0.1278 | 0.0143 | 10 | 0.5933 | 0.6405 | 0 | 0.2496 | 20.2114 | 0.0102 | 0.0526 |
+| teacher__censcov | teacher | trig_full | 0.1338 | 0.0239 | 10 | 0.5882 | 0.6405 | 0 | 0.2496 | 99.5676 | 0.0171 | 0.0779 |
+| teacher__censcov | teacher | trig_rp24 | 0.1496 | 0.0146 | 10 | 0.5733 | 0.6405 | 0 | 0.2496 | 53.6473 | 0.0104 | 0.0525 |
+| teacher__rho06 | teacher | lin | 0.1436 | 0.0178 | 10 | 0.5743 | 0.6407 | 1 | 0.2657 | 37.0036 | 0.0128 | 0.0221 |
+| teacher__rho06 | teacher | q1 | 0.1098 | 0.0243 | 10 | 0.5950 | 0.6407 | 0 | 0.2657 | 760.3947 | 0.0174 | 0.0724 |
+| teacher__rho06 | teacher | trig | 0.1129 | 0.0258 | 10 | 0.5995 | 0.6407 | 0 | 0.2657 | 19.0501 | 0.0185 | 0.0538 |
+| teacher__rho06 | teacher | trig_full | 0.1165 | 0.0147 | 10 | 0.5972 | 0.6407 | 1 | 0.2657 | 107.9800 | 0.0105 | 0.0956 |
+| teacher__rho06 | teacher | trig_rp24 | 0.1521 | 0.0329 | 10 | 0.5727 | 0.6407 | 0 | 0.2657 | 53.3123 | 0.0235 | 0.0710 |
+| teacher__snr03 | teacher | lin | 0.0333 | 0.0037 | 10 | 0.5114 | 0.5609 | 0 | 0.2584 | 61.8202 | 0.0026 | 0.0109 |
+| teacher__snr03 | teacher | q1 | 0.0388 | 0.0128 | 10 | 0.5179 | 0.5609 | 1 | 0.2584 | 304.8098 | 0.0092 | 0.0378 |
+| teacher__snr03 | teacher | trig | 0.0341 | 0.0049 | 10 | 0.5271 | 0.5609 | 0 | 0.2584 | 28.5160 | 0.0035 | 0.0327 |
+| teacher__snr03 | teacher | trig_full | 0.0355 | 0.0057 | 10 | 0.5257 | 0.5609 | 3 | 0.2584 | 93.6890 | 0.0041 | 0.0434 |
+| teacher__snr03 | teacher | trig_rp24 | 0.0387 | 0.0094 | 10 | 0.5086 | 0.5609 | 0 | 0.2584 | 52.7751 | 0.0067 | 0.0331 |
+| teacher__snr15 | teacher | lin | 0.4596 | 0.0274 | 10 | 0.5780 | 0.7174 | 0 | 0.2678 | 50.1950 | 0.0196 | 0.0485 |
+| teacher__snr15 | teacher | q1 | 0.1548 | 0.0724 | 10 | 0.6930 | 0.7174 | 0 | 0.2678 | 310.7803 | 0.0518 | 0.0929 |
+| teacher__snr15 | teacher | trig | 0.3433 | 0.0323 | 10 | 0.6465 | 0.7174 | 0 | 0.2678 | 22.9243 | 0.0231 | 0.0926 |
+| teacher__snr15 | teacher | trig_full | 0.3108 | 0.0569 | 10 | 0.6602 | 0.7174 | 0 | 0.2678 | 103.4413 | 0.0407 | 0.1789 |
+| teacher__snr15 | teacher | trig_rp24 | 0.3780 | 0.0404 | 10 | 0.6317 | 0.7174 | 0 | 0.2678 | 61.9995 | 0.0289 | 0.1006 |
+
+### S21.2 Synthetic contrasts (family J1; paired over replicates; Holm over the family)
+
+| cell | A | B | n | delta | ci_lo | ci_hi | p | p_holm | result | equivalent_0p03 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| additive__base | q1 | lin | 10 | 0.0058 | -0.0209 | 0.0326 | 0.6336 | 1.0000 | not supported | True |
+| high_dense__base | q1 | lin | 10 | -0.0084 | -0.0138 | -0.0030 | 0.0066 | 0.6910 | not supported | True |
+| high_sparse__base | q1 | lin | 10 | -0.0218 | -0.0392 | -0.0044 | 0.0198 | 1.0000 | not supported | False |
+| linear__N1000 | q1 | lin | 10 | -0.0219 | -0.0300 | -0.0138 | 0.0002 | 0.0214 | B better (supported) | True |
+| linear__N150 | q1 | lin | 10 | -0.1421 | -0.1793 | -0.1049 | 0.0000 | 0.0018 | B better (supported) | False |
+| linear__base | q1 | lin | 10 | -0.0712 | -0.0971 | -0.0452 | 0.0002 | 0.0206 | B better (supported) | False |
+| linear__cens05 | q1 | lin | 10 | -0.0690 | -0.1150 | -0.0230 | 0.0080 | 0.8231 | not supported | False |
+| linear__cens60 | q1 | lin | 10 | -0.0697 | -0.0947 | -0.0447 | 0.0001 | 0.0183 | B better (supported) | False |
+| linear__censcov | q1 | lin | 10 | -0.0818 | -0.1161 | -0.0475 | 0.0004 | 0.0533 | not supported | False |
+| linear__rho06 | q1 | lin | 10 | -0.0935 | -0.1137 | -0.0733 | 0.0000 | 0.0004 | B better (supported) | False |
+| linear__snr03 | q1 | lin | 10 | -0.0273 | -0.0374 | -0.0172 | 0.0002 | 0.0218 | B better (supported) | False |
+| linear__snr15 | q1 | lin | 10 | -0.0701 | -0.1349 | -0.0053 | 0.0368 | 1.0000 | not supported | False |
+| pair_dense__base | q1 | lin | 10 | -0.0054 | -0.0319 | 0.0210 | 0.6548 | 1.0000 | not supported | True |
+| pair_sparse__N1000 | q1 | lin | 10 | 0.1120 | 0.0745 | 0.1496 | 0.0001 | 0.0114 | A better (supported) | False |
+| pair_sparse__N150 | q1 | lin | 10 | 0.0111 | -0.0316 | 0.0539 | 0.5696 | 1.0000 | not supported | False |
+| pair_sparse__base | q1 | lin | 10 | 0.0256 | -0.0162 | 0.0673 | 0.1995 | 1.0000 | not supported | False |
+| pair_sparse__cens05 | q1 | lin | 10 | 0.0025 | -0.0218 | 0.0269 | 0.8184 | 1.0000 | not supported | True |
+| pair_sparse__cens60 | q1 | lin | 10 | 0.0010 | -0.0117 | 0.0137 | 0.8668 | 1.0000 | not supported | True |
+| pair_sparse__censcov | q1 | lin | 10 | -0.0041 | -0.0147 | 0.0064 | 0.3987 | 1.0000 | not supported | True |
+| pair_sparse__rho06 | q1 | lin | 10 | 0.0224 | -0.0008 | 0.0456 | 0.0569 | 1.0000 | not supported | False |
+| pair_sparse__snr03 | q1 | lin | 10 | 0.0039 | -0.0032 | 0.0109 | 0.2489 | 1.0000 | not supported | True |
+| pair_sparse__snr15 | q1 | lin | 10 | 0.2625 | 0.1674 | 0.3576 | 0.0002 | 0.0196 | A better (supported) | False |
+| teacher__N1000 | q1 | lin | 10 | 0.1131 | 0.0883 | 0.1378 | 0.0000 | 0.0004 | A better (supported) | False |
+| teacher__N150 | q1 | lin | 10 | -0.0047 | -0.0254 | 0.0160 | 0.6170 | 1.0000 | not supported | True |
+| teacher__base | q1 | lin | 10 | 0.0893 | 0.0702 | 0.1085 | 0.0000 | 0.0004 | A better (supported) | False |
+| teacher__cens05 | q1 | lin | 10 | 0.1051 | 0.0797 | 0.1306 | 0.0000 | 0.0009 | A better (supported) | False |
+| teacher__cens60 | q1 | lin | 10 | 0.0287 | 0.0203 | 0.0372 | 0.0000 | 0.0042 | A better (supported) | False |
+| teacher__censcov | q1 | lin | 10 | 0.0780 | 0.0551 | 0.1009 | 0.0000 | 0.0042 | A better (supported) | False |
+| teacher__rho06 | q1 | lin | 10 | 0.0338 | 0.0188 | 0.0489 | 0.0007 | 0.0777 | not supported | False |
+| teacher__snr03 | q1 | lin | 10 | -0.0054 | -0.0137 | 0.0029 | 0.1739 | 1.0000 | not supported | True |
+| teacher__snr15 | q1 | lin | 10 | 0.3049 | 0.2653 | 0.3445 | 0.0000 | 0.0000 | A better (supported) | False |
+| additive__base | q1 | trig | 10 | -0.0628 | -0.0808 | -0.0449 | 0.0000 | 0.0034 | B better (supported) | False |
+| high_dense__base | q1 | trig | 10 | -0.0006 | -0.0055 | 0.0042 | 0.7761 | 1.0000 | not supported | True |
+| high_sparse__base | q1 | trig | 10 | -0.0127 | -0.0306 | 0.0051 | 0.1417 | 1.0000 | not supported | True |
+| linear__N1000 | q1 | trig | 10 | -0.0076 | -0.0151 | -0.0001 | 0.0473 | 1.0000 | not supported | True |
+| linear__N150 | q1 | trig | 10 | -0.0571 | -0.0818 | -0.0324 | 0.0005 | 0.0646 | not supported | False |
+| linear__base | q1 | trig | 10 | -0.0319 | -0.0569 | -0.0068 | 0.0182 | 1.0000 | not supported | False |
+| linear__cens05 | q1 | trig | 10 | -0.0398 | -0.0848 | 0.0052 | 0.0767 | 1.0000 | not supported | False |
+| linear__cens60 | q1 | trig | 10 | -0.0215 | -0.0409 | -0.0020 | 0.0343 | 1.0000 | not supported | False |
+| linear__censcov | q1 | trig | 10 | -0.0402 | -0.0682 | -0.0122 | 0.0101 | 1.0000 | not supported | False |
+| linear__rho06 | q1 | trig | 10 | -0.0374 | -0.0671 | -0.0078 | 0.0190 | 1.0000 | not supported | False |
+| linear__snr03 | q1 | trig | 10 | -0.0064 | -0.0139 | 0.0012 | 0.0898 | 1.0000 | not supported | True |
+| linear__snr15 | q1 | trig | 10 | -0.0128 | -0.0842 | 0.0586 | 0.6942 | 1.0000 | not supported | False |
+| pair_dense__base | q1 | trig | 10 | 0.0079 | -0.0150 | 0.0309 | 0.4548 | 1.0000 | not supported | True |
+| pair_sparse__N1000 | q1 | trig | 10 | 0.1226 | 0.0843 | 0.1609 | 0.0000 | 0.0066 | A better (supported) | False |
+| pair_sparse__N150 | q1 | trig | 10 | -0.0144 | -0.0358 | 0.0069 | 0.1609 | 1.0000 | not supported | False |
+| pair_sparse__base | q1 | trig | 10 | 0.0336 | -0.0079 | 0.0751 | 0.1000 | 1.0000 | not supported | False |
+| pair_sparse__cens05 | q1 | trig | 10 | 0.0094 | -0.0079 | 0.0267 | 0.2507 | 1.0000 | not supported | True |
+| pair_sparse__cens60 | q1 | trig | 10 | -0.0038 | -0.0111 | 0.0034 | 0.2642 | 1.0000 | not supported | True |
+| pair_sparse__censcov | q1 | trig | 10 | 0.0019 | -0.0076 | 0.0114 | 0.6613 | 1.0000 | not supported | True |
+| pair_sparse__rho06 | q1 | trig | 10 | 0.0026 | -0.0273 | 0.0325 | 0.8486 | 1.0000 | not supported | True |
+| pair_sparse__snr03 | q1 | trig | 10 | 0.0027 | -0.0047 | 0.0102 | 0.4275 | 1.0000 | not supported | True |
+| pair_sparse__snr15 | q1 | trig | 10 | 0.2771 | 0.1811 | 0.3731 | 0.0001 | 0.0142 | A better (supported) | False |
+| teacher__N1000 | q1 | trig | 10 | 0.0649 | 0.0465 | 0.0832 | 0.0000 | 0.0032 | A better (supported) | False |
+| teacher__N150 | q1 | trig | 10 | -0.0112 | -0.0269 | 0.0045 | 0.1404 | 1.0000 | not supported | True |
+| teacher__base | q1 | trig | 10 | 0.0584 | 0.0480 | 0.0687 | 0.0000 | 0.0001 | A better (supported) | False |
+| teacher__cens05 | q1 | trig | 10 | 0.0593 | 0.0342 | 0.0843 | 0.0005 | 0.0555 | not supported | False |
+| teacher__cens60 | q1 | trig | 10 | 0.0036 | -0.0060 | 0.0132 | 0.4129 | 1.0000 | not supported | True |
+| teacher__censcov | q1 | trig | 10 | 0.0383 | 0.0145 | 0.0621 | 0.0054 | 0.5756 | not supported | False |
+| teacher__rho06 | q1 | trig | 10 | 0.0031 | -0.0159 | 0.0221 | 0.7199 | 1.0000 | not supported | True |
+| teacher__snr03 | q1 | trig | 10 | -0.0046 | -0.0130 | 0.0037 | 0.2415 | 1.0000 | not supported | True |
+| teacher__snr15 | q1 | trig | 10 | 0.1886 | 0.1507 | 0.2264 | 0.0000 | 0.0002 | A better (supported) | False |
+| additive__base | q1 | trig_full | 10 | -0.0167 | -0.0302 | -0.0032 | 0.0206 | 1.0000 | not supported | True |
+| high_dense__base | q1 | trig_full | 10 | 0.0001 | -0.0039 | 0.0041 | 0.9531 | 1.0000 | not supported | True |
+| high_sparse__base | q1 | trig_full | 10 | -0.0160 | -0.0360 | 0.0040 | 0.1039 | 1.0000 | not supported | False |
+| linear__N1000 | q1 | trig_full | 10 | 0.0197 | 0.0010 | 0.0383 | 0.0406 | 1.0000 | not supported | False |
+| linear__N150 | q1 | trig_full | 10 | -0.0126 | -0.0273 | 0.0021 | 0.0850 | 1.0000 | not supported | True |
+| linear__base | q1 | trig_full | 10 | 0.0203 | -0.0106 | 0.0512 | 0.1715 | 1.0000 | not supported | False |
+| linear__cens05 | q1 | trig_full | 10 | 0.0180 | -0.0381 | 0.0741 | 0.4862 | 1.0000 | not supported | False |
+| linear__cens60 | q1 | trig_full | 10 | 0.0223 | -0.0114 | 0.0561 | 0.1689 | 1.0000 | not supported | False |
+| linear__censcov | q1 | trig_full | 10 | 0.0121 | -0.0088 | 0.0331 | 0.2228 | 1.0000 | not supported | True |
+| linear__rho06 | q1 | trig_full | 10 | -0.0169 | -0.0486 | 0.0147 | 0.2565 | 1.0000 | not supported | False |
+| linear__snr03 | q1 | trig_full | 10 | 0.0032 | -0.0047 | 0.0112 | 0.3826 | 1.0000 | not supported | True |
+| linear__snr15 | q1 | trig_full | 10 | -0.0032 | -0.0681 | 0.0617 | 0.9139 | 1.0000 | not supported | False |
+| pair_dense__base | q1 | trig_full | 10 | -0.0225 | -0.0526 | 0.0077 | 0.1262 | 1.0000 | not supported | False |
+| pair_sparse__N1000 | q1 | trig_full | 10 | 0.0362 | -0.0006 | 0.0730 | 0.0533 | 1.0000 | not supported | False |
+| pair_sparse__N150 | q1 | trig_full | 10 | 0.0029 | -0.0240 | 0.0298 | 0.8138 | 1.0000 | not supported | True |
+| pair_sparse__base | q1 | trig_full | 10 | 0.0157 | -0.0267 | 0.0581 | 0.4248 | 1.0000 | not supported | False |
+| pair_sparse__cens05 | q1 | trig_full | 10 | -0.0199 | -0.0572 | 0.0175 | 0.2592 | 1.0000 | not supported | False |
+| pair_sparse__cens60 | q1 | trig_full | 10 | -0.0053 | -0.0133 | 0.0027 | 0.1694 | 1.0000 | not supported | True |
+| pair_sparse__censcov | q1 | trig_full | 10 | -0.0108 | -0.0269 | 0.0053 | 0.1625 | 1.0000 | not supported | True |
+| pair_sparse__rho06 | q1 | trig_full | 10 | 0.0139 | -0.0088 | 0.0367 | 0.1994 | 1.0000 | not supported | False |
+| pair_sparse__snr03 | q1 | trig_full | 10 | 0.0018 | -0.0019 | 0.0056 | 0.2910 | 1.0000 | not supported | True |
+| pair_sparse__snr15 | q1 | trig_full | 10 | 0.0200 | -0.0596 | 0.0996 | 0.5832 | 1.0000 | not supported | False |
+| teacher__N1000 | q1 | trig_full | 10 | 0.0597 | 0.0367 | 0.0827 | 0.0002 | 0.0295 | A better (supported) | False |
+| teacher__N150 | q1 | trig_full | 10 | -0.0021 | -0.0285 | 0.0243 | 0.8593 | 1.0000 | not supported | True |
+| teacher__base | q1 | trig_full | 10 | 0.0550 | 0.0406 | 0.0694 | 0.0000 | 0.0018 | A better (supported) | False |
+| teacher__cens05 | q1 | trig_full | 10 | 0.0775 | 0.0491 | 0.1058 | 0.0002 | 0.0209 | A better (supported) | False |
+| teacher__cens60 | q1 | trig_full | 10 | 0.0130 | 0.0027 | 0.0232 | 0.0188 | 1.0000 | not supported | True |
+| teacher__censcov | q1 | trig_full | 10 | 0.0443 | 0.0234 | 0.0653 | 0.0010 | 0.1128 | not supported | False |
+| teacher__rho06 | q1 | trig_full | 10 | 0.0067 | -0.0102 | 0.0236 | 0.3924 | 1.0000 | not supported | True |
+| teacher__snr03 | q1 | trig_full | 10 | -0.0032 | -0.0097 | 0.0032 | 0.2892 | 1.0000 | not supported | True |
+| teacher__snr15 | q1 | trig_full | 10 | 0.1560 | 0.1265 | 0.1855 | 0.0000 | 0.0001 | A better (supported) | False |
+| additive__base | q1 | trig_rp24 | 10 | 0.0368 | 0.0091 | 0.0646 | 0.0148 | 1.0000 | not supported | False |
+| high_dense__base | q1 | trig_rp24 | 10 | -0.0003 | -0.0031 | 0.0026 | 0.8432 | 1.0000 | not supported | True |
+| high_sparse__base | q1 | trig_rp24 | 10 | -0.0136 | -0.0334 | 0.0061 | 0.1527 | 1.0000 | not supported | True |
+| linear__N1000 | q1 | trig_rp24 | 10 | 0.0394 | 0.0012 | 0.0775 | 0.0443 | 1.0000 | not supported | False |
+| linear__N150 | q1 | trig_rp24 | 10 | 0.0068 | -0.0124 | 0.0260 | 0.4424 | 1.0000 | not supported | True |
+| linear__base | q1 | trig_rp24 | 10 | 0.0644 | 0.0209 | 0.1078 | 0.0085 | 0.8648 | not supported | False |
+| linear__cens05 | q1 | trig_rp24 | 10 | 0.0944 | 0.0522 | 0.1366 | 0.0007 | 0.0782 | not supported | False |
+| linear__cens60 | q1 | trig_rp24 | 10 | 0.0389 | 0.0078 | 0.0701 | 0.0198 | 1.0000 | not supported | False |
+| linear__censcov | q1 | trig_rp24 | 10 | 0.0470 | 0.0243 | 0.0697 | 0.0011 | 0.1281 | not supported | False |
+| linear__rho06 | q1 | trig_rp24 | 10 | 0.0237 | 0.0007 | 0.0467 | 0.0444 | 1.0000 | not supported | False |
+| linear__snr03 | q1 | trig_rp24 | 10 | 0.0034 | -0.0025 | 0.0093 | 0.2274 | 1.0000 | not supported | True |
+| linear__snr15 | q1 | trig_rp24 | 10 | 0.2287 | 0.1318 | 0.3257 | 0.0005 | 0.0564 | not supported | False |
+| pair_dense__base | q1 | trig_rp24 | 10 | 0.0012 | -0.0222 | 0.0247 | 0.9085 | 1.0000 | not supported | True |
+| pair_sparse__N1000 | q1 | trig_rp24 | 10 | 0.1079 | 0.0717 | 0.1441 | 0.0001 | 0.0115 | A better (supported) | False |
+| pair_sparse__N150 | q1 | trig_rp24 | 10 | -0.0087 | -0.0187 | 0.0013 | 0.0799 | 1.0000 | not supported | True |
+| pair_sparse__base | q1 | trig_rp24 | 10 | 0.0366 | -0.0017 | 0.0748 | 0.0587 | 1.0000 | not supported | False |
+| pair_sparse__cens05 | q1 | trig_rp24 | 10 | 0.0077 | -0.0106 | 0.0260 | 0.3677 | 1.0000 | not supported | True |
+| pair_sparse__cens60 | q1 | trig_rp24 | 10 | -0.0040 | -0.0144 | 0.0063 | 0.3980 | 1.0000 | not supported | True |
+| pair_sparse__censcov | q1 | trig_rp24 | 10 | -0.0007 | -0.0125 | 0.0111 | 0.8967 | 1.0000 | not supported | True |
+| pair_sparse__rho06 | q1 | trig_rp24 | 10 | 0.0157 | -0.0118 | 0.0431 | 0.2281 | 1.0000 | not supported | False |
+| pair_sparse__snr03 | q1 | trig_rp24 | 10 | -0.0004 | -0.0022 | 0.0014 | 0.6594 | 1.0000 | not supported | True |
+| pair_sparse__snr15 | q1 | trig_rp24 | 10 | 0.2567 | 0.1452 | 0.3682 | 0.0006 | 0.0658 | not supported | False |
+| teacher__N1000 | q1 | trig_rp24 | 10 | 0.0886 | 0.0669 | 0.1104 | 0.0000 | 0.0010 | A better (supported) | False |
+| teacher__N150 | q1 | trig_rp24 | 10 | 0.0056 | -0.0141 | 0.0253 | 0.5352 | 1.0000 | not supported | True |
+| teacher__base | q1 | trig_rp24 | 10 | 0.0854 | 0.0674 | 0.1033 | 0.0000 | 0.0003 | A better (supported) | False |
+| teacher__cens05 | q1 | trig_rp24 | 10 | 0.0941 | 0.0749 | 0.1132 | 0.0000 | 0.0002 | A better (supported) | False |
+| teacher__cens60 | q1 | trig_rp24 | 10 | 0.0325 | 0.0215 | 0.0436 | 0.0001 | 0.0124 | A better (supported) | False |
+| teacher__censcov | q1 | trig_rp24 | 10 | 0.0601 | 0.0396 | 0.0806 | 0.0001 | 0.0125 | A better (supported) | False |
+| teacher__rho06 | q1 | trig_rp24 | 10 | 0.0423 | 0.0151 | 0.0694 | 0.0065 | 0.6863 | not supported | False |
+| teacher__snr03 | q1 | trig_rp24 | 10 | -0.0000 | -0.0075 | 0.0074 | 0.9933 | 1.0000 | not supported | True |
+| teacher__snr15 | q1 | trig_rp24 | 10 | 0.2233 | 0.1637 | 0.2828 | 0.0000 | 0.0020 | A better (supported) | False |
+| additive__base | q1 | q4_none | 10 | -0.0688 | -0.0903 | -0.0474 | 0.0000 | 0.0066 | B better (supported) | False |
+| high_dense__base | q1 | q4_none | 10 | -0.0006 | -0.0037 | 0.0026 | 0.6884 | 1.0000 | not supported | True |
+| high_sparse__base | q1 | q4_none | 10 | -0.0122 | -0.0306 | 0.0062 | 0.1686 | 1.0000 | not supported | True |
+| linear__base | q1 | q4_none | 10 | -0.0381 | -0.0612 | -0.0151 | 0.0046 | 0.5005 | not supported | False |
+| pair_dense__base | q1 | q4_none | 10 | 0.0033 | -0.0204 | 0.0269 | 0.7631 | 1.0000 | not supported | True |
+| pair_sparse__base | q1 | q4_none | 10 | 0.0353 | -0.0071 | 0.0778 | 0.0926 | 1.0000 | not supported | False |
+| teacher__base | q1 | q4_none | 10 | 0.0454 | 0.0315 | 0.0593 | 0.0000 | 0.0056 | A better (supported) | False |
+| additive__base | q1 | q_tf | 10 | -0.0017 | -0.0313 | 0.0280 | 0.9017 | 1.0000 | not supported | True |
+| high_dense__base | q1 | q_tf | 10 | 0.0122 | -0.0064 | 0.0308 | 0.1719 | 1.0000 | not supported | True |
+| high_sparse__base | q1 | q_tf | 10 | -0.0345 | -0.0754 | 0.0064 | 0.0888 | 1.0000 | not supported | False |
+| linear__base | q1 | q_tf | 10 | 0.0098 | -0.0154 | 0.0350 | 0.4028 | 1.0000 | not supported | False |
+| pair_dense__base | q1 | q_tf | 10 | -0.0082 | -0.0419 | 0.0255 | 0.5964 | 1.0000 | not supported | False |
+| pair_sparse__base | q1 | q_tf | 10 | -0.0207 | -0.0682 | 0.0269 | 0.3511 | 1.0000 | not supported | False |
+| teacher__base | q1 | q_tf | 10 | 0.0314 | 0.0090 | 0.0538 | 0.0114 | 1.0000 | not supported | False |
+| additive__base | q1 | mlp16 | 10 | -0.0280 | -0.0533 | -0.0026 | 0.0339 | 1.0000 | not supported | False |
+| high_dense__base | q1 | mlp16 | 10 | 0.0013 | -0.0122 | 0.0148 | 0.8317 | 1.0000 | not supported | True |
+| high_sparse__base | q1 | mlp16 | 10 | -0.0253 | -0.0454 | -0.0053 | 0.0188 | 1.0000 | not supported | False |
+| linear__base | q1 | mlp16 | 10 | -0.0551 | -0.0797 | -0.0305 | 0.0007 | 0.0782 | not supported | False |
+| pair_dense__base | q1 | mlp16 | 10 | -0.0645 | -0.1000 | -0.0291 | 0.0026 | 0.2864 | not supported | False |
+| pair_sparse__base | q1 | mlp16 | 10 | -0.0343 | -0.0743 | 0.0058 | 0.0847 | 1.0000 | not supported | False |
+| teacher__base | q1 | mlp16 | 10 | 0.0658 | 0.0484 | 0.0833 | 0.0000 | 0.0019 | A better (supported) | False |
+| additive__base | q1 | trig_pair | 10 | -0.0312 | -0.0520 | -0.0104 | 0.0079 | 0.8230 | not supported | False |
+| high_dense__base | q1 | trig_pair | 10 | -0.0001 | -0.0059 | 0.0057 | 0.9713 | 1.0000 | not supported | True |
+| high_sparse__base | q1 | trig_pair | 10 | -0.0149 | -0.0350 | 0.0053 | 0.1300 | 1.0000 | not supported | False |
+| linear__base | q1 | trig_pair | 10 | -0.0014 | -0.0239 | 0.0211 | 0.8888 | 1.0000 | not supported | True |
+| pair_dense__base | q1 | trig_pair | 10 | -0.0125 | -0.0442 | 0.0193 | 0.3974 | 1.0000 | not supported | False |
+| pair_sparse__base | q1 | trig_pair | 10 | 0.0218 | -0.0191 | 0.0628 | 0.2585 | 1.0000 | not supported | False |
+| teacher__base | q1 | trig_pair | 10 | 0.0482 | 0.0299 | 0.0665 | 0.0002 | 0.0268 | A better (supported) | False |
+| additive__base | q1 | fx_rff200 | 10 | -0.0415 | -0.0659 | -0.0170 | 0.0040 | 0.4358 | not supported | False |
+| high_dense__base | q1 | fx_rff200 | 10 | -0.0206 | -0.0289 | -0.0124 | 0.0003 | 0.0378 | B better (supported) | True |
+| high_sparse__base | q1 | fx_rff200 | 10 | -0.0446 | -0.0645 | -0.0247 | 0.0007 | 0.0779 | not supported | False |
+| linear__base | q1 | fx_rff200 | 10 | 0.0082 | -0.0171 | 0.0335 | 0.4805 | 1.0000 | not supported | True |
+| pair_dense__base | q1 | fx_rff200 | 10 | -0.0603 | -0.0914 | -0.0292 | 0.0017 | 0.1937 | not supported | False |
+| pair_sparse__base | q1 | fx_rff200 | 10 | -0.0430 | -0.0829 | -0.0032 | 0.0370 | 1.0000 | not supported | False |
+| teacher__base | q1 | fx_rff200 | 10 | 0.0722 | 0.0559 | 0.0885 | 0.0000 | 0.0005 | A better (supported) | False |
+
+Pre-registered hypotheses (doc 39): {"H1_circuit_beats_trig_full_only_for_teacher": {"teacher_base": {"delta": 0.05500846842069955, "ci_lo": 0.04058569370145551, "ci_hi": 0.06943124313994359, "p_holm": 0.0017585322151362683, "result": "A better (supported)"}, "teacher_N150": {"delta": -0.002129296636591338, "ci_lo": -0.02853447115069501, "ci_hi": 0.024275877877512335, "p_holm": 1.0, "result": "not supported"}, "non_teacher_cells_where_q1_supported_better": 0, "non_teacher_cells": 22}, "H2_linear_head_best_for_linear": {"q1_minus_lin": {"delta": -0.07115424913842379, "ci_lo": -0.09712687354331231, "ci_hi": -0.04518162473353527, "p_holm": 0.020558383844289544, "result": "B better (supported)"}, "best_head_linear_base": ["lin"]}, "H3_trig_full_gains_with_N": {"linear__N150": -0.012593669826996168, "linear__base": 0.020292178043529764, "linear__N1000": 0.019680048425733055, "pair_sparse__N150": 0.002881667598309745, "pair_sparse__base": 0.01567048050437052, "pair_sparse__N1000": 0.03616443330784373, "teacher__N150": -0.002129296636591338, "teacher__base": 0.05500846842069955, "teacher__N1000": 0.059671877589778634}, "H4_spread_of_head_regrets": {"additive__base": 0.10565312591509397, "high_dense__base": 0.032824746389787135, "high_sparse__base": 0.04462831469102772, "linear__base": 0.13551687740693602, "linear__cens05": 0.163430455719255, "linear__cens60": 0.10864968394599873, "linear__snr03": 0.03069462335978576, "linear__snr15": 0.2988758245788594, "pair_dense__base": 0.07246088254814542, "pair_sparse__base": 0.07962864381130932, "pair_sparse__cens05": 0.02928397970369412, "pair_sparse__cens60": 0.006268540711876325, "pair_sparse__snr03": 0.004213279371020395, "pair_sparse__snr15": 0.2770798705429399, "teacher__base": 0.08934328523933138, "teacher__cens05": 0.1051407143302496, "teacher__cens60": 0.03252250145105705, "teacher__snr03": 0.00541748901526426, "teacher__snr15": 0.3048866857621295}}
+
+### S21.3 Synthetic shift tests (family J5)
+
+| mech | shift | head | regret_mean | regret_sd | n |
+|---|---|---|---|---|---|
+| additive | heavy_cens | fx_rff200 | 0.0408 | 0.0039 | 10 |
+| additive | heavy_cens | gbm | 0.0455 | 0.0084 | 10 |
+| additive | heavy_cens | lin | 0.0747 | 0.0127 | 10 |
+| additive | heavy_cens | mlp16 | 0.0537 | 0.0108 | 10 |
+| additive | heavy_cens | q1 | 0.0687 | 0.0210 | 10 |
+| additive | heavy_cens | q4_none | 0.0258 | 0.0052 | 10 |
+| additive | heavy_cens | q_tf | 0.0673 | 0.0254 | 10 |
+| additive | heavy_cens | rf | 0.0528 | 0.0081 | 10 |
+| additive | heavy_cens | trig | 0.0302 | 0.0072 | 10 |
+| additive | heavy_cens | trig_full | 0.0551 | 0.0131 | 10 |
+| additive | heavy_cens | trig_pair | 0.0487 | 0.0152 | 10 |
+| additive | heavy_cens | trig_rp24 | 0.0931 | 0.0158 | 10 |
+| additive | mean_shift | fx_rff200 | 0.1031 | 0.0181 | 10 |
+| additive | mean_shift | gbm | 0.1016 | 0.0180 | 10 |
+| additive | mean_shift | lin | 0.2268 | 0.0587 | 10 |
+| additive | mean_shift | mlp16 | 0.1522 | 0.0644 | 10 |
+| additive | mean_shift | q1 | 0.1613 | 0.0329 | 10 |
+| additive | mean_shift | q4_none | 0.0704 | 0.0216 | 10 |
+| additive | mean_shift | q_tf | 0.1345 | 0.0504 | 10 |
+| additive | mean_shift | rf | 0.1305 | 0.0163 | 10 |
+| additive | mean_shift | trig | 0.0848 | 0.0277 | 10 |
+| additive | mean_shift | trig_full | 0.1271 | 0.0271 | 10 |
+| additive | mean_shift | trig_pair | 0.1034 | 0.0215 | 10 |
+| additive | mean_shift | trig_rp24 | 0.1912 | 0.0301 | 10 |
+| additive | rho_shift | fx_rff200 | 0.0678 | 0.0107 | 10 |
+| additive | rho_shift | gbm | 0.0640 | 0.0149 | 10 |
+| additive | rho_shift | lin | 0.1150 | 0.0190 | 10 |
+| additive | rho_shift | mlp16 | 0.0683 | 0.0174 | 10 |
+| additive | rho_shift | q1 | 0.0964 | 0.0262 | 10 |
+| additive | rho_shift | q4_none | 0.0378 | 0.0087 | 10 |
+| additive | rho_shift | q_tf | 0.1048 | 0.0447 | 10 |
+| additive | rho_shift | rf | 0.0649 | 0.0090 | 10 |
+| additive | rho_shift | trig | 0.0425 | 0.0112 | 10 |
+| additive | rho_shift | trig_full | 0.0912 | 0.0192 | 10 |
+| additive | rho_shift | trig_pair | 0.0759 | 0.0151 | 10 |
+| additive | rho_shift | trig_rp24 | 0.1385 | 0.0362 | 10 |
+| additive | scale_shift | fx_rff200 | 0.2591 | 0.0386 | 10 |
+| additive | scale_shift | gbm | 0.1739 | 0.0435 | 10 |
+| additive | scale_shift | lin | 0.3932 | 0.0729 | 10 |
+| additive | scale_shift | mlp16 | 0.2735 | 0.0464 | 10 |
+| additive | scale_shift | q1 | 0.3000 | 0.0558 | 10 |
+| additive | scale_shift | q4_none | 0.1331 | 0.0536 | 10 |
+| additive | scale_shift | q_tf | 0.2783 | 0.0564 | 10 |
+| additive | scale_shift | rf | 0.2208 | 0.0342 | 10 |
+| additive | scale_shift | trig | 0.1644 | 0.0600 | 10 |
+| additive | scale_shift | trig_full | 0.2736 | 0.0614 | 10 |
+| additive | scale_shift | trig_pair | 0.2333 | 0.0436 | 10 |
+| additive | scale_shift | trig_rp24 | 0.3176 | 0.0547 | 10 |
+| additive | snr_x2 | fx_rff200 | 0.3309 | 0.0532 | 10 |
+| additive | snr_x2 | gbm | 0.3042 | 0.0335 | 10 |
+| additive | snr_x2 | lin | 0.4059 | 0.0523 | 10 |
+| additive | snr_x2 | mlp16 | 0.3492 | 0.0591 | 10 |
+| additive | snr_x2 | q1 | 0.3986 | 0.0815 | 10 |
+| additive | snr_x2 | q4_none | 0.2505 | 0.0511 | 10 |
+| additive | snr_x2 | q_tf | 0.4125 | 0.0836 | 10 |
+| additive | snr_x2 | rf | 0.3139 | 0.0241 | 10 |
+| additive | snr_x2 | trig | 0.2823 | 0.0556 | 10 |
+| additive | snr_x2 | trig_full | 0.4025 | 0.0663 | 10 |
+| additive | snr_x2 | trig_pair | 0.3703 | 0.0709 | 10 |
+| additive | snr_x2 | trig_rp24 | 0.4903 | 0.0631 | 10 |
+| high_dense | heavy_cens | fx_rff200 | 0.0790 | 0.0098 | 10 |
+| high_dense | heavy_cens | gbm | 0.0994 | 0.0143 | 10 |
+| high_dense | heavy_cens | lin | 0.0884 | 0.0114 | 10 |
+| high_dense | heavy_cens | mlp16 | 0.0958 | 0.0115 | 10 |
+| high_dense | heavy_cens | q1 | 0.0928 | 0.0110 | 10 |
+| high_dense | heavy_cens | q4_none | 0.0916 | 0.0100 | 10 |
+| high_dense | heavy_cens | q_tf | 0.0977 | 0.0103 | 10 |
+| high_dense | heavy_cens | rf | 0.0944 | 0.0088 | 10 |
+| high_dense | heavy_cens | trig | 0.0918 | 0.0091 | 10 |
+| high_dense | heavy_cens | trig_full | 0.0917 | 0.0088 | 10 |
+| high_dense | heavy_cens | trig_pair | 0.0920 | 0.0086 | 10 |
+| high_dense | heavy_cens | trig_rp24 | 0.0902 | 0.0100 | 10 |
+| high_dense | mean_shift | fx_rff200 | 0.2748 | 0.0316 | 10 |
+| high_dense | mean_shift | gbm | 0.2845 | 0.0234 | 10 |
+| high_dense | mean_shift | lin | 0.2927 | 0.0409 | 10 |
+| high_dense | mean_shift | mlp16 | 0.2895 | 0.0317 | 10 |
+| high_dense | mean_shift | q1 | 0.3094 | 0.0373 | 10 |
+| high_dense | mean_shift | q4_none | 0.3000 | 0.0263 | 10 |
+| high_dense | mean_shift | q_tf | 0.3275 | 0.0494 | 10 |
+| high_dense | mean_shift | rf | 0.2721 | 0.0265 | 10 |
+| high_dense | mean_shift | trig | 0.3002 | 0.0259 | 10 |
+| high_dense | mean_shift | trig_full | 0.3042 | 0.0308 | 10 |
+| high_dense | mean_shift | trig_pair | 0.3018 | 0.0274 | 10 |
+| high_dense | mean_shift | trig_rp24 | 0.3036 | 0.0257 | 10 |
+| high_dense | rho_shift | fx_rff200 | 0.0997 | 0.0169 | 10 |
+| high_dense | rho_shift | gbm | 0.1104 | 0.0297 | 10 |
+| high_dense | rho_shift | lin | 0.1029 | 0.0430 | 10 |
+| high_dense | rho_shift | mlp16 | 0.1193 | 0.0273 | 10 |
+| high_dense | rho_shift | q1 | 0.1164 | 0.0140 | 10 |
+| high_dense | rho_shift | q4_none | 0.1156 | 0.0126 | 10 |
+| high_dense | rho_shift | q_tf | 0.1205 | 0.0121 | 10 |
+| high_dense | rho_shift | rf | 0.1026 | 0.0249 | 10 |
+| high_dense | rho_shift | trig | 0.1161 | 0.0151 | 10 |
+| high_dense | rho_shift | trig_full | 0.1148 | 0.0130 | 10 |
+| high_dense | rho_shift | trig_pair | 0.1123 | 0.0110 | 10 |
+| high_dense | rho_shift | trig_rp24 | 0.1146 | 0.0117 | 10 |
+| high_dense | scale_shift | fx_rff200 | 0.5831 | 0.0850 | 10 |
+| high_dense | scale_shift | gbm | 0.5198 | 0.0542 | 10 |
+| high_dense | scale_shift | lin | 0.5846 | 0.1066 | 10 |
+| high_dense | scale_shift | mlp16 | 0.6039 | 0.0846 | 10 |
+| high_dense | scale_shift | q1 | 0.6153 | 0.0973 | 10 |
+| high_dense | scale_shift | q4_none | 0.6141 | 0.0861 | 10 |
+| high_dense | scale_shift | q_tf | 0.6489 | 0.0966 | 10 |
+| high_dense | scale_shift | rf | 0.5092 | 0.0410 | 10 |
+| high_dense | scale_shift | trig | 0.6131 | 0.0824 | 10 |
+| high_dense | scale_shift | trig_full | 0.6194 | 0.0834 | 10 |
+| high_dense | scale_shift | trig_pair | 0.6145 | 0.0826 | 10 |
+| high_dense | scale_shift | trig_rp24 | 0.6166 | 0.0900 | 10 |
+| high_dense | snr_x2 | fx_rff200 | 0.3137 | 0.0385 | 10 |
+| high_dense | snr_x2 | gbm | 0.3102 | 0.0259 | 10 |
+| high_dense | snr_x2 | lin | 0.3325 | 0.0508 | 10 |
+| high_dense | snr_x2 | mlp16 | 0.3426 | 0.0436 | 10 |
+| high_dense | snr_x2 | q1 | 0.3527 | 0.0589 | 10 |
+| high_dense | snr_x2 | q4_none | 0.3487 | 0.0478 | 10 |
+| high_dense | snr_x2 | q_tf | 0.3705 | 0.0517 | 10 |
+| high_dense | snr_x2 | rf | 0.3048 | 0.0235 | 10 |
+| high_dense | snr_x2 | trig | 0.3471 | 0.0445 | 10 |
+| high_dense | snr_x2 | trig_full | 0.3519 | 0.0468 | 10 |
+| high_dense | snr_x2 | trig_pair | 0.3484 | 0.0431 | 10 |
+| high_dense | snr_x2 | trig_rp24 | 0.3497 | 0.0456 | 10 |
+| high_sparse | heavy_cens | fx_rff200 | 0.0757 | 0.0183 | 10 |
+| high_sparse | heavy_cens | gbm | 0.1019 | 0.0141 | 10 |
+| high_sparse | heavy_cens | lin | 0.0906 | 0.0178 | 10 |
+| high_sparse | heavy_cens | mlp16 | 0.0939 | 0.0175 | 10 |
+| high_sparse | heavy_cens | q1 | 0.1030 | 0.0190 | 10 |
+| high_sparse | heavy_cens | q4_none | 0.0982 | 0.0175 | 10 |
+| high_sparse | heavy_cens | q_tf | 0.0790 | 0.0275 | 10 |
+| high_sparse | heavy_cens | rf | 0.0921 | 0.0128 | 10 |
+| high_sparse | heavy_cens | trig | 0.0990 | 0.0177 | 10 |
+| high_sparse | heavy_cens | trig_full | 0.0959 | 0.0175 | 10 |
+| high_sparse | heavy_cens | trig_pair | 0.0968 | 0.0180 | 10 |
+| high_sparse | heavy_cens | trig_rp24 | 0.0974 | 0.0174 | 10 |
+| high_sparse | mean_shift | fx_rff200 | 0.2622 | 0.0336 | 10 |
+| high_sparse | mean_shift | gbm | 0.2956 | 0.0302 | 10 |
+| high_sparse | mean_shift | lin | 0.2989 | 0.0350 | 10 |
+| high_sparse | mean_shift | mlp16 | 0.3024 | 0.0578 | 10 |
+| high_sparse | mean_shift | q1 | 0.3201 | 0.0421 | 10 |
+| high_sparse | mean_shift | q4_none | 0.3134 | 0.0339 | 10 |
+| high_sparse | mean_shift | q_tf | 0.2610 | 0.0873 | 10 |
+| high_sparse | mean_shift | rf | 0.2793 | 0.0232 | 10 |
+| high_sparse | mean_shift | trig | 0.3128 | 0.0373 | 10 |
+| high_sparse | mean_shift | trig_full | 0.3107 | 0.0259 | 10 |
+| high_sparse | mean_shift | trig_pair | 0.3081 | 0.0271 | 10 |
+| high_sparse | mean_shift | trig_rp24 | 0.3040 | 0.0240 | 10 |
+| high_sparse | rho_shift | fx_rff200 | 0.1091 | 0.0254 | 10 |
+| high_sparse | rho_shift | gbm | 0.1087 | 0.0165 | 10 |
+| high_sparse | rho_shift | lin | 0.1028 | 0.0366 | 10 |
+| high_sparse | rho_shift | mlp16 | 0.1124 | 0.0302 | 10 |
+| high_sparse | rho_shift | q1 | 0.1319 | 0.0264 | 10 |
+| high_sparse | rho_shift | q4_none | 0.1213 | 0.0156 | 10 |
+| high_sparse | rho_shift | q_tf | 0.1039 | 0.0178 | 10 |
+| high_sparse | rho_shift | rf | 0.1037 | 0.0201 | 10 |
+| high_sparse | rho_shift | trig | 0.1203 | 0.0158 | 10 |
+| high_sparse | rho_shift | trig_full | 0.1127 | 0.0106 | 10 |
+| high_sparse | rho_shift | trig_pair | 0.1134 | 0.0120 | 10 |
+| high_sparse | rho_shift | trig_rp24 | 0.1188 | 0.0093 | 10 |
+| high_sparse | scale_shift | fx_rff200 | 0.5383 | 0.0672 | 10 |
+| high_sparse | scale_shift | gbm | 0.4991 | 0.0453 | 10 |
+| high_sparse | scale_shift | lin | 0.5448 | 0.0616 | 10 |
+| high_sparse | scale_shift | mlp16 | 0.5229 | 0.1141 | 10 |
+| high_sparse | scale_shift | q1 | 0.6218 | 0.1320 | 10 |
+| high_sparse | scale_shift | q4_none | 0.5737 | 0.0461 | 10 |
+| high_sparse | scale_shift | q_tf | 0.5052 | 0.0973 | 10 |
+| high_sparse | scale_shift | rf | 0.4852 | 0.0335 | 10 |
+| high_sparse | scale_shift | trig | 0.5725 | 0.0491 | 10 |
+| high_sparse | scale_shift | trig_full | 0.5686 | 0.0522 | 10 |
+| high_sparse | scale_shift | trig_pair | 0.5687 | 0.0514 | 10 |
+| high_sparse | scale_shift | trig_rp24 | 0.5759 | 0.0483 | 10 |
+| high_sparse | snr_x2 | fx_rff200 | 0.2763 | 0.0189 | 10 |
+| high_sparse | snr_x2 | gbm | 0.2981 | 0.0196 | 10 |
+| high_sparse | snr_x2 | lin | 0.3044 | 0.0158 | 10 |
+| high_sparse | snr_x2 | mlp16 | 0.2995 | 0.0553 | 10 |
+| high_sparse | snr_x2 | q1 | 0.3427 | 0.0347 | 10 |
+| high_sparse | snr_x2 | q4_none | 0.3339 | 0.0294 | 10 |
+| high_sparse | snr_x2 | q_tf | 0.2790 | 0.0712 | 10 |
+| high_sparse | snr_x2 | rf | 0.2933 | 0.0185 | 10 |
+| high_sparse | snr_x2 | trig | 0.3318 | 0.0252 | 10 |
+| high_sparse | snr_x2 | trig_full | 0.3302 | 0.0238 | 10 |
+| high_sparse | snr_x2 | trig_pair | 0.3262 | 0.0253 | 10 |
+| high_sparse | snr_x2 | trig_rp24 | 0.3284 | 0.0242 | 10 |
+| linear | heavy_cens | fx_rff200 | 0.0522 | 0.0088 | 10 |
+| linear | heavy_cens | gbm | 0.0350 | 0.0081 | 10 |
+| linear | heavy_cens | lin | 0.0056 | 0.0030 | 10 |
+| linear | heavy_cens | mlp16 | 0.0154 | 0.0069 | 10 |
+| linear | heavy_cens | q1 | 0.0459 | 0.0208 | 10 |
+| linear | heavy_cens | q4_none | 0.0230 | 0.0065 | 10 |
+| linear | heavy_cens | q_tf | 0.0547 | 0.0280 | 10 |
+| linear | heavy_cens | rf | 0.0438 | 0.0117 | 10 |
+| linear | heavy_cens | trig | 0.0279 | 0.0104 | 10 |
+| linear | heavy_cens | trig_full | 0.0587 | 0.0242 | 10 |
+| linear | heavy_cens | trig_pair | 0.0479 | 0.0137 | 10 |
+| linear | heavy_cens | trig_rp24 | 0.0866 | 0.0351 | 10 |
+| linear | mean_shift | fx_rff200 | 0.1324 | 0.0209 | 10 |
+| linear | mean_shift | gbm | 0.0712 | 0.0151 | 10 |
+| linear | mean_shift | lin | 0.0108 | 0.0069 | 10 |
+| linear | mean_shift | mlp16 | 0.0397 | 0.0145 | 10 |
+| linear | mean_shift | q1 | 0.1009 | 0.0323 | 10 |
+| linear | mean_shift | q4_none | 0.0604 | 0.0188 | 10 |
+| linear | mean_shift | q_tf | 0.1142 | 0.0514 | 10 |
+| linear | mean_shift | rf | 0.0816 | 0.0130 | 10 |
+| linear | mean_shift | trig | 0.0707 | 0.0245 | 10 |
+| linear | mean_shift | trig_full | 0.1268 | 0.0427 | 10 |
+| linear | mean_shift | trig_pair | 0.1065 | 0.0346 | 10 |
+| linear | mean_shift | trig_rp24 | 0.1747 | 0.0615 | 10 |
+| linear | rho_shift | fx_rff200 | 0.1059 | 0.0308 | 10 |
+| linear | rho_shift | gbm | 0.0657 | 0.0157 | 10 |
+| linear | rho_shift | lin | 0.0153 | 0.0081 | 10 |
+| linear | rho_shift | mlp16 | 0.0302 | 0.0113 | 10 |
+| linear | rho_shift | q1 | 0.0909 | 0.0168 | 10 |
+| linear | rho_shift | q4_none | 0.0514 | 0.0221 | 10 |
+| linear | rho_shift | q_tf | 0.1038 | 0.0367 | 10 |
+| linear | rho_shift | rf | 0.0798 | 0.0154 | 10 |
+| linear | rho_shift | trig | 0.0585 | 0.0260 | 10 |
+| linear | rho_shift | trig_full | 0.1072 | 0.0307 | 10 |
+| linear | rho_shift | trig_pair | 0.0906 | 0.0325 | 10 |
+| linear | rho_shift | trig_rp24 | 0.1427 | 0.0406 | 10 |
+| linear | scale_shift | fx_rff200 | 0.3124 | 0.0275 | 10 |
+| linear | scale_shift | gbm | 0.1213 | 0.0188 | 10 |
+| linear | scale_shift | lin | 0.0143 | 0.0066 | 10 |
+| linear | scale_shift | mlp16 | 0.0666 | 0.0213 | 10 |
+| linear | scale_shift | q1 | 0.1999 | 0.0557 | 10 |
+| linear | scale_shift | q4_none | 0.1444 | 0.0328 | 10 |
+| linear | scale_shift | q_tf | 0.2174 | 0.0775 | 10 |
+| linear | scale_shift | rf | 0.1457 | 0.0288 | 10 |
+| linear | scale_shift | trig | 0.1722 | 0.0708 | 10 |
+| linear | scale_shift | trig_full | 0.2552 | 0.0531 | 10 |
+| linear | scale_shift | trig_pair | 0.2262 | 0.0499 | 10 |
+| linear | scale_shift | trig_rp24 | 0.3006 | 0.0710 | 10 |
+| linear | snr_x2 | fx_rff200 | 0.3629 | 0.0568 | 10 |
+| linear | snr_x2 | gbm | 0.2615 | 0.0293 | 10 |
+| linear | snr_x2 | lin | 0.1684 | 0.0324 | 10 |
+| linear | snr_x2 | mlp16 | 0.1999 | 0.0273 | 10 |
+| linear | snr_x2 | q1 | 0.3338 | 0.0867 | 10 |
+| linear | snr_x2 | q4_none | 0.2541 | 0.0545 | 10 |
+| linear | snr_x2 | q_tf | 0.3608 | 0.0973 | 10 |
+| linear | snr_x2 | rf | 0.2729 | 0.0272 | 10 |
+| linear | snr_x2 | trig | 0.2735 | 0.0616 | 10 |
+| linear | snr_x2 | trig_full | 0.4009 | 0.1006 | 10 |
+| linear | snr_x2 | trig_pair | 0.3639 | 0.0704 | 10 |
+| linear | snr_x2 | trig_rp24 | 0.4801 | 0.1179 | 10 |
+| pair_dense | heavy_cens | fx_rff200 | 0.0640 | 0.0142 | 10 |
+| pair_dense | heavy_cens | gbm | 0.0957 | 0.0138 | 10 |
+| pair_dense | heavy_cens | lin | 0.1067 | 0.0101 | 10 |
+| pair_dense | heavy_cens | mlp16 | 0.0620 | 0.0255 | 10 |
+| pair_dense | heavy_cens | q1 | 0.1014 | 0.0199 | 10 |
+| pair_dense | heavy_cens | q4_none | 0.1106 | 0.0111 | 10 |
+| pair_dense | heavy_cens | q_tf | 0.0986 | 0.0297 | 10 |
+| pair_dense | heavy_cens | rf | 0.0872 | 0.0141 | 10 |
+| pair_dense | heavy_cens | trig | 0.1133 | 0.0096 | 10 |
+| pair_dense | heavy_cens | trig_full | 0.0915 | 0.0208 | 10 |
+| pair_dense | heavy_cens | trig_pair | 0.0959 | 0.0206 | 10 |
+| pair_dense | heavy_cens | trig_rp24 | 0.1077 | 0.0132 | 10 |
+| pair_dense | mean_shift | fx_rff200 | 0.2387 | 0.0721 | 10 |
+| pair_dense | mean_shift | gbm | 0.2188 | 0.0375 | 10 |
+| pair_dense | mean_shift | lin | 0.2815 | 0.0449 | 10 |
+| pair_dense | mean_shift | mlp16 | 0.2075 | 0.1415 | 10 |
+| pair_dense | mean_shift | q1 | 0.2613 | 0.0772 | 10 |
+| pair_dense | mean_shift | q4_none | 0.2694 | 0.0448 | 10 |
+| pair_dense | mean_shift | q_tf | 0.2756 | 0.0798 | 10 |
+| pair_dense | mean_shift | rf | 0.2155 | 0.0356 | 10 |
+| pair_dense | mean_shift | trig | 0.2782 | 0.0485 | 10 |
+| pair_dense | mean_shift | trig_full | 0.2556 | 0.0582 | 10 |
+| pair_dense | mean_shift | trig_pair | 0.2931 | 0.0626 | 10 |
+| pair_dense | mean_shift | trig_rp24 | 0.2830 | 0.0370 | 10 |
+| pair_dense | rho_shift | fx_rff200 | 0.1356 | 0.0392 | 10 |
+| pair_dense | rho_shift | gbm | 0.1297 | 0.0177 | 10 |
+| pair_dense | rho_shift | lin | 0.1516 | 0.0111 | 10 |
+| pair_dense | rho_shift | mlp16 | 0.1252 | 0.0596 | 10 |
+| pair_dense | rho_shift | q1 | 0.1559 | 0.0411 | 10 |
+| pair_dense | rho_shift | q4_none | 0.1567 | 0.0222 | 10 |
+| pair_dense | rho_shift | q_tf | 0.1563 | 0.0387 | 10 |
+| pair_dense | rho_shift | rf | 0.1236 | 0.0160 | 10 |
+| pair_dense | rho_shift | trig | 0.1537 | 0.0221 | 10 |
+| pair_dense | rho_shift | trig_full | 0.1444 | 0.0303 | 10 |
+| pair_dense | rho_shift | trig_pair | 0.1601 | 0.0298 | 10 |
+| pair_dense | rho_shift | trig_rp24 | 0.1628 | 0.0209 | 10 |
+| pair_dense | scale_shift | fx_rff200 | 0.4343 | 0.0639 | 10 |
+| pair_dense | scale_shift | gbm | 0.4028 | 0.0398 | 10 |
+| pair_dense | scale_shift | lin | 0.4918 | 0.0302 | 10 |
+| pair_dense | scale_shift | mlp16 | 0.3160 | 0.1261 | 10 |
+| pair_dense | scale_shift | q1 | 0.4869 | 0.0866 | 10 |
+| pair_dense | scale_shift | q4_none | 0.5033 | 0.0394 | 10 |
+| pair_dense | scale_shift | q_tf | 0.4854 | 0.0880 | 10 |
+| pair_dense | scale_shift | rf | 0.3750 | 0.0389 | 10 |
+| pair_dense | scale_shift | trig | 0.5077 | 0.0356 | 10 |
+| pair_dense | scale_shift | trig_full | 0.4802 | 0.0679 | 10 |
+| pair_dense | scale_shift | trig_pair | 0.5198 | 0.0859 | 10 |
+| pair_dense | scale_shift | trig_rp24 | 0.5086 | 0.0373 | 10 |
+| pair_dense | snr_x2 | fx_rff200 | 0.3078 | 0.0415 | 10 |
+| pair_dense | snr_x2 | gbm | 0.3642 | 0.0310 | 10 |
+| pair_dense | snr_x2 | lin | 0.4185 | 0.0295 | 10 |
+| pair_dense | snr_x2 | mlp16 | 0.2581 | 0.0844 | 10 |
+| pair_dense | snr_x2 | q1 | 0.4219 | 0.0808 | 10 |
+| pair_dense | snr_x2 | q4_none | 0.4404 | 0.0287 | 10 |
+| pair_dense | snr_x2 | q_tf | 0.4211 | 0.0768 | 10 |
+| pair_dense | snr_x2 | rf | 0.3412 | 0.0278 | 10 |
+| pair_dense | snr_x2 | trig | 0.4493 | 0.0328 | 10 |
+| pair_dense | snr_x2 | trig_full | 0.4002 | 0.0603 | 10 |
+| pair_dense | snr_x2 | trig_pair | 0.4288 | 0.0512 | 10 |
+| pair_dense | snr_x2 | trig_rp24 | 0.4407 | 0.0260 | 10 |
+| pair_sparse | heavy_cens | fx_rff200 | 0.0633 | 0.0094 | 10 |
+| pair_sparse | heavy_cens | gbm | 0.0854 | 0.0145 | 10 |
+| pair_sparse | heavy_cens | lin | 0.1143 | 0.0091 | 10 |
+| pair_sparse | heavy_cens | mlp16 | 0.0696 | 0.0305 | 10 |
+| pair_sparse | heavy_cens | q1 | 0.0951 | 0.0354 | 10 |
+| pair_sparse | heavy_cens | q4_none | 0.1198 | 0.0116 | 10 |
+| pair_sparse | heavy_cens | q_tf | 0.0805 | 0.0243 | 10 |
+| pair_sparse | heavy_cens | rf | 0.0884 | 0.0110 | 10 |
+| pair_sparse | heavy_cens | trig | 0.1183 | 0.0095 | 10 |
+| pair_sparse | heavy_cens | trig_full | 0.1035 | 0.0193 | 10 |
+| pair_sparse | heavy_cens | trig_pair | 0.1037 | 0.0137 | 10 |
+| pair_sparse | heavy_cens | trig_rp24 | 0.1172 | 0.0111 | 10 |
+| pair_sparse | mean_shift | fx_rff200 | 0.2274 | 0.0254 | 10 |
+| pair_sparse | mean_shift | gbm | 0.2444 | 0.0472 | 10 |
+| pair_sparse | mean_shift | lin | 0.3272 | 0.0431 | 10 |
+| pair_sparse | mean_shift | mlp16 | 0.1947 | 0.0608 | 10 |
+| pair_sparse | mean_shift | q1 | 0.2797 | 0.1017 | 10 |
+| pair_sparse | mean_shift | q4_none | 0.3212 | 0.0235 | 10 |
+| pair_sparse | mean_shift | q_tf | 0.2661 | 0.0801 | 10 |
+| pair_sparse | mean_shift | rf | 0.2503 | 0.0254 | 10 |
+| pair_sparse | mean_shift | trig | 0.3188 | 0.0212 | 10 |
+| pair_sparse | mean_shift | trig_full | 0.3124 | 0.0425 | 10 |
+| pair_sparse | mean_shift | trig_pair | 0.3100 | 0.0433 | 10 |
+| pair_sparse | mean_shift | trig_rp24 | 0.3383 | 0.0509 | 10 |
+| pair_sparse | rho_shift | fx_rff200 | 0.1128 | 0.0264 | 10 |
+| pair_sparse | rho_shift | gbm | 0.1538 | 0.0182 | 10 |
+| pair_sparse | rho_shift | lin | 0.1723 | 0.0249 | 10 |
+| pair_sparse | rho_shift | mlp16 | 0.1443 | 0.0396 | 10 |
+| pair_sparse | rho_shift | q1 | 0.1549 | 0.0643 | 10 |
+| pair_sparse | rho_shift | q4_none | 0.1733 | 0.0185 | 10 |
+| pair_sparse | rho_shift | q_tf | 0.1554 | 0.0636 | 10 |
+| pair_sparse | rho_shift | rf | 0.1456 | 0.0108 | 10 |
+| pair_sparse | rho_shift | trig | 0.1711 | 0.0220 | 10 |
+| pair_sparse | rho_shift | trig_full | 0.1665 | 0.0357 | 10 |
+| pair_sparse | rho_shift | trig_pair | 0.1708 | 0.0266 | 10 |
+| pair_sparse | rho_shift | trig_rp24 | 0.1808 | 0.0301 | 10 |
+| pair_sparse | scale_shift | fx_rff200 | 0.5239 | 0.0722 | 10 |
+| pair_sparse | scale_shift | gbm | 0.4270 | 0.0348 | 10 |
+| pair_sparse | scale_shift | lin | 0.5635 | 0.0342 | 10 |
+| pair_sparse | scale_shift | mlp16 | 0.3729 | 0.0990 | 10 |
+| pair_sparse | scale_shift | q1 | 0.5375 | 0.1562 | 10 |
+| pair_sparse | scale_shift | q4_none | 0.5915 | 0.0287 | 10 |
+| pair_sparse | scale_shift | q_tf | 0.5029 | 0.1088 | 10 |
+| pair_sparse | scale_shift | rf | 0.4276 | 0.0243 | 10 |
+| pair_sparse | scale_shift | trig | 0.5868 | 0.0293 | 10 |
+| pair_sparse | scale_shift | trig_full | 0.5864 | 0.0719 | 10 |
+| pair_sparse | scale_shift | trig_pair | 0.6066 | 0.0779 | 10 |
+| pair_sparse | scale_shift | trig_rp24 | 0.6121 | 0.0500 | 10 |
+| pair_sparse | snr_x2 | fx_rff200 | 0.3287 | 0.0502 | 10 |
+| pair_sparse | snr_x2 | gbm | 0.3948 | 0.0306 | 10 |
+| pair_sparse | snr_x2 | lin | 0.4699 | 0.0390 | 10 |
+| pair_sparse | snr_x2 | mlp16 | 0.3051 | 0.0900 | 10 |
+| pair_sparse | snr_x2 | q1 | 0.4301 | 0.1361 | 10 |
+| pair_sparse | snr_x2 | q4_none | 0.4989 | 0.0326 | 10 |
+| pair_sparse | snr_x2 | q_tf | 0.3876 | 0.1330 | 10 |
+| pair_sparse | snr_x2 | rf | 0.3817 | 0.0238 | 10 |
+| pair_sparse | snr_x2 | trig | 0.4944 | 0.0349 | 10 |
+| pair_sparse | snr_x2 | trig_full | 0.4768 | 0.0812 | 10 |
+| pair_sparse | snr_x2 | trig_pair | 0.4843 | 0.0564 | 10 |
+| pair_sparse | snr_x2 | trig_rp24 | 0.5062 | 0.0509 | 10 |
+| teacher | heavy_cens | fx_rff200 | 0.0953 | 0.0073 | 10 |
+| teacher | heavy_cens | gbm | 0.0927 | 0.0054 | 10 |
+| teacher | heavy_cens | lin | 0.1112 | 0.0092 | 10 |
+| teacher | heavy_cens | mlp16 | 0.0943 | 0.0052 | 10 |
+| teacher | heavy_cens | q1 | 0.0511 | 0.0164 | 10 |
+| teacher | heavy_cens | q4_none | 0.0804 | 0.0045 | 10 |
+| teacher | heavy_cens | q_tf | 0.0722 | 0.0171 | 10 |
+| teacher | heavy_cens | rf | 0.0867 | 0.0085 | 10 |
+| teacher | heavy_cens | trig | 0.0882 | 0.0110 | 10 |
+| teacher | heavy_cens | trig_full | 0.0846 | 0.0106 | 10 |
+| teacher | heavy_cens | trig_pair | 0.0789 | 0.0136 | 10 |
+| teacher | heavy_cens | trig_rp24 | 0.1064 | 0.0095 | 10 |
+| teacher | mean_shift | fx_rff200 | 0.1683 | 0.0219 | 10 |
+| teacher | mean_shift | gbm | 0.1422 | 0.0157 | 10 |
+| teacher | mean_shift | lin | 0.1716 | 0.0259 | 10 |
+| teacher | mean_shift | mlp16 | 0.1383 | 0.0161 | 10 |
+| teacher | mean_shift | q1 | 0.0752 | 0.0230 | 10 |
+| teacher | mean_shift | q4_none | 0.1222 | 0.0151 | 10 |
+| teacher | mean_shift | q_tf | 0.1111 | 0.0280 | 10 |
+| teacher | mean_shift | rf | 0.1292 | 0.0167 | 10 |
+| teacher | mean_shift | trig | 0.1355 | 0.0154 | 10 |
+| teacher | mean_shift | trig_full | 0.1450 | 0.0322 | 10 |
+| teacher | mean_shift | trig_pair | 0.1405 | 0.0291 | 10 |
+| teacher | mean_shift | trig_rp24 | 0.1867 | 0.0310 | 10 |
+| teacher | rho_shift | fx_rff200 | 0.1294 | 0.0157 | 10 |
+| teacher | rho_shift | gbm | 0.1218 | 0.0107 | 10 |
+| teacher | rho_shift | lin | 0.1490 | 0.0121 | 10 |
+| teacher | rho_shift | mlp16 | 0.1231 | 0.0086 | 10 |
+| teacher | rho_shift | q1 | 0.0730 | 0.0203 | 10 |
+| teacher | rho_shift | q4_none | 0.1092 | 0.0123 | 10 |
+| teacher | rho_shift | q_tf | 0.1025 | 0.0298 | 10 |
+| teacher | rho_shift | rf | 0.1140 | 0.0124 | 10 |
+| teacher | rho_shift | trig | 0.1220 | 0.0189 | 10 |
+| teacher | rho_shift | trig_full | 0.1259 | 0.0254 | 10 |
+| teacher | rho_shift | trig_pair | 0.1197 | 0.0271 | 10 |
+| teacher | rho_shift | trig_rp24 | 0.1616 | 0.0148 | 10 |
+| teacher | scale_shift | fx_rff200 | 0.1692 | 0.0132 | 10 |
+| teacher | scale_shift | gbm | 0.1405 | 0.0138 | 10 |
+| teacher | scale_shift | lin | 0.1939 | 0.0138 | 10 |
+| teacher | scale_shift | mlp16 | 0.1482 | 0.0136 | 10 |
+| teacher | scale_shift | q1 | 0.0767 | 0.0216 | 10 |
+| teacher | scale_shift | q4_none | 0.1226 | 0.0151 | 10 |
+| teacher | scale_shift | q_tf | 0.1064 | 0.0187 | 10 |
+| teacher | scale_shift | rf | 0.1335 | 0.0174 | 10 |
+| teacher | scale_shift | trig | 0.1348 | 0.0224 | 10 |
+| teacher | scale_shift | trig_full | 0.1346 | 0.0241 | 10 |
+| teacher | scale_shift | trig_pair | 0.1267 | 0.0261 | 10 |
+| teacher | scale_shift | trig_rp24 | 0.1754 | 0.0147 | 10 |
+| teacher | snr_x2 | fx_rff200 | 0.4833 | 0.0575 | 10 |
+| teacher | snr_x2 | gbm | 0.4185 | 0.0438 | 10 |
+| teacher | snr_x2 | lin | 0.4978 | 0.0522 | 10 |
+| teacher | snr_x2 | mlp16 | 0.4494 | 0.0550 | 10 |
+| teacher | snr_x2 | q1 | 0.3228 | 0.0707 | 10 |
+| teacher | snr_x2 | q4_none | 0.4269 | 0.0689 | 10 |
+| teacher | snr_x2 | q_tf | 0.4099 | 0.0877 | 10 |
+| teacher | snr_x2 | rf | 0.4102 | 0.0482 | 10 |
+| teacher | snr_x2 | trig | 0.4467 | 0.0642 | 10 |
+| teacher | snr_x2 | trig_full | 0.4775 | 0.0785 | 10 |
+| teacher | snr_x2 | trig_pair | 0.4623 | 0.0812 | 10 |
+| teacher | snr_x2 | trig_rp24 | 0.5287 | 0.0765 | 10 |
+
+| mech | shift | A | B | n | delta | ci_lo | ci_hi | p_holm | result |
+|---|---|---|---|---|---|---|---|---|---|
+| additive | heavy_cens | q1 | trig_full | 10 | -0.0135 | -0.0264 | -0.0007 | 1.0000 | not supported |
+| additive | mean_shift | q1 | trig_full | 10 | -0.0342 | -0.0659 | -0.0024 | 1.0000 | not supported |
+| additive | rho_shift | q1 | trig_full | 10 | -0.0052 | -0.0171 | 0.0067 | 1.0000 | not supported |
+| additive | scale_shift | q1 | trig_full | 10 | -0.0265 | -0.0727 | 0.0197 | 1.0000 | not supported |
+| additive | snr_x2 | q1 | trig_full | 10 | 0.0039 | -0.0237 | 0.0316 | 1.0000 | not supported |
+| high_dense | heavy_cens | q1 | trig_full | 10 | -0.0011 | -0.0044 | 0.0023 | 1.0000 | not supported |
+| high_dense | mean_shift | q1 | trig_full | 10 | -0.0051 | -0.0106 | 0.0004 | 1.0000 | not supported |
+| high_dense | rho_shift | q1 | trig_full | 10 | -0.0016 | -0.0076 | 0.0044 | 1.0000 | not supported |
+| high_dense | scale_shift | q1 | trig_full | 10 | 0.0041 | -0.0136 | 0.0218 | 1.0000 | not supported |
+| high_dense | snr_x2 | q1 | trig_full | 10 | -0.0008 | -0.0119 | 0.0103 | 1.0000 | not supported |
+| high_sparse | heavy_cens | q1 | trig_full | 10 | -0.0071 | -0.0157 | 0.0015 | 1.0000 | not supported |
+| high_sparse | mean_shift | q1 | trig_full | 10 | -0.0094 | -0.0320 | 0.0132 | 1.0000 | not supported |
+| high_sparse | rho_shift | q1 | trig_full | 10 | -0.0192 | -0.0416 | 0.0033 | 1.0000 | not supported |
+| high_sparse | scale_shift | q1 | trig_full | 10 | -0.0532 | -0.1270 | 0.0207 | 1.0000 | not supported |
+| high_sparse | snr_x2 | q1 | trig_full | 10 | -0.0125 | -0.0304 | 0.0054 | 1.0000 | not supported |
+| linear | heavy_cens | q1 | trig_full | 10 | 0.0127 | -0.0044 | 0.0298 | 1.0000 | not supported |
+| linear | mean_shift | q1 | trig_full | 10 | 0.0259 | -0.0027 | 0.0546 | 1.0000 | not supported |
+| linear | rho_shift | q1 | trig_full | 10 | 0.0163 | -0.0048 | 0.0374 | 1.0000 | not supported |
+| linear | scale_shift | q1 | trig_full | 10 | 0.0553 | 0.0220 | 0.0887 | 0.2352 | not supported |
+| linear | snr_x2 | q1 | trig_full | 10 | 0.0671 | 0.0131 | 0.1211 | 0.9745 | not supported |
+| pair_dense | heavy_cens | q1 | trig_full | 10 | -0.0099 | -0.0310 | 0.0112 | 1.0000 | not supported |
+| pair_dense | mean_shift | q1 | trig_full | 10 | -0.0056 | -0.0494 | 0.0381 | 1.0000 | not supported |
+| pair_dense | rho_shift | q1 | trig_full | 10 | -0.0114 | -0.0321 | 0.0092 | 1.0000 | not supported |
+| pair_dense | scale_shift | q1 | trig_full | 10 | -0.0066 | -0.0743 | 0.0610 | 1.0000 | not supported |
+| pair_dense | snr_x2 | q1 | trig_full | 10 | -0.0216 | -0.0852 | 0.0420 | 1.0000 | not supported |
+| pair_sparse | heavy_cens | q1 | trig_full | 10 | 0.0083 | -0.0226 | 0.0393 | 1.0000 | not supported |
+| pair_sparse | mean_shift | q1 | trig_full | 10 | 0.0327 | -0.0393 | 0.1048 | 1.0000 | not supported |
+| pair_sparse | rho_shift | q1 | trig_full | 10 | 0.0116 | -0.0311 | 0.0542 | 1.0000 | not supported |
+| pair_sparse | scale_shift | q1 | trig_full | 10 | 0.0490 | -0.0594 | 0.1573 | 1.0000 | not supported |
+| pair_sparse | snr_x2 | q1 | trig_full | 10 | 0.0467 | -0.0465 | 0.1399 | 1.0000 | not supported |
+| teacher | heavy_cens | q1 | trig_full | 10 | 0.0335 | 0.0245 | 0.0425 | 0.0009 | A better (supported) |
+| teacher | mean_shift | q1 | trig_full | 10 | 0.0699 | 0.0519 | 0.0879 | 0.0007 | A better (supported) |
+| teacher | rho_shift | q1 | trig_full | 10 | 0.0529 | 0.0401 | 0.0657 | 0.0004 | A better (supported) |
+| teacher | scale_shift | q1 | trig_full | 10 | 0.0579 | 0.0419 | 0.0740 | 0.0011 | A better (supported) |
+| teacher | snr_x2 | q1 | trig_full | 10 | 0.1548 | 0.1113 | 0.1982 | 0.0012 | A better (supported) |
+| additive | heavy_cens | q1 | lin | 10 | 0.0060 | -0.0133 | 0.0253 | 1.0000 | not supported |
+| additive | mean_shift | q1 | lin | 10 | 0.0656 | 0.0232 | 0.1080 | 0.3353 | not supported |
+| additive | rho_shift | q1 | lin | 10 | 0.0187 | -0.0056 | 0.0430 | 1.0000 | not supported |
+| additive | scale_shift | q1 | lin | 10 | 0.0932 | 0.0345 | 0.1519 | 0.2965 | not supported |
+| additive | snr_x2 | q1 | lin | 10 | 0.0073 | -0.0460 | 0.0606 | 1.0000 | not supported |
+| high_dense | heavy_cens | q1 | lin | 10 | -0.0044 | -0.0102 | 0.0015 | 1.0000 | not supported |
+| high_dense | mean_shift | q1 | lin | 10 | -0.0167 | -0.0331 | -0.0003 | 1.0000 | not supported |
+| high_dense | rho_shift | q1 | lin | 10 | -0.0135 | -0.0392 | 0.0123 | 1.0000 | not supported |
+| high_dense | scale_shift | q1 | lin | 10 | -0.0307 | -0.0484 | -0.0130 | 0.1899 | not supported |
+| high_dense | snr_x2 | q1 | lin | 10 | -0.0202 | -0.0297 | -0.0106 | 0.0560 | not supported |
+| high_sparse | heavy_cens | q1 | lin | 10 | -0.0124 | -0.0221 | -0.0027 | 0.8810 | not supported |
+| high_sparse | mean_shift | q1 | lin | 10 | -0.0212 | -0.0536 | 0.0112 | 1.0000 | not supported |
+| high_sparse | rho_shift | q1 | lin | 10 | -0.0291 | -0.0617 | 0.0035 | 1.0000 | not supported |
+| high_sparse | scale_shift | q1 | lin | 10 | -0.0770 | -0.1562 | 0.0023 | 1.0000 | not supported |
+| high_sparse | snr_x2 | q1 | lin | 10 | -0.0383 | -0.0612 | -0.0154 | 0.2279 | not supported |
+| linear | heavy_cens | q1 | lin | 10 | -0.0404 | -0.0546 | -0.0261 | 0.0068 | B better (supported) |
+| linear | mean_shift | q1 | lin | 10 | -0.0900 | -0.1130 | -0.0671 | 0.0006 | B better (supported) |
+| linear | rho_shift | q1 | lin | 10 | -0.0757 | -0.0876 | -0.0638 | 0.0000 | B better (supported) |
+| linear | scale_shift | q1 | lin | 10 | -0.1855 | -0.2255 | -0.1456 | 0.0002 | B better (supported) |
+| linear | snr_x2 | q1 | lin | 10 | -0.1654 | -0.2213 | -0.1094 | 0.0051 | B better (supported) |
+| pair_dense | heavy_cens | q1 | lin | 10 | 0.0053 | -0.0115 | 0.0222 | 1.0000 | not supported |
+| pair_dense | mean_shift | q1 | lin | 10 | 0.0203 | -0.0243 | 0.0648 | 1.0000 | not supported |
+| pair_dense | rho_shift | q1 | lin | 10 | -0.0043 | -0.0307 | 0.0221 | 1.0000 | not supported |
+| pair_dense | scale_shift | q1 | lin | 10 | 0.0049 | -0.0502 | 0.0600 | 1.0000 | not supported |
+| pair_dense | snr_x2 | q1 | lin | 10 | -0.0033 | -0.0538 | 0.0472 | 1.0000 | not supported |
+| pair_sparse | heavy_cens | q1 | lin | 10 | 0.0192 | -0.0100 | 0.0484 | 1.0000 | not supported |
+| pair_sparse | mean_shift | q1 | lin | 10 | 0.0475 | -0.0298 | 0.1249 | 1.0000 | not supported |
+| pair_sparse | rho_shift | q1 | lin | 10 | 0.0174 | -0.0284 | 0.0632 | 1.0000 | not supported |
+| pair_sparse | scale_shift | q1 | lin | 10 | 0.0260 | -0.0828 | 0.1348 | 1.0000 | not supported |
+| pair_sparse | snr_x2 | q1 | lin | 10 | 0.0398 | -0.0543 | 0.1339 | 1.0000 | not supported |
+| teacher | heavy_cens | q1 | lin | 10 | 0.0602 | 0.0455 | 0.0748 | 0.0004 | A better (supported) |
+| teacher | mean_shift | q1 | lin | 10 | 0.0964 | 0.0700 | 0.1228 | 0.0011 | A better (supported) |
+| teacher | rho_shift | q1 | lin | 10 | 0.0760 | 0.0581 | 0.0938 | 0.0003 | A better (supported) |
+| teacher | scale_shift | q1 | lin | 10 | 0.1172 | 0.0968 | 0.1376 | 0.0000 | A better (supported) |
+| teacher | snr_x2 | q1 | lin | 10 | 0.1750 | 0.1270 | 0.2230 | 0.0011 | A better (supported) |
+
+### S21.4 Operating characteristics of the three-test rule (Monte Carlo on the real design)
+
+Variance components (calibrated so that the simulated plot-bootstrap and two-way bootstrap standard errors equal those of the
+real baseline-circuit minus linear-head contrast): {"s_plot2": 0.0003177, "s_leaf2": 5.88e-05, "s_date2": 0.0003901, "s_int2": 0.0007352, "s_rep2_leaf": 0.003482, "mean_intervals_per_leaf": 4.3869565, "n_intervals": 2018, "n_leaves": 460, "n_plots": 81, "n_dates": 45, "real_delta_leaf": -0.0460675, "real_L1_se": 0.0123525, "real_L2_se": 0.0055328, "sim_L1_se": 0.0123625, "sim_L2_se": 0.005359, "calibrated": true, "check_pigeonhole_sd_ref_vs_vec": [0.005601760680415576, 0.005769582472032701]}.
+400 data sets per condition, B = 1,000 per test; rejection rates at effect 0 are type I errors, otherwise power; coverage of
+the 95% intervals:
+
+| regime | effect | L1 | L2 | L3 | unanimous | any | L1_cover | L2_cover | L1_width |
+|---|---|---|---|---|---|---|---|---|---|
+| date_x2 | 0.000 | 0.393 | 0.040 | 0.290 | 0.040 | 0.395 | 0.603 | 0.958 | 0.051 |
+| date_x2 | 0.010 | 0.458 | 0.098 | 0.378 | 0.098 | 0.460 | 0.520 | 0.917 | 0.051 |
+| date_x2 | 0.020 | 0.510 | 0.095 | 0.432 | 0.095 | 0.515 | 0.552 | 0.950 | 0.051 |
+| date_x2 | 0.030 | 0.632 | 0.215 | 0.555 | 0.215 | 0.637 | 0.575 | 0.940 | 0.052 |
+| date_x2 | 0.050 | 0.810 | 0.370 | 0.762 | 0.370 | 0.812 | 0.637 | 0.953 | 0.052 |
+| date_x2 | 0.080 | 0.948 | 0.762 | 0.935 | 0.762 | 0.950 | 0.598 | 0.955 | 0.054 |
+| estimated | 0.000 | 0.300 | 0.037 | 0.205 | 0.037 | 0.305 | 0.690 | 0.960 | 0.048 |
+| estimated | 0.010 | 0.400 | 0.070 | 0.300 | 0.070 | 0.403 | 0.652 | 0.943 | 0.049 |
+| estimated | 0.020 | 0.500 | 0.152 | 0.422 | 0.152 | 0.505 | 0.667 | 0.927 | 0.048 |
+| estimated | 0.030 | 0.623 | 0.268 | 0.510 | 0.268 | 0.623 | 0.715 | 0.950 | 0.049 |
+| estimated | 0.050 | 0.843 | 0.568 | 0.792 | 0.568 | 0.843 | 0.675 | 0.953 | 0.049 |
+| estimated | 0.080 | 0.985 | 0.905 | 0.983 | 0.905 | 0.985 | 0.725 | 0.960 | 0.053 |
+| no_date | 0.000 | 0.048 | 0.022 | 0.018 | 0.013 | 0.048 | 0.953 | 0.975 | 0.047 |
+| no_date | 0.010 | 0.128 | 0.085 | 0.072 | 0.055 | 0.138 | 0.940 | 0.968 | 0.046 |
+| no_date | 0.020 | 0.412 | 0.320 | 0.268 | 0.240 | 0.422 | 0.920 | 0.963 | 0.046 |
+| no_date | 0.030 | 0.705 | 0.630 | 0.580 | 0.545 | 0.723 | 0.940 | 0.958 | 0.046 |
+| no_date | 0.050 | 0.990 | 0.968 | 0.965 | 0.950 | 0.990 | 0.940 | 0.960 | 0.047 |
+| no_date | 0.080 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 0.963 | 0.963 | 0.049 |
+
+Minimum detectable effect at 80% power (nats per leaf, grid 0.01-0.08): {"date_x2_L1": 0.05, "date_x2_L2": null, "date_x2_L3": 0.08, "date_x2_unanimous": null, "estimated_L1": 0.05, "estimated_L2": 0.08, "estimated_L3": 0.08, "estimated_unanimous": 0.08, "no_date_L1": 0.05, "no_date_L2": 0.05, "no_date_L3": 0.05, "no_date_unanimous": 0.05}
+
+### S21.5 Numerical audit
+A1. Experiment II repeated with 20,000 resamples (planned: 2,000):
+
+| contrast | A | B_ | delta | L1_ci_lo | L1_ci_hi | L1_p | L2_delta | L2_ci_lo | L2_ci_hi | L2_p | L3_p | L3_delta | L1_p_holm | L2_p_holm | L3_p_holm | classification | published_classification_B2000 | published_L1_ci_lo | published_L1_ci_hi | published_L1_p_holm | published_L2_p_holm |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| GP1 | R | cal | 0.1470 | 0.0739 | 0.2169 | 0.0003 | 0.0335 | 0.0013 | 0.0682 | 0.0433 | 0.0095 | 0.1470 | 0.0024 | 0.3024 | 0.0762 | inconclusive | inconclusive | 0.0743 | 0.2148 | 0.0090 | 0.3198 |
+| GP2 | YR | Y | 0.1443 | 0.0722 | 0.2140 | 0.0004 | 0.0329 | 0.0028 | 0.0670 | 0.0360 | 0.0151 | 0.1444 | 0.0024 | 0.2880 | 0.0985 | inconclusive | inconclusive | 0.0737 | 0.2136 | 0.0090 | 0.3198 |
+| GP3 | DR | D | 0.1083 | 0.0388 | 0.1767 | 0.0031 | 0.0247 | -0.0020 | 0.0549 | 0.0675 | 0.0337 | 0.1084 | 0.0124 | 0.3024 | 0.1008 | inconclusive | inconclusive | 0.0393 | 0.1776 | 0.0090 | 0.3198 |
+| GP4 | R42 | cal | 0.1385 | 0.0676 | 0.2051 | 0.0003 | 0.0316 | 0.0006 | 0.0658 | 0.0460 | 0.0141 | 0.1385 | 0.0024 | 0.3024 | 0.0985 | inconclusive | inconclusive | 0.0691 | 0.2061 | 0.0090 | 0.3198 |
+| GP5 | YR42 | Y | 0.1298 | 0.0604 | 0.1957 | 0.0005 | 0.0296 | 0.0011 | 0.0625 | 0.0432 | 0.0223 | 0.1299 | 0.0025 | 0.3024 | 0.1008 | inconclusive | inconclusive | 0.0596 | 0.1965 | 0.0090 | 0.3198 |
+| GP6 | DR42 | D | 0.0947 | 0.0291 | 0.1586 | 0.0055 | 0.0216 | -0.0035 | 0.0500 | 0.0882 | 0.0361 | 0.0947 | 0.0165 | 0.3024 | 0.1008 | inconclusive | inconclusive | 0.0313 | 0.1600 | 0.0150 | 0.3198 |
+| GP7 | DDmgR | DDmg | 0.0754 | 0.0187 | 0.1344 | 0.0111 | 0.0172 | -0.0032 | 0.0416 | 0.0922 | 0.0202 | 0.0754 | 0.0222 | 0.3024 | 0.1008 | inconclusive | inconclusive | 0.0180 | 0.1351 | 0.0220 | 0.3198 |
+| GP8 | DDmgR42 | DDmg | 0.0717 | 0.0157 | 0.1296 | 0.0151 | 0.0164 | -0.0036 | 0.0400 | 0.1019 | 0.0249 | 0.0717 | 0.0222 | 0.3024 | 0.1008 | inconclusive | inconclusive | 0.0145 | 0.1305 | 0.0220 | 0.3198 |
+| GP9 | Dmg | cal | 0.2278 | 0.1485 | 0.3029 | 0.0001 | 0.0519 | 0.0177 | 0.0853 | 0.0073 | 0.0000 | 0.2279 | 0.0009 | 0.0657 | 0.0000 | inconclusive | inconclusive | 0.1502 | 0.3039 | 0.0090 | 0.0810 |
+
+A2. Date-aware equivalence bounds for Experiment IV (two-way bootstrap of per-interval Delta, rescaled per leaf):
+
+| A | B | mode | delta | equiv_bound_plot | equiv_bound_twoway_per_leaf | equiv_plot_0p03 | equiv_twoway_0p03 |
+|---|---|---|---|---|---|---|---|
+| q1 | lin | add | -0.0452 | 0.0649 | 0.0885 | False | False |
+| q2_L1 | lin | add | -0.0267 | 0.0428 | 0.0602 | False | False |
+| q3_noreup | lin | add | -0.0354 | 0.0507 | 0.0672 | False | False |
+| q4_none | lin | add | -0.0434 | 0.0606 | 0.0822 | False | False |
+| q4_chain | lin | add | -0.0408 | 0.0573 | 0.0804 | False | False |
+| q_zz | lin | add | -0.0385 | 0.0574 | 0.0803 | False | False |
+| q_frozen | lin | add | -0.0316 | 0.0460 | 0.0617 | False | False |
+| q1 | trig | add | -0.0005 | 0.0154 | 0.0254 | True | True |
+| q2_L1 | trig | add | 0.0181 | 0.0381 | 0.0548 | False | False |
+| q3_noreup | trig | add | 0.0094 | 0.0271 | 0.0437 | True | False |
+| q4_none | trig | add | 0.0013 | 0.0094 | 0.0222 | True | True |
+| q4_chain | trig | add | 0.0039 | 0.0190 | 0.0329 | True | False |
+| q_zz | trig | add | 0.0062 | 0.0230 | 0.0355 | True | False |
+| q_frozen | trig | add | 0.0131 | 0.0300 | 0.0459 | True | False |
+| q1 | lin | replace | -0.0297 | 0.0633 | 0.0874 | False | False |
+| q2_L1 | lin | replace | -0.0297 | 0.0582 | 0.0807 | False | False |
+| q3_noreup | lin | replace | -0.0255 | 0.0553 | 0.0745 | False | False |
+| q4_none | lin | replace | -0.0207 | 0.0473 | 0.0700 | False | False |
+| q4_chain | lin | replace | -0.0377 | 0.0739 | 0.0978 | False | False |
+| q_zz | lin | replace | -0.0362 | 0.0632 | 0.0826 | False | False |
+| q_frozen | lin | replace | -0.0193 | 0.0570 | 0.0789 | False | False |
+| q1 | trig | replace | -0.0023 | 0.0228 | 0.0408 | True | False |
+| q2_L1 | trig | replace | -0.0022 | 0.0168 | 0.0299 | True | True |
+| q3_noreup | trig | replace | 0.0020 | 0.0233 | 0.0430 | True | False |
+| q4_none | trig | replace | 0.0068 | 0.0147 | 0.0222 | True | True |
+| q4_chain | trig | replace | -0.0102 | 0.0295 | 0.0411 | True | False |
+| q_zz | trig | replace | -0.0087 | 0.0247 | 0.0367 | True | False |
+| q_frozen | trig | replace | 0.0081 | 0.0337 | 0.0610 | False | False |
+
+### S21.6 Further heads and baselines on the real data (three-test rule; families J2, J3, J4)
+
+| A | B | mode | delta | ci_lo | ci_hi | equiv_bound | L1_p_holm | L2_p_holm | L3_p_holm | classification |
+|---|---|---|---|---|---|---|---|---|---|---|
+| q1 | trig_rp24 | add | 0.0097 | -0.0068 | 0.0256 | 0.0231 | 0.4940 | 1.0000 | 1.0000 | not supported |
+| trig_rp24 | trig_full | add | 0.0355 | 0.0126 | 0.0578 | 0.0543 | 0.0130 | 0.6575 | 0.8760 | inconclusive |
+| trig_rp24 | lin | add | -0.0558 | -0.0859 | -0.0226 | 0.0813 | 0.0096 | 0.5208 | 0.0219 | inconclusive |
+| q1 | trig_rp24 | replace | 0.0210 | -0.0018 | 0.0438 | 0.0401 | 0.2852 | 1.0000 | 1.0000 | not supported |
+| trig_rp24 | trig_full | replace | 0.0036 | -0.0199 | 0.0279 | 0.0240 | 0.7829 | 1.0000 | 1.0000 | not supported |
+| trig_rp24 | lin | replace | -0.0515 | -0.1037 | 0.0061 | 0.0956 | 0.2852 | 0.8656 | 0.3099 | not supported |
+| q_tf | q1 | add | -0.0110 | -0.0250 | 0.0028 | 0.0226 | 0.4708 | 1.0000 | 1.0000 | not supported |
+| q_tf | trig | add | -0.0115 | -0.0285 | 0.0051 | 0.0258 | 0.4708 | 1.0000 | 1.0000 | not supported |
+| q_tf | trig_full | add | 0.0342 | 0.0093 | 0.0583 | 0.0548 | 0.0560 | 1.0000 | 1.0000 | not supported |
+| q_tf | lin | add | -0.0571 | -0.0855 | -0.0271 | 0.0808 | 0.0024 | 0.4032 | 0.0656 | inconclusive |
+| q_tf | q1 | replace | -0.0157 | -0.0298 | -0.0027 | 0.0273 | 0.0906 | 1.0000 | 1.0000 | not supported |
+| q_tf | trig | replace | -0.0180 | -0.0429 | 0.0071 | 0.0390 | 0.4708 | 1.0000 | 1.0000 | not supported |
+| q_tf | trig_full | replace | 0.0089 | -0.0161 | 0.0322 | 0.0285 | 0.4748 | 1.0000 | 1.0000 | not supported |
+| q_tf | lin | replace | -0.0462 | -0.0870 | -0.0014 | 0.0808 | 0.2215 | 1.0000 | 0.6718 | not supported |
+| gbm | lin | add | 0.0207 | -0.0822 | 0.1601 | 0.1352 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| gbm | q1 | add | 0.0668 | -0.0356 | 0.2028 | 0.1782 | 1.0000 | 1.0000 | 0.8780 | not supported |
+| gbm | trig_full | add | 0.1120 | 0.0037 | 0.2488 | 0.2248 | 0.2737 | 1.0000 | 0.7175 | not supported |
+| rf | lin | add | 0.0209 | -0.0815 | 0.1590 | 0.1340 | 1.0000 | 1.0000 | 1.0000 | not supported |
+| rf | q1 | add | 0.0670 | -0.0341 | 0.2011 | 0.1767 | 1.0000 | 1.0000 | 0.8780 | not supported |
+| rf | trig_full | add | 0.1122 | 0.0079 | 0.2459 | 0.2221 | 0.2576 | 1.0000 | 0.6694 | not supported |
+| gbm | lin | replace | 0.0927 | -0.0165 | 0.2312 | 0.2077 | 0.5420 | 1.0000 | 0.8780 | not supported |
+| gbm | q1 | replace | 0.1232 | 0.0160 | 0.2610 | 0.2358 | 0.1836 | 1.0000 | 0.6539 | not supported |
+| gbm | trig_full | replace | 0.1478 | 0.0392 | 0.2827 | 0.2581 | 0.0495 | 1.0000 | 0.3287 | inconclusive |
+| rf | lin | replace | 0.1013 | -0.0073 | 0.2374 | 0.2152 | 0.4422 | 1.0000 | 0.6428 | not supported |
+| rf | q1 | replace | 0.1318 | 0.0262 | 0.2665 | 0.2423 | 0.0950 | 1.0000 | 0.3287 | not supported |
+| rf | trig_full | replace | 0.1564 | 0.0510 | 0.2881 | 0.2645 | 0.0288 | 1.0000 | 0.0680 | inconclusive |
+
+Mean held-out log-likelihood per leaf, by head and mode:
+
+| head | mode | ll_per_leaf |
+|---|---|---|
+| gbm | add | -2.1887 |
+| gbm | replace | -2.1920 |
+| lin | add | -2.2095 |
+| lin | replace | -2.2847 |
+| q1 | add | -2.2555 |
+| q1 | replace | -2.3152 |
+| q_tf | add | -2.2666 |
+| q_tf | replace | -2.3309 |
+| rf | add | -2.1886 |
+| rf | replace | -2.1834 |
+| trig | add | -2.2550 |
+| trig | replace | -2.3129 |
+| trig_full | add | -2.3007 |
+| trig_full | replace | -2.3398 |
+| trig_rp24 | add | -2.2653 |
+| trig_rp24 | replace | -2.3362 |
+
+### S21.7 What the trained circuit computes (real data, 25 folds x 2 modes)
+Correlation of the circuit contribution with each control on held-out inputs, distillation R^2 of the trained circuit by
+classical Fourier features from n training inputs, and Fourier sparsity (coefficients for 90% / 99% of spectral variance);
+medians by mode:
+
+| quantity | add | replace |
+|---|---|---|
+| corr_trig_full | 0.2481 | 0.6590 |
+| corr_trig_rp24 | 0.1006 | 0.5536 |
+| corr_trig | 0.1888 | 0.6936 |
+| corr_lin | 0.0473 | 0.6949 |
+| distill_trig_n25 | -2.8497 | -28.2100 |
+| distill_trig_n50 | -0.2006 | -0.4082 |
+| distill_trig_n100 | -0.0108 | 0.5523 |
+| distill_trig_n200 | 0.0816 | 0.6181 |
+| distill_trig_n400 | 0.1241 | 0.6362 |
+| distill_trig_n800 | 0.1497 | 0.6935 |
+| distill_trig_nall | 0.1582 | 0.6971 |
+| distill_trig_pair_n25 | -0.0299 | 0.7785 |
+| distill_trig_pair_n50 | -0.1584 | 0.7059 |
+| distill_trig_pair_n100 | -24.9910 | -3414.1275 |
+| distill_trig_pair_n200 | -1.1174 | -188.0479 |
+| distill_trig_pair_n400 | 0.1189 | -0.9916 |
+| distill_trig_pair_n800 | 0.4737 | 0.6257 |
+| distill_trig_pair_nall | 0.5697 | 0.8277 |
+| distill_trig_full_n25 | 0.2705 | 0.8604 |
+| distill_trig_full_n50 | 0.3826 | 0.9598 |
+| distill_trig_full_n100 | 0.6288 | 0.9834 |
+| distill_trig_full_n200 | 0.8670 | 0.9962 |
+| distill_trig_full_n400 | 0.9796 | 0.9997 |
+| distill_trig_full_n800 | 1.0000 | 1.0000 |
+| distill_trig_full_nall | 1.0000 | 1.0000 |
+| fourier_n90 | 88.0000 | 103.0000 |
+| fourier_n99 | 196.0000 | 193.0000 |
+| fourier_nonzero | 600.0000 | 594.0000 |
+
+Per-architecture optimisation and generalisation (median over 50 refits; max_abs_diff = largest difference from the recorded
+fit, must be < 1e-9):
+
+| config | mode | gap | lbfgs_iter | jac_rank | n_effective | theta_disp | max_abs_diff |
+|---|---|---|---|---|---|---|---|
+| lin | add | 0.1283 | 300.0000 | 5.0000 | 12 |  | 0.0025 |
+| lin | replace | 0.1508 | 300.0000 | 5.0000 | 12 |  | 0.0000 |
+| q1 | add | 0.2166 | 162.0000 | 24.0000 | 24 | 2.4663 | 0.0000 |
+| q1 | replace | 0.1082 | 121.0000 | 24.0000 | 24 | 2.7344 | 0.0000 |
+| q1_L4 | add | 0.2121 | 233.0000 | 40.0000 | 40 | 4.1096 | 0.0000 |
+| q1_L4 | replace | 0.1290 | 177.0000 | 40.0000 | 40 | 4.9004 | 0.0000 |
+| q1_n6 | add | 0.2017 | 249.0000 | 36.0000 | 36 | 3.4280 | 0.0000 |
+| q1_n6 | replace | 0.1131 | 250.0000 | 36.0000 | 36 | 5.1715 | 0.0000 |
+| q2_L1 | add | 0.1750 | 103.0000 | 12.0000 | 16 | 0.3722 | 0.0000 |
+| q2_L1 | replace | 0.1562 | 90.0000 | 11.0000 | 16 | 0.2118 | 0.0000 |
+| q3_noreup | add | 0.1925 | 166.0000 | 24.0000 | 24 | 1.9524 | 0.0000 |
+| q3_noreup | replace | 0.1220 | 133.0000 | 24.0000 | 24 | 1.5670 | 0.0000 |
+| q4_chain | add | 0.1801 | 158.0000 | 24.0000 | 24 | 2.9151 | 0.0000 |
+| q4_chain | replace | 0.1042 | 153.0000 | 24.0000 | 24 | 4.7362 | 0.0000 |
+| q4_none | add | 0.1886 | 247.0000 | 24.0000 | 24 | 3.2348 | 0.0000 |
+| q4_none | replace | 0.1905 | 155.0000 | 24.0000 | 24 | 3.8075 | 0.0000 |
+| q_L3 | add | 0.2312 | 187.0000 | 32.0000 | 32 | 3.8700 | 0.0000 |
+| q_L3 | replace | 0.1340 | 182.0000 | 32.0000 | 32 | 4.6573 | 0.0000 |
+| q_L6 | add | 0.1381 | 268.0000 | 56.0000 | 56 | 4.0877 | 0.0000 |
+| q_L6 | replace | 0.1653 | 186.0000 | 56.0000 | 56 | 4.8620 | 0.0000 |
+| q_all | add | 0.2528 | 177.0000 | 24.0000 | 24 | 3.0205 | 0.0000 |
+| q_all | replace | 0.1499 | 156.0000 | 24.0000 | 24 | 3.8319 | 0.0000 |
+| q_frozen | add | 0.1954 | 77.0000 | 12.0000 | 12 | 0.0000 | 0.0000 |
+| q_frozen | replace | 0.0630 | 79.0000 | 12.0000 | 12 | 0.0000 | 0.0000 |
+| q_n2 | add | 0.1715 | 114.0000 | 12.0000 | 12 | 1.9778 | 0.0000 |
+| q_n2 | replace | 0.1593 | 87.0000 | 12.0000 | 12 | 2.4051 | 0.0000 |
+| q_n8 | add | 0.1934 | 300.0000 | 48.0000 | 48 | 4.9244 | 0.0000 |
+| q_n8 | replace | 0.1612 | 300.0000 | 48.0000 | 48 | 6.7998 | 0.0000 |
+| q_tf | add | 0.2015 | 203.0000 | 32.0000 | 32 | 3.0155 | 0.0000 |
+| q_tf | replace | 0.1683 | 188.0000 | 32.0000 | 32 | 3.5467 | 0.0000 |
+| q_zz | add | 0.2074 | 132.0000 | 30.0000 | 30 | 2.0743 | 0.0000 |
+| q_zz | replace | 0.1802 | 151.0000 | 30.0000 | 30 | 3.1802 | 0.0000 |
+| trig | add | 0.1782 | 120.0000 | 24.0000 | 24 |  | 0.0000 |
+| trig | replace | 0.1878 | 119.0000 | 24.0000 | 24 |  | 0.0000 |
+| trig_full | add | 0.2432 | 135.0000 | 400.0000 | 632 |  | 0.0000 |
+| trig_full | replace | 0.2092 | 190.0000 | 400.0000 | 632 |  | 0.0000 |
+| trig_rp24 | add | 0.1821 | 84.0000 | 32.0000 | 32 |  | 0.0000 |
+| trig_rp24 | replace | 0.1207 | 79.0000 | 32.0000 | 32 |  | 0.0000 |
+
+### S21.8 Expressivity and gradients
+Functional dimension (rank of sampled output functions; lower_bound = rank reached the sample size):
+
+| config | n | L | theory_freqs | func_dim | inputs | n_theta | n_functions | lower_bound | sec |
+|---|---|---|---|---|---|---|---|---|---|
+| q1 | 4 | 2 | 625 | 414 | 4096 | 400 | 1600 | False | 5.195 |
+| q2_L1 | 4 | 1 | 81 | 5 | 4096 | 400 | 1600 | False | 2.849 |
+| q3_noreup | 4 | 2 | 81 | 73 | 4096 | 400 | 1600 | False | 4.589 |
+| q4_none | 4 | 2 | 625 | 17 | 4096 | 400 | 1600 | False | 5.162 |
+| q4_chain | 4 | 2 | 625 | 367 | 4096 | 400 | 1600 | False | 5.046 |
+| q_all | 4 | 2 | 625 | 127 | 4096 | 400 | 1600 | False | 5.860 |
+| q_zz | 4 | 2 | 625 | 512 | 8000 | 400 | 4000 | False | 28.817 |
+| q_L3 | 4 | 3 | 2401 | 2401 | 6008 | 751 | 3004 | False | 30.630 |
+| q1_L4 | 4 | 4 | 6561 | 6561 | 16384 | 2051 | 8204 | False | 428.382 |
+| q_L6 | 4 | 6 | 28561 | 12001 | 16384 | 3000 | 12000 | True | 1055.914 |
+| q_n2 | 2 | 2 | 25 | 23 | 4096 | 400 | 800 | False | 0.896 |
+| q1_n6 | 6 | 2 | 15625 | 7166 | 16384 | 3000 | 18000 | False | 1458.759 |
+| q_n8 | 8 | 2 | 390625 | 14818 | 16384 | 3000 | 24000 | False | 3998.661 |
+| q_tf | 4 | 2 | 6561 | 643 | 16384 | 2051 | 8204 | False | 333.650 |
+
+First pass with 400 sampled thetas (kept for provenance; sample-limited for L >= 3):
+
+| config | n | L | theory_freqs | func_dim | inputs | saturated | n_outputs | sec |
+|---|---|---|---|---|---|---|---|---|
+| q1 | 4 | 2 | 625 | 414 | 4096 | False | 1600 | 37.780 |
+| q2_L1 | 4 | 1 | 81 | 5 | 4096 | False | 1600 | 36.282 |
+| q3_noreup | 4 | 2 | 81 | 73 | 4096 | False | 1600 | 38.941 |
+| q4_none | 4 | 2 | 625 | 17 | 4096 | False | 1600 | 46.046 |
+| q4_chain | 4 | 2 | 625 | 367 | 4096 | False | 1600 | 35.793 |
+| q_all | 4 | 2 | 625 | 127 | 4096 | False | 1600 | 36.656 |
+| q_zz | 4 | 2 | 625 | 512 | 4096 | False | 4000 | 90.882 |
+| q_L3 | 4 | 3 | 2401 | 1601 | 8192 | False | 1600 | 84.370 |
+| q1_L4 | 4 | 4 | 6561 | 1601 | 8192 | False | 1600 | 102.510 |
+| q_L6 | 4 | 6 | 28561 | 1601 | 8192 | False | 1600 | 89.418 |
+| q_n2 | 2 | 2 | 25 | 23 | 4096 | False | 800 | 10.930 |
+| q1_n6 | 6 | 2 | 15625 | 1762 | 8192 | False | 2400 | 158.497 |
+| q_n8 | 8 | 2 | 390625 | 2562 | 8192 | False | 3200 | 657.350 |
+| q_tf | 4 | 2 | 6561 | 643 | 8192 | False | 1600 | 51.199 |
+
+Gradient variance at random initialisation (theta ~ U(-pi, pi), 200 draws):
+
+| n | L | tf | var_mean | median_abs | q05 | q95 | frac_lt_1e3 | frac_lt_1e2 | n_params | sec | device |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 10 | 1 | False | 0.051149 | 0.002721 | 0.000004 | 0.512728 | 0.392500 | 0.635000 | 10 | 14.307505 | cuda |
+| 10 | 2 | False | 0.048068 | 0.055117 | 0.003521 | 0.455931 | 0.014500 | 0.129000 | 30 | 28.786718 | cuda |
+| 10 | 4 | False | 0.007972 | 0.052083 | 0.005052 | 0.180137 | 0.010643 | 0.106357 | 70 | 57.571377 | cuda |
+| 10 | 6 | False | 0.006192 | 0.050634 | 0.004850 | 0.157469 | 0.010136 | 0.104182 | 110 | 90.289072 | cuda |
+| 10 | 8 | False | 0.005943 | 0.049910 | 0.004673 | 0.154201 | 0.010133 | 0.108467 | 150 | 115.548077 | cuda |
+| 2 | 1 | False | 0.398002 | 0.399392 | 0.029045 | 1.373541 | 0.002500 | 0.022500 | 2 | 1.097959 | cuda |
+| 2 | 2 | False | 11.612393 | 0.807117 | 0.046902 | 8.769014 | 0.000833 | 0.013333 | 6 | 1.136636 | cuda |
+| 2 | 4 | False | 4.094458 | 1.053134 | 0.103060 | 4.236789 | 0.001071 | 0.006429 | 14 | 2.207081 | cuda |
+| 2 | 6 | False | 2.946856 | 1.012508 | 0.104929 | 3.505292 | 0.000909 | 0.005000 | 22 | 2.872625 | cuda |
+| 2 | 8 | False | 2.068878 | 0.908025 | 0.077159 | 2.892027 | 0.000500 | 0.007000 | 30 | 5.365989 | cuda |
+| 4 | 1 | False | 0.141476 | 0.107933 | 0.003524 | 0.920582 | 0.017500 | 0.118750 | 4 | 1.148405 | cuda |
+| 4 | 2 | False | 0.276424 | 0.272233 | 0.024476 | 1.062687 | 0.000417 | 0.021250 | 12 | 1.910741 | cuda |
+| 4 | 2 | True | 0.274452 | 0.280666 | 0.026084 | 1.068269 | 0.001667 | 0.016667 | 12 | 2.056109 | cuda |
+| 4 | 4 | False | 0.523035 | 0.394895 | 0.033506 | 1.370479 | 0.000714 | 0.015000 | 28 | 3.767321 | cuda |
+| 4 | 4 | True | 0.516351 | 0.396253 | 0.038042 | 1.400142 | 0.001964 | 0.014286 | 28 | 3.640308 | cuda |
+| 4 | 6 | False | 0.254327 | 0.328253 | 0.031263 | 0.999442 | 0.001477 | 0.015795 | 44 | 6.748137 | cuda |
+| 4 | 6 | True | 0.256123 | 0.328315 | 0.029372 | 1.009975 | 0.001591 | 0.016932 | 44 | 5.950224 | cuda |
+| 4 | 8 | False | 0.209308 | 0.304329 | 0.029306 | 0.899955 | 0.002000 | 0.017417 | 60 | 8.161177 | cuda |
+| 6 | 1 | False | 0.085614 | 0.032303 | 0.000258 | 0.720250 | 0.105833 | 0.326667 | 6 | 1.643305 | cuda |
+| 6 | 2 | False | 0.203349 | 0.190571 | 0.014704 | 0.917556 | 0.005278 | 0.035278 | 18 | 3.027661 | cuda |
+| 6 | 4 | False | 0.114121 | 0.197544 | 0.017790 | 0.661920 | 0.002619 | 0.029167 | 42 | 6.503042 | cuda |
+| 6 | 6 | False | 0.078809 | 0.183388 | 0.017437 | 0.553875 | 0.002955 | 0.028258 | 66 | 9.209632 | cuda |
+| 6 | 8 | False | 0.073919 | 0.180891 | 0.015327 | 0.538133 | 0.002778 | 0.032278 | 90 | 12.843523 | cuda |
+| 8 | 1 | False | 0.063538 | 0.016140 | 0.000135 | 0.607626 | 0.171250 | 0.437500 | 8 | 3.488540 | cuda |
+| 8 | 2 | False | 0.071133 | 0.102630 | 0.007541 | 0.550773 | 0.006875 | 0.065417 | 24 | 7.604247 | cuda |
+| 8 | 4 | False | 0.030643 | 0.107198 | 0.009226 | 0.347695 | 0.004375 | 0.053036 | 56 | 16.410987 | cuda |
+| 8 | 6 | False | 0.024072 | 0.101870 | 0.009004 | 0.305862 | 0.005682 | 0.055909 | 88 | 24.559532 | cuda |
+| 8 | 8 | False | 0.023675 | 0.101141 | 0.009377 | 0.305174 | 0.005417 | 0.053208 | 120 | 33.335091 | cuda |
+
+### S21.9 Compiled circuits (software only)
+qiskit 2.6.3, basis ['rz', 'sx', 'x', 'cx'], optimization level 3, seed 20261211; couplings:
+{'heavy_hex': 'CouplingMap.from_heavy_hex(3), 19 qubits', 'line': 'from_line(n)', 'ring': 'from_ring(n)'}. Shots S = 512 (smallest S in the Stage I sweep with |delta| <= 0.001 nats at S and all larger S, both modes). Executions per training run assume parameter-shift
+gradients and 1600 distinct training inputs; they are counts, not measured run times.
+
+| circuit | n | L | coupling | logical_depth | logical_2q | tr_depth | tr_depth_2q | tr_n_1q | tr_n_2q | extra_cx_vs_all_to_all | swap_equiv | shifted_gates | shots_for_1e3_nats | measurement_settings | lbfgs_evals_median | executions_per_training_run |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| q1 | 4 | 2 | all_to_all | 14 | 8 | 28 | 8 | 76 | 8 | 0 | 0 | 20 | 512 | 1 | 148 | 4987699200 |
+| q1 | 4 | 2 | ring | 14 | 8 | 28 | 8 | 76 | 8 | 0 | 0 | 20 | 512 | 1 | 148 | 4987699200 |
+| q1 | 4 | 2 | line | 14 | 8 | 50 | 14 | 87 | 22 | 14 | 5 | 20 | 512 | 1 | 148 | 4987699200 |
+| q1 | 4 | 2 | heavy_hex | 14 | 8 | 46 | 17 | 76 | 17 | 9 | 3 | 20 | 512 | 1 | 148 | 4987699200 |
+| q2_L1 | 4 | 1 | all_to_all | 7 | 4 | 14 | 4 | 36 | 4 | 0 | 0 | 8 | 512 | 1 | 105 | 1462272000 |
+| q2_L1 | 4 | 1 | ring | 7 | 4 | 14 | 4 | 36 | 4 | 0 | 0 | 8 | 512 | 1 | 105 | 1462272000 |
+| q2_L1 | 4 | 1 | line | 7 | 4 | 23 | 6 | 45 | 8 | 4 | 1 | 8 | 512 | 1 | 105 | 1462272000 |
+| q2_L1 | 4 | 1 | heavy_hex | 7 | 4 | 17 | 7 | 36 | 7 | 3 | 1 | 8 | 512 | 1 | 105 | 1462272000 |
+| q3_noreup | 4 | 2 | all_to_all | 13 | 8 | 23 | 8 | 56 | 8 | 0 | 0 | 16 | 512 | 1 | 156 | 4217241600 |
+| q3_noreup | 4 | 2 | ring | 13 | 8 | 23 | 8 | 56 | 8 | 0 | 0 | 16 | 512 | 1 | 156 | 4217241600 |
+| q3_noreup | 4 | 2 | line | 13 | 8 | 40 | 14 | 67 | 22 | 14 | 5 | 16 | 512 | 1 | 156 | 4217241600 |
+| q3_noreup | 4 | 2 | heavy_hex | 13 | 8 | 36 | 17 | 56 | 17 | 9 | 3 | 16 | 512 | 1 | 156 | 4217241600 |
+| q4_none | 4 | 2 | all_to_all | 6 | 0 | 19 | 0 | 72 | 0 | 0 | 0 | 20 | 512 | 1 | 202 | 6767820800 |
+| q4_none | 4 | 2 | ring | 6 | 0 | 19 | 0 | 72 | 0 | 0 | 0 | 20 | 512 | 1 | 202 | 6767820800 |
+| q4_none | 4 | 2 | line | 6 | 0 | 19 | 0 | 72 | 0 | 0 | 0 | 20 | 512 | 1 | 202 | 6767820800 |
+| q4_none | 4 | 2 | heavy_hex | 6 | 0 | 19 | 0 | 72 | 0 | 0 | 0 | 20 | 512 | 1 | 202 | 6767820800 |
+| q4_chain | 4 | 2 | all_to_all | 11 | 6 | 25 | 5 | 75 | 6 | 0 | 0 | 20 | 512 | 1 | 168 | 5659443200 |
+| q4_chain | 4 | 2 | ring | 11 | 6 | 25 | 5 | 75 | 6 | 0 | 0 | 20 | 512 | 1 | 168 | 5659443200 |
+| q4_chain | 4 | 2 | line | 11 | 6 | 25 | 5 | 75 | 6 | 0 | 0 | 20 | 512 | 1 | 168 | 5659443200 |
+| q4_chain | 4 | 2 | heavy_hex | 11 | 6 | 25 | 5 | 75 | 6 | 0 | 0 | 20 | 512 | 1 | 168 | 5659443200 |
+| q_all | 4 | 2 | all_to_all | 15 | 12 | 29 | 9 | 75 | 12 | 0 | 0 | 20 | 512 | 1 | 178 | 5978521600 |
+| q_all | 4 | 2 | ring | 15 | 12 | 54 | 15 | 95 | 20 | 8 | 3 | 20 | 512 | 1 | 178 | 5978521600 |
+| q_all | 4 | 2 | line | 15 | 12 | 61 | 23 | 76 | 28 | 16 | 5 | 20 | 512 | 1 | 178 | 5978521600 |
+| q_all | 4 | 2 | heavy_hex | 15 | 12 | 58 | 21 | 75 | 21 | 9 | 3 | 20 | 512 | 1 | 178 | 5978521600 |
+| q_zz | 4 | 2 | all_to_all | 14 | 8 | 28 | 8 | 76 | 8 | 0 | 0 | 20 | 512 | 1 | 138 | 4618240000 |
+| q_zz | 4 | 2 | ring | 14 | 8 | 28 | 8 | 76 | 8 | 0 | 0 | 20 | 512 | 1 | 138 | 4618240000 |
+| q_zz | 4 | 2 | line | 14 | 8 | 50 | 14 | 87 | 22 | 14 | 5 | 20 | 512 | 1 | 138 | 4618240000 |
+| q_zz | 4 | 2 | heavy_hex | 14 | 8 | 46 | 17 | 76 | 17 | 9 | 3 | 20 | 512 | 1 | 138 | 4618240000 |
+| q_L3 | 4 | 3 | all_to_all | 21 | 12 | 42 | 12 | 116 | 12 | 0 | 0 | 32 | 512 | 1 | 193 | 10276864000 |
+| q_L3 | 4 | 3 | ring | 21 | 12 | 42 | 12 | 116 | 12 | 0 | 0 | 32 | 512 | 1 | 193 | 10276864000 |
+| q_L3 | 4 | 3 | line | 21 | 12 | 79 | 23 | 127 | 36 | 24 | 8 | 32 | 512 | 1 | 193 | 10276864000 |
+| q_L3 | 4 | 3 | heavy_hex | 21 | 12 | 76 | 27 | 116 | 27 | 15 | 5 | 32 | 512 | 1 | 193 | 10276864000 |
+| q1_L4 | 4 | 4 | all_to_all | 28 | 16 | 56 | 16 | 156 | 16 | 0 | 0 | 44 | 512 | 1 | 187 | 13633945600 |
+| q1_L4 | 4 | 4 | ring | 28 | 16 | 56 | 16 | 156 | 16 | 0 | 0 | 44 | 512 | 1 | 187 | 13633945600 |
+| q1_L4 | 4 | 4 | line | 28 | 16 | 108 | 32 | 167 | 50 | 34 | 11 | 44 | 512 | 1 | 187 | 13633945600 |
+| q1_L4 | 4 | 4 | heavy_hex | 28 | 16 | 106 | 37 | 156 | 37 | 21 | 7 | 44 | 512 | 1 | 187 | 13633945600 |
+| q_L6 | 4 | 6 | all_to_all | 42 | 24 | 84 | 24 | 236 | 24 | 0 | 0 | 68 | 512 | 1 | 240 | 26935296000 |
+| q_L6 | 4 | 6 | ring | 42 | 24 | 84 | 24 | 236 | 24 | 0 | 0 | 68 | 512 | 1 | 240 | 26935296000 |
+| q_L6 | 4 | 6 | line | 42 | 24 | 166 | 50 | 247 | 78 | 54 | 18 | 68 | 512 | 1 | 240 | 26935296000 |
+| q_L6 | 4 | 6 | heavy_hex | 42 | 24 | 166 | 57 | 236 | 57 | 33 | 11 | 68 | 512 | 1 | 240 | 26935296000 |
+| q_n2 | 2 | 2 | all_to_all | 8 | 2 | 22 | 3 | 37 | 2 | 0 | 0 | 10 | 512 | 1 | 102 | 1763328000 |
+| q_n2 | 2 | 2 | ring | 8 | 2 | 22 | 3 | 37 | 2 | 0 | 0 | 10 | 512 | 1 | 102 | 1763328000 |
+| q_n2 | 2 | 2 | line | 8 | 2 | 22 | 3 | 37 | 2 | 0 | 0 | 10 | 512 | 1 | 102 | 1763328000 |
+| q_n2 | 2 | 2 | heavy_hex | 8 | 2 | 22 | 3 | 37 | 2 | 0 | 0 | 10 | 512 | 1 | 102 | 1763328000 |
+| q1_n6 | 6 | 2 | all_to_all | 18 | 12 | 32 | 12 | 114 | 12 | 0 | 0 | 30 | 512 | 1 | 262 | 13117440000 |
+| q1_n6 | 6 | 2 | ring | 18 | 12 | 32 | 12 | 114 | 12 | 0 | 0 | 30 | 512 | 1 | 262 | 13117440000 |
+| q1_n6 | 6 | 2 | line | 18 | 12 | 74 | 32 | 136 | 38 | 26 | 9 | 30 | 512 | 1 | 262 | 13117440000 |
+| q1_n6 | 6 | 2 | heavy_hex | 18 | 12 | 56 | 36 | 114 | 36 | 24 | 8 | 30 | 512 | 1 | 262 | 13117440000 |
+| q_n8 | 8 | 2 | all_to_all | 22 | 16 | 36 | 16 | 152 | 16 | 0 | 0 | 40 | 512 | 1 | 316 | 21001420800 |
+| q_n8 | 8 | 2 | ring | 22 | 16 | 36 | 16 | 152 | 16 | 0 | 0 | 40 | 512 | 1 | 316 | 21001420800 |
+| q_n8 | 8 | 2 | line | 22 | 16 | 90 | 48 | 174 | 54 | 38 | 13 | 40 | 512 | 1 | 316 | 21001420800 |
+| q_n8 | 8 | 2 | heavy_hex | 22 | 16 | 48 | 28 | 152 | 28 | 12 | 4 | 40 | 512 | 1 | 316 | 21001420800 |
+| q_tf | 4 | 2 | all_to_all | 14 | 8 | 28 | 8 | 76 | 8 | 0 | 0 | 20 | 512 | 1 | 210 | 7053312000 |
+| q_tf | 4 | 2 | ring | 14 | 8 | 28 | 8 | 76 | 8 | 0 | 0 | 20 | 512 | 1 | 210 | 7053312000 |
+| q_tf | 4 | 2 | line | 14 | 8 | 50 | 14 | 87 | 22 | 14 | 5 | 20 | 512 | 1 | 210 | 7053312000 |
+| q_tf | 4 | 2 | heavy_hex | 14 | 8 | 46 | 17 | 76 | 17 | 9 | 3 | 20 | 512 | 1 | 210 | 7053312000 |
+
+### S21.10 External data feasibility
+* ETH Zurich leaf image sequences (Anderegg and McDonald 2026; ETH research collection): the data set used here; no second,
+  independent release with the same tagged-leaf structure was found.
+* SYMPATHIQUE and the lesion-growth studies (Plant Methods 2024; bioRxiv 2025): same research programme; no separate public
+  image release was found.
+* Karisto, Dora and Mikaberidze, Zenodo 4997704 (doi 10.5061/dryad.k0n0676, CC0): greenhouse, daily per-leaf lesion counts,
+  no images or colour features. A first-lesion day could be derived, but the benchmark's heads take image components as input,
+  so the data cannot validate the quantum-versus-classical comparison. Not used.
+Conclusion: no compatible independent data set exists; the synthetic shift tests (S21.3) are controlled generalisation, not
+external validation.
+
+### S21.11 Reproduction
+```
+python scripts/recovery_v2/run_stageJ_synthetic.py --jobs 20            # J1/J5 synthetic matrix (+ --heads gbm,rf)
+python scripts/recovery_v2/run_stageJ_real.py --jobs 8                  # trig_rp24, q_tf on the real folds (PHYTOQ_DEVICE=cuda)
+python scripts/recovery_v2/run_stageJ_trees.py 20                       # gradient-boosting and random-forest baselines
+python scripts/recovery_v2/run_stageJ_mc.py 4                           # Monte Carlo operating characteristics
+python scripts/recovery_v2/run_stageJ_audit.py                          # numerical audit A1, A2
+python scripts/recovery_v2/run_stageJ_approx.py 20                      # function-level approximability (GPU fits on cuda)
+python scripts/recovery_v2/run_stageJ_expressivity.py funcdim 5 ; ... gradvar 6
+.venv-qiskit/bin/python scripts/recovery_v2/run_stageJ_transpile.py      # compiled resources
+python scripts/recovery_v2/run_stageJ_analysis.py ; python scripts/recovery_v2/make_stageJ_figures.py
+```

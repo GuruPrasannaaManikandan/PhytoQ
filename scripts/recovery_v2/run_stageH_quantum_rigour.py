@@ -34,6 +34,7 @@ NOISE = {"lo": (0.001, 0.01), "hi": (0.005, 0.05)}
 FULL = {"q1_L4": ("q", {"L": 4}, 4), "q1_n6": ("q", {"n": 6}, 6), "lin6": ("lin", {}, 6), "trig6": ("trig", {}, 6),
         "lin_fs1": ("lin", {"fixed_scale": 1.0}, 4)}
 MODES = ("add", "replace")
+LAMBDAS_EXT = [1000.0, 3000.0, 10000.0]
 
 
 def grouped_folds():
@@ -87,22 +88,24 @@ def run(kind, name, mode, fold, trL, teL):
         trm = B.meta[B.meta.leaf_UID.isin(trL)].reset_index(drop=True); plots = trm.plot_UID.unique()
         perm = {p: i for i, p in enumerate(np.random.default_rng(SEED + 1000).permutation(plots))}
         inner = list(GroupKFold(5).split(trm, groups=trm.plot_UID.map(perm))); scores = []
-        for lam in B.LAMBDAS:
+        LAMS = list(spec["lam_grid"]) if spec.get("lam_grid") else B.LAMBDAS + (LAMBDAS_EXT if spec.get("lam_ext") else [])   # Stage I addenda A1/A2 (doc 38)
+        spec = {kk: vv for kk, vv in spec.items() if kk not in ("lam_ext", "lam_grid")}
+        for lam in LAMS:
             tot, n = 0.0, 0
             for a, b in inner:
                 tri, tei = B._split(set(trm.leaf_UID.iloc[a]), set(trm.leaf_UID.iloc[b]))
                 mm = _model(hk, spec, mode, k, lam, SEED).fit(tri, B.RG[tri.origin_row.values], tri)
                 tot += mm.interval_loglik(tei, B.RG[tei.origin_row.values], tei).sum(); n += tei.leaf_UID.nunique()
             scores.append(tot / n)
-        sc = np.array(scores); lam = B.LAMBDAS[max(i for i in range(len(B.LAMBDAS)) if sc[i] >= sc.max() - 1e-9)]
+        sc = np.array(scores); lam = LAMS[max(i for i in range(len(LAMS)) if sc[i] >= sc.max() - 1e-9)]
         fits = []
         for sd in B.SEEDS_OUTER:
             m = _model(hk, spec, mode, k, lam, sd).fit(tr, Ztr, tr)
             fits.append((float(m.train_obj), sd, m.interval_loglik(te, Zte, te), m))
         fits.sort(key=lambda f: f[0]); obj, sd, ll, m = fits[0]
-        out.update(lam=lam, seed=sd, train_obj=obj, test_ll_per_leaf=float(ll.sum() / nte), lam_at_boundary=bool(lam == B.LAMBDAS[-1]),
+        out.update(lam=lam, seed=sd, train_obj=obj, test_ll_per_leaf=float(ll.sum() / nte), lam_at_boundary=bool(lam == LAMS[-1]), inner_scores=sc.tolist(), lams=list(LAMS),
                    n_effective=m.head.n_effective(), pca_evr=m.pca.evr, ivl=_ivl(te, ll))
-    out["sec"] = time.time() - t0
+    out["sec"] = time.time() - t0; out["device"] = os.environ.get("PHYTOQ_DEVICE", "cpu")
     pickle.dump(out, open(fn, "wb"))
     return str(fn)
 

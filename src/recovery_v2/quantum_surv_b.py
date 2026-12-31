@@ -13,13 +13,15 @@ Fixed (non-trainable) quantum feature maps -> features for the convex survival m
 Classical feature maps for the same convex model: 'rff' (random Fourier features cos(Omega x + b)), 'poly2' (x, x_i x_j).
 """
 from __future__ import annotations
-import itertools, math
+import itertools, math, os
 import numpy as np
 import torch
 from .quantum_surv import _apply_1q, _rx, _ry, _rz, _cnot, C
 from .survival import GRID, DT, _idx, _fit
 
 torch.set_default_dtype(torch.float64)
+# Stage H (post hoc): opt-in GPU execution. Default cpu leaves every Stage B result bit-for-bit unchanged.
+DEVICE = torch.device(os.environ.get("PHYTOQ_DEVICE", "cpu"))
 
 
 def _h():
@@ -28,13 +30,14 @@ def _h():
 
 def _pairs(n, ent):
     if ent == "none" or n < 2: return []
+    if ent == "all": return list(itertools.combinations(range(n), 2))      # Stage I: CNOT on every pair (i < j)
     p = [(q, q + 1) for q in range(n - 1)]
     return p + ([(n - 1, 0)] if ent == "ring" and n > 2 else [])
 
 
 def _readout(psi, n, obs):
     N = psi.shape[0]; p = (psi.abs() ** 2).reshape(N, -1)
-    bits = torch.tensor([[(i >> (n - 1 - q)) & 1 for q in range(n)] for i in range(2 ** n)], dtype=torch.float64)
+    bits = torch.tensor([[(i >> (n - 1 - q)) & 1 for q in range(n)] for i in range(2 ** n)], dtype=torch.float64, device=psi.device)
     z = 1 - 2 * bits; out = [p @ z]
     if obs == "zz":
         out.append(p @ torch.stack([z[:, i] * z[:, j] for i, j in itertools.combinations(range(n), 2)], 1))
@@ -48,7 +51,7 @@ def n_outputs(n, obs):
 def circuit(angles, theta, n=4, L=2, encoding="rx", reupload=True, ent="ring", obs="z", return_state=False):
     """angles (N, n) for 'rx' or (N, 2n) for 'dense'; theta (L, n, 2). Exact, differentiable."""
     N = angles.shape[0]
-    psi = torch.zeros((N,) + (2,) * n, dtype=C); psi[(slice(None),) + (0,) * n] = 1
+    psi = torch.zeros((N,) + (2,) * n, dtype=C, device=angles.device); psi[(slice(None),) + (0,) * n] = 1
     for l in range(L):
         if l == 0 or reupload:
             for q in range(n):
@@ -62,6 +65,58 @@ def circuit(angles, theta, n=4, L=2, encoding="rx", reupload=True, ent="ring", o
                 psi = _apply_1q(psi, _rz(theta[l, q, 1]), q)
         for a, b in _pairs(n, ent):
             psi = _cnot(psi, a, b)
+    return psi if return_state else _readout(psi, n, obs)
+
+
+_PERM = {}
+
+
+def _apply_1q_dev(psi, U, q):
+    """Stage I: single-qubit gate on qubit q. On CUDA the 2x2 update is written elementwise (u00 a + u01 b, u10 a + u11 b),
+    about 4-10x faster there than a batched matmul; on the CPU the reference _apply_1q is used unchanged. Agreement 1e-15."""
+    if not psi.is_cuda:
+        return _apply_1q(psi, U, q)
+    p = torch.movedim(psi, q + 1, 1); sh = (p.shape[0],) + (1,) * (p.dim() - 2)
+    if U.dim() == 3:
+        u00, u01, u10, u11 = (U[:, i, j].reshape(sh) for i, j in ((0, 0), (0, 1), (1, 0), (1, 1)))
+    else:
+        u00, u01, u10, u11 = U[0, 0], U[0, 1], U[1, 0], U[1, 1]
+    a, b = p[:, 0], p[:, 1]
+    return torch.movedim(torch.stack([u00 * a + u01 * b, u10 * a + u11 * b], 1), 1, q + 1)
+
+
+def _cnot_perm(n, ent, device):
+    """Basis permutation of one entangling block (CNOTs of _pairs applied in order): psi_out = psi_in[:, perm]."""
+    key = (n, ent, str(device))
+    if key not in _PERM:
+        comb = np.arange(2 ** n)
+        for c, t in _pairs(n, ent):
+            x = np.arange(2 ** n); cbit = (x >> (n - 1 - c)) & 1
+            comb = comb[np.where(cbit == 1, x ^ (1 << (n - 1 - t)), x)]
+        _PERM[key] = torch.tensor(comb, device=device)
+    return _PERM[key]
+
+
+def circuit_fast(angles, theta, n=4, L=2, encoding="rx", reupload=True, ent="ring", obs="z", return_state=False):
+    """Stage I: the same circuit as `circuit`, simulated with fused single-qubit gates (RZ RY RX composed into one 2x2 per qubit
+    and layer) and each entangling block applied as one basis permutation. Identical mathematics; verified against `circuit`
+    to 1e-12 (values and gradients) before use. RX encoding only."""
+    if encoding != "rx":
+        return circuit(angles, theta, n=n, L=L, encoding=encoding, reupload=reupload, ent=ent, obs=obs, return_state=return_state)
+    N = angles.shape[0]
+    psi = torch.zeros((N,) + (2,) * n, dtype=C, device=angles.device); psi[(slice(None),) + (0,) * n] = 1
+    perm = _cnot_perm(n, ent, angles.device) if _pairs(n, ent) else None
+    for l in range(L):
+        for q in range(n):
+            U = _ry(theta[l, q, 0])
+            if l < L - 1:
+                U = _rz(theta[l, q, 1]) @ U
+            if l == 0 or reupload:
+                aq = angles[:, l, q] if angles.dim() == 3 else angles[:, q]       # Stage J: (N, L, n) = per-layer angles (q_tf)
+                U = U @ _rx(aq)                                                # (N, 2, 2): RZ RY RX(a)
+            psi = _apply_1q_dev(psi, U, q)
+        if perm is not None:
+            psi = psi.reshape(N, -1)[:, perm].reshape((N,) + (2,) * n)
     return psi if return_state else _readout(psi, n, obs)
 
 
@@ -109,41 +164,85 @@ class HeadB(torch.nn.Module):
         fx = kind.startswith("fx_")
         self.s = torch.nn.Parameter(torch.ones(k), requires_grad=not fx); self.c = torch.nn.Parameter(torch.zeros(k), requires_grad=not fx)
         self.fixed_scale = self.spec.get("fixed_scale")
+        if self.spec.get("tf"):                                               # Stage J: trainable-frequency re-uploading
+            L_ = self.spec.get("L", 2)
+            self.s = torch.nn.Parameter(torch.ones(L_, k)); self.c = torch.nn.Parameter(torch.zeros(L_, k))
         if self.fixed_scale is not None:
             self.s.requires_grad_(False); self.s.data.fill_(float(self.fixed_scale))
         if kind == "mlp":
             self.A = torch.nn.Parameter(0.5 * torch.randn(k, k, generator=g) / math.sqrt(k))
+        if kind == "mlp16":                                                   # Stage I: one hidden layer of 16 tanh units
+            self.A = torch.nn.Parameter(0.5 * torch.randn(16, k, generator=g) / math.sqrt(k)); self.a0 = torch.nn.Parameter(torch.zeros(16))
+        if kind in ("trig_full", "trig_pair", "trig_rp24"):                   # Stage I/J: products of per-input harmonics {1, cos, sin, cos2, sin2}
+            j = torch.tensor(list(itertools.product(range(5), repeat=k)))      # column order of the outer product (first input slowest)
+            order = (j > 0).sum(1)
+            keep = (order >= 1) & (order <= 2) if kind == "trig_pair" else (order >= 1)
+            self.register_buffer("_cols", torch.nonzero(keep).flatten())
+            if kind == "trig_rp24":                                           # Stage J: parameter-matched random projection (624 -> 24)
+                gp = torch.Generator().manual_seed(20261211)
+                self.register_buffer("_proj", torch.randn(int(keep.sum()), 24, generator=gp) / math.sqrt(float(keep.sum())))
         if kind.startswith("q"):
             n, L = self.spec.get("n", 4), self.spec.get("L", 2)
             self.theta = torch.nn.Parameter(0.1 * torch.randn(L, n, 2, generator=g), requires_grad=(kind == "q"))
         if fx:
             self.out_dim = fixed_features(kind[3:], np.zeros((2, k))).shape[1]
         else:
-            self.out_dim = {"trig": 4 * k}.get(kind, n_outputs(self.spec.get("n", 4), self.spec.get("obs", "z")) if kind.startswith("q") else k)
+            self.out_dim = {"trig": 4 * k, "mlp16": 16}.get(kind, n_outputs(self.spec.get("n", 4), self.spec.get("obs", "z")) if kind.startswith("q") else k)
+            if kind in ("trig_full", "trig_pair"): self.out_dim = int(self._cols.numel())
+            if kind == "trig_rp24": self.out_dim = 24
 
     def forward(self, x):
         if self.kind.startswith("fx_"):
-            key = hash(x.detach().numpy().tobytes())
+            xn = x.detach().cpu().numpy(); key = hash(xn.tobytes())
             if getattr(self, "_cache_key", None) != key:
-                self._cache_key, self._cache = key, torch.tensor(fixed_features(self.kind[3:], x.detach().numpy()))
+                self._cache_key, self._cache = key, torch.tensor(fixed_features(self.kind[3:], xn), device=x.device)
             return self._cache
+        if self.spec.get("tf"):
+            a = math.pi * torch.tanh(x[:, None, :] * self.s + self.c)          # (N, L, k)
+            sp = {k: v for k, v in self.spec.items() if k not in ("fixed_scale", "fast", "tf")}
+            return circuit_fast(a, self.theta, **sp)
         u = x * self.s + self.c
         if self.kind == "lin": return u
         if self.kind == "tanh": return torch.tanh(u)
         if self.kind == "mlp":
             t = torch.tanh(u); return torch.tanh(t @ self.A.T + t)
+        if self.kind == "mlp16":
+            return torch.tanh(torch.tanh(u) @ self.A.T + self.a0)
         a = math.pi * torch.tanh(u)
+        if self.kind in ("trig_full", "trig_pair", "trig_rp24"):
+            Bq = torch.stack([torch.ones_like(a), torch.cos(a), torch.sin(a), torch.cos(2 * a), torch.sin(2 * a)], -1)   # (N, k, 5)
+            F = Bq[:, 0]
+            for q in range(1, a.shape[1]):
+                F = (F[:, :, None] * Bq[:, q, None, :]).reshape(a.shape[0], -1)
+            F = F[:, self._cols]
+            return F @ self._proj if self.kind == "trig_rp24" else F
         if self.kind == "trig":
             return torch.cat([torch.sin(a), torch.cos(a), torch.sin(2 * a), torch.cos(2 * a)], 1)
-        return circuit(a, self.theta, **{k: v for k, v in self.spec.items() if k != "fixed_scale"})
+        sp = {k: v for k, v in self.spec.items() if k not in ("fixed_scale", "fast")}
+        return (circuit_fast if self.spec.get("fast") else circuit)(a, self.theta, **sp)
+
+    def contract_forward(self, x, w):
+        """Stage J (opt-in, spec 'contract'): w . F(a) for trig_full / trig_rp24 by tensor contraction, without materialising the
+        N x 625 feature matrix (identical to head(x) @ w within 2e-14; about 8x faster on the CPU)."""
+        a = math.pi * torch.tanh(x * self.s + self.c)
+        Bq = torch.stack([torch.ones_like(a), torch.cos(a), torch.sin(a), torch.cos(2 * a), torch.sin(2 * a)], -1)
+        we = self._proj @ w if self.kind == "trig_rp24" else w
+        W = torch.zeros(5 ** self.k, dtype=we.dtype, device=we.device).index_put((self._cols,), we).reshape((5,) * self.k)
+        t = W
+        for q in range(self.k - 1, 0, -1):
+            t = torch.einsum("n" + "abcdefgh"[q] + ",n" + "abcdefgh"[:q + 1] + "->n" + "abcdefgh"[:q], Bq[:, q], t) if q < self.k - 1 else \
+                torch.einsum("n" + "abcdefgh"[q] + "," + "abcdefgh"[:q + 1] + "->n" + "abcdefgh"[:q], Bq[:, q], t)
+        return (Bq[:, 0] * t).sum(1)
 
     def penalised(self):
-        return [self.A] if self.kind == "mlp" else []
+        return [self.A] if self.kind in ("mlp", "mlp16") else []
 
     def n_effective(self):
         if self.kind.startswith("fx_"):
             return self.out_dim
-        n = (self.k if self.fixed_scale is not None else 2 * self.k) + self.out_dim + (self.k ** 2 if self.kind == "mlp" else 0)
+        n = (self.k if self.fixed_scale is not None else 2 * self.k) + self.out_dim + (self.k ** 2 if self.kind == "mlp" else 0) + (16 * self.k + 16 if self.kind == "mlp16" else 0)
+        if self.spec.get("tf"):
+            n += 2 * self.k * (self.spec.get("L", 2) - 1)                      # Stage J: per-layer scale and shift
         if self.kind == "q":
             sp = self.spec; n += n_effective_theta(sp.get("L", 2), sp.get("n", 4), sp.get("encoding", "rx"), sp.get("reupload", True), sp.get("ent", "ring"))
         return n
@@ -166,6 +265,10 @@ def fixed_features(kind, P, seed=20261211):
         rng = np.random.default_rng(seed); m = n_outputs(P.shape[1], "zz")
         Om = rng.normal(size=(P.shape[1], m)); b = rng.uniform(0, 2 * np.pi, m)
         return np.cos(P @ Om + b)
+    if kind == "rff200":                                                      # Stage I: Gaussian-kernel random Fourier features
+        rng = np.random.default_rng(seed + 200); m = 200
+        Om = rng.normal(size=(P.shape[1], m)); b = rng.uniform(0, 2 * np.pi, m)
+        return np.sqrt(2.0 / m) * np.cos(P @ Om + b)
     if kind == "poly2":
         cols = [P[:, i] for i in range(P.shape[1])] + [P[:, i] * P[:, j] for i, j in itertools.combinations_with_replacement(range(P.shape[1]), 2)]
         return np.column_stack(cols)
@@ -185,35 +288,47 @@ class PCA:
         return (((Z - self.mu) / self.sd) - self.m) @ self.V / self.psd
 
 
+class StdScores:
+    """Stage J: the first k columns of Z, standardised on the training rows (no rotation); drop-in for PCA."""
+
+    def fit(self, Z, k):
+        self.k = k; self.mu, self.sd = Z[:, :k].mean(0), Z[:, :k].std(0) + 1e-9; self.evr = 1.0; return self
+
+    def transform(self, Z):
+        return (Z[:, :self.k] - self.mu) / self.sd
+
+
 class HeadSurv:
     """B1_tv / A1_tv survival model: log-hazard = baseline + design + [linear RGB if mode='add'] + head(P)'w,
     with P = fold-fitted k-PC scores. Penalty l2 on design, linear RGB, readout, mlp matrix, spline 2nd differences."""
 
-    def __init__(self, kind, design, head_kind, spec=None, mode="add", k=4, l2=1.0, seed=0, iters=300):
+    def __init__(self, kind, design, head_kind, spec=None, mode="add", k=4, l2=1.0, seed=0, iters=300, pca=True):
         self.kind, self.d, self.hk, self.spec, self.mode, self.k, self.l2, self.seed, self.iters = kind, design, head_kind, spec, mode, k, l2, seed, iters
+        self.use_pca = pca                                                    # Stage J: pca=False -> standardised inputs, no rotation
 
     def _H0(self):
         logh = self._B @ self.b
-        return torch.cat([torch.zeros(1), torch.cumsum(torch.exp(logh[:-1]) * DT, 0)])
+        return torch.cat([torch.zeros(1, device=logh.device), torch.cumsum(torch.exp(logh[:-1]) * DT, 0)])
 
     def _lin(self, X, Zs, P):
-        lin = X @ self.g + self.head(P) @ self.w
+        lin = X @ self.g + (self.head.contract_forward(P, self.w) if (self.spec or {}).get("contract") else self.head(P) @ self.w)
         return lin + Zs @ self.dz if self.mode == "add" else lin
 
     def _prep(self, Z):
-        return torch.tensor((Z - self.mu) / self.sd), torch.tensor(self.pca.transform(Z))
+        return torch.tensor((Z - self.mu) / self.sd, device=DEVICE), torch.tensor(self.pca.transform(Z), device=DEVICE)
 
     def fit(self, rows, Z, meta_rows):
-        self.mu, self.sd = Z.mean(0), Z.std(0) + 1e-9; self.pca = PCA().fit(Z, self.k)
-        Zs, P = self._prep(Z); X = torch.tensor(self.d.X(meta_rows))
-        self._B = torch.tensor(self.d.spl.transform(GRID[:, None]))
-        self.b = torch.full((self._B.shape[1],), -3.0, requires_grad=True)
-        self.g = torch.zeros(X.shape[1], requires_grad=True); self.dz = torch.zeros(Zs.shape[1], requires_grad=True)
-        self.head = HeadB(self.hk, self.k, self.spec, seed=self.seed)
+        self.mu, self.sd = Z.mean(0), Z.std(0) + 1e-9; self.pca = PCA().fit(Z, self.k) if self.use_pca else StdScores().fit(Z, self.k)
+        dv = DEVICE
+        Zs, P = self._prep(Z); X = torch.tensor(self.d.X(meta_rows), device=dv)
+        self._B = torch.tensor(self.d.spl.transform(GRID[:, None]), device=dv)
+        self.b = torch.full((self._B.shape[1],), -3.0, device=dv, requires_grad=True)
+        self.g = torch.zeros(X.shape[1], device=dv, requires_grad=True); self.dz = torch.zeros(Zs.shape[1], device=dv, requires_grad=True)
+        self.head = HeadB(self.hk, self.k, self.spec, seed=self.seed).to(dv)     # initial values drawn on the cpu, then moved
         gw = torch.Generator().manual_seed(self.seed + 1000)
-        self.w = (0.1 * torch.randn(self.head.out_dim, generator=gw)).requires_grad_(True)
-        ia, ib = torch.tensor(_idx(rows.ta)), torch.tensor(_idx(rows.tb))
-        gap = torch.tensor((rows.tb - rows.ta).to_numpy()); y = torch.tensor(rows.y.to_numpy(float))
+        self.w = (0.1 * torch.randn(self.head.out_dim, generator=gw)).to(dv).requires_grad_(True)
+        ia, ib = torch.tensor(_idx(rows.ta), device=dv), torch.tensor(_idx(rows.tb), device=dv)
+        gap = torch.tensor((rows.tb - rows.ta).to_numpy(), device=dv); y = torch.tensor(rows.y.to_numpy(float), device=dv)
         params = [self.b, self.g, self.w] + ([self.dz] if self.mode == "add" else []) + [p for p in self.head.parameters() if p.requires_grad]
 
         def loss():
@@ -233,10 +348,10 @@ class HeadSurv:
 
     @torch.no_grad()
     def _lam(self, ta, tb, Z, meta):
-        Zs, P = self._prep(Z); lin = self._lin(torch.tensor(self.d.X(meta)), Zs, P).numpy()
+        Zs, P = self._prep(Z); lin = self._lin(torch.tensor(self.d.X(meta), device=DEVICE), Zs, P).cpu().numpy()
         if self.kind == "B1_tv":
-            H0 = self._H0().numpy(); return np.exp(lin) * np.clip(H0[_idx(tb)] - H0[_idx(ta)], 0, None)
-        logh = (self._B @ self.b).numpy(); day_first = _idx(np.floor(GRID))
+            H0 = self._H0().cpu().numpy(); return np.exp(lin) * np.clip(H0[_idx(tb)] - H0[_idx(ta)], 0, None)
+        logh = (self._B @ self.b).cpu().numpy(); day_first = _idx(np.floor(GRID))
         rate = np.exp(logh[day_first]); cum = np.concatenate([[0], np.cumsum(rate[:-1] * DT)])
         return np.exp(lin) * np.clip(cum[_idx(tb)] - cum[_idx(ta)], 0, None)
 

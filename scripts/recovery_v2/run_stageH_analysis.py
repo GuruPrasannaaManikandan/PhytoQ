@@ -29,13 +29,23 @@ I["date"] = S.date.values[I.origin_row.values]; I["key"] = I.leaf_UID + "|" + I.
 I["head"] = np.where(I.kind == "noise", "q1_noise_" + I.config, I.config)
 assert I.groupby(["head", "mode"]).fold.nunique().eq(25).all(), "every head needs all 25 folds"
 
-# exact reproduction of Stage B
+# reproduction of Stage B. DEVIATION from doc 35 (recorded in doc 37): the plan asserted |diff| < 1e-9. On the lab machine
+# (Linux, Python 3.12) the refits differ from the stored Stage B fits (Windows, Python 3.13) by floating-point rounding, which
+# L-BFGS amplifies on flat optima (mainly the rank-deficient linear head). The differences are reported, not asserted away.
 rf = F[F.kind == "refit"]; assert len(rf) == 11 * 2 * 25
-repro = dict(n=len(rf), max_abs_diff=float(rf.abs_diff_vs_stored.max()))
-assert repro["max_abs_diff"] < 1e-9, repro
+d_ = rf.abs_diff_vs_stored
+repro = dict(n=len(rf), max_abs_diff=float(d_.max()), median_abs_diff=float(d_.median()), n_le_1e9=int((d_ <= 1e-9).sum()),
+             n_gt_1e6=int((d_ > 1e-6).sum()), n_gt_1e6_by_head=rf[d_ > 1e-6].groupby("config").size().to_dict())
+rf.groupby(["config", "mode"]).abs_diff_vs_stored.agg(["median", "max", lambda s: int((s > 1e-6).sum())]).rename(
+    columns={"<lambda_0>": "n_gt_1e-6"}).to_csv(OUT / "reproduction_by_head.csv")
+assert repro["max_abs_diff"] < 0.1, repro
 
 leaf_fold = I.groupby(["head", "mode", "fold", "leaf_UID"]).ll.sum()
 leaf = leaf_fold.groupby(["head", "mode", "leaf_UID"]).mean()
+# the stored Stage B per-leaf values (what the published Table 9 used): primary source of L1 and L3 for family F1
+SL = pd.read_csv(ROOT / "runs/recovery_v2/stageB/stageB_leaf_loglik.csv.gz"); SL = SL[SL.protocol == "grouped_cv"]
+leaf_fold_B = SL.rename(columns={"config": "head"}).set_index(["head", "mode", "fold", "leaf_UID"]).ll
+leaf_B = leaf_fold_B.groupby(["head", "mode", "leaf_UID"]).mean()
 ivl = I.groupby(["head", "mode", "key"]).agg(ll=("ll", "mean"), leaf_UID=("leaf_UID", "first"), date=("date", "first"))
 assert I.groupby(["head", "mode", "key"]).size().eq(5).all()
 
@@ -49,7 +59,7 @@ def plot_boot(d, leaves):
     return out
 
 
-def contrast(fam, a, ma, b, mb):
+def contrast(fam, a, ma, b, mb, leaf=leaf, leaf_fold=leaf_fold):
     la, lb = leaf.loc[(a, ma)], leaf.loc[(b, mb)]; idx = la.index.intersection(lb.index); d = (la.loc[idx] - lb.loc[idx]).values
     bs = plot_boot(d, idx); lo, hi, p1 = boot_ci_p(d.mean(), bs); lo90, hi90 = np.quantile(bs, [.05, .95])
     ia, ib = ivl.loc[(a, ma)], ivl.loc[(b, mb)]; k = ia.index.intersection(ib.index); dv = (ia.ll.loc[k] - ib.ll.loc[k]).values
@@ -74,13 +84,15 @@ def classify(P):
 
 
 FOUR = ["q1", "q2_L1", "q3_noreup", "q4_none", "q4_chain", "q_zz", "q_frozen"]
-F1 = classify(pd.DataFrame([contrast("F1", q, m, c, m) for m in ("add", "replace") for c in ("lin", "trig") for q in FOUR]))
+F1 = classify(pd.DataFrame([contrast("F1", q, m, c, m, leaf=leaf_B, leaf_fold=leaf_fold_B) for m in ("add", "replace") for c in ("lin", "trig") for q in FOUR]))
+F1r = classify(pd.DataFrame([contrast("F1_refit", q, m, c, m) for m in ("add", "replace") for c in ("lin", "trig") for q in FOUR]))  # sensitivity: refits only
 # consistency with the published Stage B B=20000 numbers (same leaves, same leaf values -> same delta)
 SB = pd.read_csv(ROOT / "runs/recovery_v2/stageB/sensitivity_B20000/stageB_comparisons_B20000.csv")
 SB = SB[(SB.family == "primary") & (SB.protocol == "grouped_cv")].set_index(["A", "mode_A", "B"])
 F1["stageB_delta"] = [SB.loc[(r.A, r.mode_A, r.B), "delta"] for r in F1.itertuples()]
 assert (F1.delta - F1.stageB_delta).abs().max() < 1e-9
-F1.to_csv(OUT / "F1_experiment4_three_test.csv", index=False)
+F1r["stageB_delta"] = F1.stageB_delta.values; F1r["classification_primary"] = F1.classification.values
+F1.to_csv(OUT / "F1_experiment4_three_test.csv", index=False); F1r.to_csv(OUT / "F1_refit_only_sensitivity.csv", index=False)
 
 R = []
 for m in ("add", "replace"):
@@ -118,7 +130,10 @@ sel = full.groupby(["config", "mode"]).agg(lam_boundary=("lam_at_boundary", "sum
                                            pca_evr=("pca_evr", "mean"), n_effective=("n_effective", "first"), sec=("sec", "median"))
 sel.to_csv(OUT / "full_selection.csv")
 cols = ["family", "A", "mode_A", "B", "delta", "ci_lo", "ci_hi", "equiv_bound", "L1_p_holm", "L2_p_holm", "L3_p_holm", "classification"]
-json.dump(dict(reproduction=repro, F1_counts=F1.classification.value_counts().to_dict(), F2_counts=F2.classification.value_counts().to_dict(),
+json.dump(dict(reproduction=repro, F1_counts=F1.classification.value_counts().to_dict(),
+               F1_refit_counts=F1r.classification.value_counts().to_dict(),
+               F1_refit_max_abs_delta_shift=float((F1r.delta - F1r.stageB_delta).abs().max()),
+               F1_classification_changes=int((F1r.classification != F1.classification).sum()), F2_counts=F2.classification.value_counts().to_dict(),
                B=NB, seed=SEED), open(OUT / "stageH_summary.json", "w"), indent=1)
 pd.set_option("display.width", 250)
 print(json.dumps(repro)); print(F1[cols].round(4).to_string()); print(F2[["part"] + cols].round(4).to_string())
