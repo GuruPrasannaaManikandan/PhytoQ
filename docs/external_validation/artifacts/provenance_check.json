@@ -1,0 +1,72 @@
+{
+  "run_utc": "2026-12-31T04:56:28+00:00",
+  "article": {
+    "doi": "10.1038/s41597-026-06567-y",
+    "title": "High-Resolution Leaf Image Sequences with Geometric Alignment for Dynamic Phenotyping of Foliar Diseases",
+    "authors": [
+      "Jonas Anderegg",
+      "Bruce A. McDonald"
+    ],
+    "published": "2026-1-23",
+    "journal": "Scientific Data",
+    "volume": "13",
+    "article_number": "247",
+    "licence": [
+      "https://creativecommons.org/licenses/by/4.0"
+    ],
+    "n_references": 36,
+    "cites_phytoq_data_doi": true,
+    "phytoq_data_doi_reference": "Anderegg, J. & McDonald, B. A. High-Resolution Leaf Image Sequences with Geometric Alignment for Dynamic Trait Extraction. https://doi.org/10.3929/ethz-b-000739194 (2025).",
+    "other_dois_of_same_programme": [
+      "10.1186/s13007-024-01290-4",
+      "10.34133/plantphenomics.0053"
+    ]
+  },
+  "data_record": {
+    "doi": "10.3929/ethz-b-000739194",
+    "title": "High-Resolution Leaf Image Sequences with Geometric Alignment for Dynamic Trait Extraction",
+    "creators": [
+      "Anderegg, Jonas"
+    ],
+    "publisher": "ETH Zurich",
+    "issued": "2025-12-08",
+    "licence": [
+      "cc-by-4.0"
+    ],
+    "formats": [
+      "application/zip",
+      "image/jpeg",
+      "text/plain",
+      "application/octet-stream",
+      "text/csv",
+      "application/octet-stream"
+    ]
+  },
+  "phytoq_cohort": {
+    "source_table": "data/processed/metadata/eth_739194_leaf_observations_normalized.csv",
+    "sha256": "200e50349d5f955e6df493b880166d863de7a9ce4b09cf11e142a8aba089e73f",
+    "observations": 11768,
+    "leaves": 1029,
+    "plots": 95,
+    "years": [
+      2023,
+      2024
+    ],
+    "genotypes": 15,
+    "treatments": [
+      "0",
+      "0F0I",
+      "Check",
+      "F0I",
+      "FI"
+    ],
+    "first_date": "20230525",
+    "last_date": "20240628"
+  },
+  "manuscript": {
+    "cites_article_doi": true,
+    "cites_data_doi": true
+  },
+  "classification": "4. Same underlying cohort",
+  "reason": "The candidate article's data record is the DOI from which PhytoQ's data were taken; the article is the descriptor of the data set PhytoQ already analyses."
+}
