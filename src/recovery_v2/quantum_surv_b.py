@@ -140,6 +140,48 @@ def iqp_features(angles, reps=2, ent="ring"):
     return _readout(psi, n, "zz")
 
 
+def iqp_state(angles, reps=2, ent="ring"):
+    """Stage K2: the IQP feature state of iqp_features (same gates), returned as (N, 2**n) amplitudes."""
+    N, n = angles.shape
+    psi = torch.zeros((N,) + (2,) * n, dtype=C); psi[(slice(None),) + (0,) * n] = 1
+    for _ in range(reps):
+        for q in range(n):
+            psi = _apply_1q(psi, _h(), q); psi = _apply_1q(psi, _rz(2 * angles[:, q]), q)
+        for a, b in _pairs(n, ent):
+            psi = _cnot(psi, a, b); psi = _apply_1q(psi, _rz(2 * (math.pi - angles[:, a]) * (math.pi - angles[:, b])), b); psi = _cnot(psi, a, b)
+    return psi.reshape(N, -1)
+
+
+N_LANDMARKS = 300                                                      # IQP fidelity kernel has rank <= 256, so 300 landmarks make it exact
+
+
+def _landmarks(k, seed=20261211):
+    """Stage K2: fixed, data-independent Nystrom landmarks in standardised PC-score space (no leakage across folds)."""
+    return np.random.default_rng(seed).normal(size=(N_LANDMARKS, k))
+
+
+def _qk(A, Bm):
+    """Stage K2: IQP fidelity kernel |<psi(a)|psi(b)>|^2 on angles pi tanh(.)."""
+    pa = iqp_state(math.pi * torch.tanh(torch.tensor(A))); pb = iqp_state(math.pi * torch.tanh(torch.tensor(Bm)))
+    return ((pa.conj() @ pb.T).abs() ** 2).numpy()
+
+
+def _gk(A, Bm, sigma):
+    d2 = ((A[:, None, :] - Bm[None, :, :]) ** 2).sum(-1); return np.exp(-d2 / (2 * sigma ** 2))
+
+
+def nystrom_features(kind, P):
+    """Stage K2: Nystrom features K(P, L) K_LL^{-1/2} for kind in {qk, gk}; eigenvalues below 1e-10 x max dropped."""
+    Lm = _landmarks(P.shape[1])
+    if kind == "qk":
+        kf = _qk
+    else:
+        dl = np.sqrt(((Lm[:, None] - Lm[None]) ** 2).sum(-1)); sigma = float(np.median(dl[np.triu_indices(len(Lm), 1)]))
+        kf = lambda A, Bm: _gk(A, Bm, sigma)
+    w, V = np.linalg.eigh(kf(Lm, Lm)); keep = w > 1e-10 * w.max()
+    return kf(P, Lm) @ (V[:, keep] / np.sqrt(w[keep]))
+
+
 def n_effective_theta(L, n, encoding, reupload, ent):
     """Trainable angles that can affect <Z>/<ZZ>: RY in every layer + RZ except the last layer."""
     return L * n + (L - 1) * n
@@ -269,6 +311,8 @@ def fixed_features(kind, P, seed=20261211):
         rng = np.random.default_rng(seed + 200); m = 200
         Om = rng.normal(size=(P.shape[1], m)); b = rng.uniform(0, 2 * np.pi, m)
         return np.sqrt(2.0 / m) * np.cos(P @ Om + b)
+    if kind in ("qk", "gk"):                                                  # Stage K2: quantum (IQP fidelity) / Gaussian kernel, Nystrom
+        return nystrom_features(kind, np.asarray(P, float))
     if kind == "poly2":
         cols = [P[:, i] for i in range(P.shape[1])] + [P[:, i] * P[:, j] for i, j in itertools.combinations_with_replacement(range(P.shape[1]), 2)]
         return np.column_stack(cols)

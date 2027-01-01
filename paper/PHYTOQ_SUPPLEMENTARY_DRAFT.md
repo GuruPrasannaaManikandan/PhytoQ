@@ -2857,3 +2857,206 @@ python scripts/recovery_v2/run_stageJ_expressivity.py funcdim 5 ; ... gradvar 6
 .venv-qiskit/bin/python scripts/recovery_v2/run_stageJ_transpile.py      # compiled resources
 python scripts/recovery_v2/run_stageJ_analysis.py ; python scripts/recovery_v2/make_stageJ_figures.py
 ```
+
+## S22. Stage K: additions prompted by external review (**post hoc**)
+
+Rules and hypotheses: `docs/recovery_v2/44_STAGE_K_PLAN.md`, written before any Stage K result. Code: `scripts/recovery_v2/run_stageK_semisynth.py`, `run_stageK_qkernel.py`, `run_stageK_hardware.py`, `run_stageK_analysis.py`.
+
+### S22.1 Semi-synthetic positive control on the real design (K1)
+
+The 460 real leaves, their plots, imaging dates, interval rows, time-varying color features and the real 5 × 5 plot-grouped fold map are kept; only the outcome is simulated, from a known risk of the first four color principal components (signal SD 0.75; expected censored fraction 0.30). *Teacher*: a random baseline circuit (the Stage J teacher), inside the circuit's function class. *Linear*: a linear risk, the negative check. 10 replicates per mechanism (outcome draws only); replacement mode, no design covariates, fold-fitted PCA; penalty grid 1–3,000 by inner plot-grouped 5-fold CV. 1,750 tasks; mean censored fraction 0.305 (teacher) and 0.287 (linear); penalty at the top of the grid in 125 of 1,750 fits.
+
+**Table S22.1.** Regret against the true model (nats per leaf; mean and 95% t-interval over the 10 replicates).
+
+| Mechanism | Head | Regret | 95% CI |
+|---|---|---|---|
+| linear | linear | 0.010 | 0.006, 0.015 |
+| linear | full Fourier | 0.081 | 0.066, 0.096 |
+| linear | baseline circuit | 0.101 | 0.085, 0.117 |
+| teacher | trigonometric | 0.101 | 0.091, 0.112 |
+| teacher | baseline circuit | 0.103 | 0.089, 0.117 |
+| teacher | full Fourier | 0.104 | 0.088, 0.120 |
+| teacher | linear | 0.143 | 0.129, 0.157 |
+
+**Table S22.2.** Pooled contrasts (A − B, held-out log-likelihood per leaf; paired t over the 10 replicates; Holm over the five contrasts).
+
+| Mechanism | A | B | Delta | 95% CI | Holm p | Result |
+|---|---|---|---|---|---|---|
+| teacher | baseline circuit | full Fourier | +0.001 | -0.011, 0.013 | 1.000 | not supported |
+| teacher | baseline circuit | trigonometric | -0.002 | -0.009, 0.006 | 1.000 | not supported |
+| teacher | baseline circuit | linear | +0.040 | 0.022, 0.057 | 0.002 | A better (supported) |
+| linear | baseline circuit | full Fourier | -0.020 | -0.031, -0.008 | 0.011 | B better (supported) |
+| linear | baseline circuit | linear | -0.090 | -0.106, -0.074 | < 0.001 | B better (supported) |
+
+**Table S22.3.** Within each replicate, the manuscript's three-test rule (plot bootstrap, plot × date bootstrap, corrected resampled t over the 25 folds; B = 20,000; Holm over that replicate's contrasts): number of replicates (of 10) in which each test rejected, and in which A's or B's advantage was statistically supported.
+
+| Mechanism | A | B | Mean Delta | Plot bootstrap rejects | Plot × date rejects | Corrected t rejects | A supported | B supported |
+|---|---|---|---|---|---|---|---|---|
+| linear | baseline circuit | linear | -0.090 | 10 | 8 | 7 | 0 | 6 |
+| linear | baseline circuit | full Fourier | -0.020 | 6 | 3 | 0 | 0 | 0 |
+| teacher | baseline circuit | linear | +0.040 | 6 | 0 | 1 | 0 | 0 |
+| teacher | baseline circuit | trigonometric | -0.002 | 0 | 0 | 0 | 0 | 0 |
+| teacher | baseline circuit | full Fourier | +0.001 | 2 | 0 | 0 | 0 | 0 |
+
+Pre-stated hypotheses (doc 44): K1-H1 (the circuit beats the full Fourier head on teacher outcomes) **not supported**; K1-H2 (the three-test rule supports that advantage in some draws) **not supported**, 0 of 10; K1-H3 (no draw supports the circuit over the linear head on linear outcomes) **holds**. Descriptive check: separable trigonometric terms explain 60% of the teacher's variance on the real inputs and 56% on standard Gaussian inputs (least squares of the teacher on the 16 per-input harmonics, 2,023 origins), so the teacher is no easier to approximate on the real inputs; the gap to Experiment VI (Section S21) reflects the information in the real design, with few intervals per leaf and held-out folds of about 92 leaves. The linear head selected the top penalty in 72 of 250 teacher fits and 52 of 250 linear fits.
+
+### S22.2 Quantum-kernel baseline on the real benchmark (K2)
+
+*Quantum kernel*: the fidelity kernel |⟨ψ(z)|ψ(z′)⟩|² of the fixed two-repetition IQP state of Experiment IV on angles π tanh(z), represented by Nyström features on 300 fixed landmarks drawn once from N(0, I₄). A 4-qubit fidelity kernel has rank at most 256, so the 256 retained features reproduce it exactly (maximum error 4 × 10⁻¹⁵). *Gaussian kernel*: the same construction on the same landmarks (bandwidth = median landmark distance; 255 features). Protocol: the Stage H/J full protocol (Stage B penalty grid, nested plot-grouped selection, three outer seeds, 5 × 5 grouped CV, both modes). Selected penalty: median 10, never at the grid boundary.
+
+**Table S22.4.** Quantum kernel against the other heads under the three-test rule (Holm within the family of 10).
+
+| Mode | B | Delta (A − B) | 95% CI | 90% bound | Holm p plot | Holm p plot × date | Holm p corrected t | Result |
+|---|---|---|---|---|---|---|---|---|
+| add | linear | -0.010 | -0.020, -0.000 | 0.018 | 0.250 | 1.000 | 1.000 | not supported |
+| add | trigonometric | +0.035 | 0.012, 0.057 | 0.053 | 0.028 | 0.848 | 0.087 | inconclusive |
+| add | full Fourier | +0.081 | 0.040, 0.120 | 0.114 | 0.003 | 0.703 | 0.154 | inconclusive |
+| add | Gaussian kernel | -0.003 | -0.014, 0.009 | 0.012 | 1.000 | 1.000 | 1.000 | not supported |
+| add | baseline circuit | +0.036 | 0.015, 0.056 | 0.053 | 0.011 | 0.703 | 0.739 | inconclusive |
+| replace | linear | -0.042 | -0.107, 0.027 | 0.097 | 1.000 | 1.000 | 1.000 | not supported |
+| replace | trigonometric | -0.014 | -0.066, 0.035 | 0.057 | 1.000 | 1.000 | 1.000 | not supported |
+| replace | full Fourier | +0.013 | -0.039, 0.061 | 0.053 | 1.000 | 1.000 | 1.000 | not supported |
+| replace | Gaussian kernel | -0.045 | -0.083, -0.007 | 0.077 | 0.155 | 0.834 | 0.154 | not supported |
+| replace | baseline circuit | -0.012 | -0.054, 0.027 | 0.047 | 1.000 | 1.000 | 1.000 | not supported |
+
+Held-out log-likelihood per leaf: linear (add) -2.2095; Gaussian kernel (add) -2.2169; quantum kernel (add) -2.2198; trigonometric (add) -2.2550; baseline circuit (add) -2.2555; full Fourier (add) -2.3007; Gaussian kernel (replace) -2.2823; linear (replace) -2.2847; trigonometric (replace) -2.3129; baseline circuit (replace) -2.3152; quantum kernel (replace) -2.3270; full Fourier (replace) -2.3398.
+
+### S22.3 Sampling the compiled circuit (K3)
+
+The baseline circuit (additive mode) was refitted on each fold of the first repeat at its stored penalty and seed (reproducing the stored held-out log-likelihood to within 4 × 10⁻⁷), rebuilt in Qiskit (equal to the PyTorch simulator to within 10⁻¹⁵ on every held-out input), and sampled with 512 shots per input in one measurement setting; the estimated ⟨Z_q⟩ replaced the exact expectations in the trained survival model.
+
+| Backend | Fold | Intervals | Leaves | Exact ll/leaf | Sampled ll/leaf | Delta | mean abs error of ⟨Z⟩ | slope of ⟨Z⟩ |
+|---|---|---|---|---|---|---|---|---|
+| local | r0f0 | 441 | 93 | -2.3910 | -2.3861 | +0.0049 | 0.0305 | 0.993 |
+| local | r0f1 | 313 | 91 | -2.0240 | -2.0236 | +0.0004 | 0.0283 | 0.988 |
+| local | r0f2 | 459 | 92 | -2.3538 | -2.3573 | -0.0035 | 0.0305 | 0.989 |
+| local | r0f3 | 408 | 92 | -2.3776 | -2.3802 | -0.0026 | 0.0314 | 0.990 |
+| local | r0f4 | 397 | 92 | -2.1136 | -2.1139 | -0.0004 | 0.0297 | 0.993 |
+
+Pooled over the 460 leaves, backend local: sampled minus exact -0.0002 nats per leaf.
+
+*Backend `local` is Qiskit's exact-state sampler (finite shots only, no device noise): the dry run of the device job. No quantum-hardware result is reported here.*
+
+## S23. Material moved from the main text (revision of 2027-01-01)
+
+To give the quantum benchmark more room, the revision of 2027-01-01 shortened the main text's data section and Experiments I to III. The full text and tables are kept here, unchanged in substance; cross-references to main-text tables now point to Tables S23.1 to S23.3. The main text summarizes these results in its Section VI-A.
+
+### S23.1 Data and event definition (full text)
+
+#### Image Sequences
+
+The data come from a public set of high-resolution, geometrically aligned leaf image sequences (Anderegg and McDonald, 2026; Anderegg, 2025). Tagged wheat leaves were photographed repeatedly in field plots at a single ETH Zurich site in 2023 and 2024. Every image comes with an aligned segmentation mask in seven classes: background, healthy leaf, lesion, insect damage, powdery mildew, pycnidia, and rust. The meaning of each class was checked against the published leaf tables. For each plot, the data set also records genotype, treatment, block, and heading date.
+
+#### Event
+
+The event is the *first segmenter-counted lesion object*. In the published processing code (Anderegg, 2025; the sympathique-wheat code), a connected lesion region is counted only if, after morphological cleaning, it passes a size filter of 1,000 pixels and lies inside the tagged leaf area (Section S0). The event is therefore a detector crossing a threshold. It is not infection onset, pathogen detection, or the first biological symptom, nor is it specific to one disease.
+
+In the example of Fig. S1 (Section S20), chosen because its patch follows the size rule directly, a discolored patch is visible on 29 May and first labeled as lesion on 30 May; it grows but stays below 1,000 pixels through 31 May, and one object is counted on 1 June. All that is known about the event time is that it lies between the last two inspections. On other leaves, a patch larger than 1,000 pixels can stay uncounted because it lies outside the tagged area, so lesion-class pixels alone do not define the event.
+
+#### Cohort
+
+Of the 1,029 imaged leaves, 568 already had a counted lesion object in the first image and were excluded. The remaining 461 leaves, from 81 plots, 14 genotypes, and 4 treatments, provide 2,023 *prediction origins*, that is, images taken before the event. One leaf has only a single image and contributes no likelihood interval, which leaves a scored cohort of 460 leaves with 456 events and 4 right-censored leaves. The event intervals are narrow, with a median width of 1.02 days. Events came about a week later in 2024 than in 2023, with median interval midpoints at day of year 159.0 and 151.6, respectively.
+
+#### Damage Already Present
+
+A prediction origin has no counted lesion object, but it is rarely free of damage. As Table S23.1 shows, 80.1% of origins contain some detected damage, and the event follows sooner when damage is present. Lesion-class pixels, where present, are usually few, with a median of 0.011% of leaf pixels. Every image model below has to be read with this in mind.
+
+: Detected Damage at the 2,023 Prediction Origins
+
+**Table S23.1.** Detected damage at the 2,023 prediction origins (Table 1 of the earlier version).
+
+| Damage at the origin image | Origins | Share | 3-day event (a) |
+|---|---|---|---|
+| Any lesion-class pixel | 1,229 | 60.8% | 0.626 |
+| No lesion-class pixel | 794 | 39.2% | 0.297 |
+| At least 1,000 lesion-class pixels | 269 | 13.3% | 0.849 |
+| Rust pixels | 1,171 | 57.9% | 0.664 |
+| Pycnidia present | 319 | 15.8% | 0.786 |
+| Any detected damage class | 1,620 | 80.1% | 0.593 |
+| No detected damage | 403 | 19.9% | 0.130 |
+
+(a) Share of origins with a certain label (Section S23.3) at which the event occurred within 3 days.
+
+### S23.2 Classical covariate sets (full text)
+
+For the classical models, $\eta(x)=x^{\top}\beta$, using nine covariate sets, with the codes used in this supplement in parentheses: the spline baseline only (cal); a season indicator (Y); year, treatment, and genotype, called design (D); year, block, and leaf tag, called layout (X); 29 color features from all leaf pixels (R); the same features from healthy-class pixels away from any damage (R42); 16 principal components of ResNet-18 features, called the embedding (E); the segmenter lesion area (P); and the area of each damage class at the origin (Dmg). The color set consists of 29 hand-crafted features: channel statistics, three vegetation indices, yellowness, leaf area in the frame, and the change in each since the previous image. Any feature that would reveal the future, such as the number of images per leaf, was left out. Heading date was also left out as a predictor, because heading had not yet occurred at 40.4% of the origins with a recorded date (Section S3).
+
+The healthy-pixel set tests whether the color signal is carried by the damaged pixels. To do so, it removes every pixel whose color could be mixed with damage when the image is resized (Section S15). The embedding uses an ImageNet-pretrained network (He et al., 2016), and its components are fitted inside each training fold. Because the lesion-area and damage sets come from the same instrument that defines the event, these two sets serve only as references.
+
+Penalties were selected by inner plot-grouped 5-fold cross-validation on the training plots, from nine values of $\lambda_{\mathrm{cov}}$ (0.1 to 1,000) and six of $\lambda_{\mathrm{spl}}$ (0.01 to 1,000). Two variants serve as checks, one with a single shared penalty and one that holds the baseline constant within each interval.
+
+### S23.3 Performance measures (full text)
+
+The primary measure is held-out log-likelihood per leaf, in nats, and a contrast is the paired difference between two models on identical leaves and folds. Secondary measures use the predicted 3-day risk. These are the areas under the precision--recall curve (PR-AUC) and the receiver operating characteristic curve (ROC-AUC), the ROC-AUC among leaves photographed on the same day, the calibration slope, the Brier skill score (BSS), and net benefit (Vickers and Elkin, 2006). Each needs a binary label. Suppose the event of a leaf lies in $(L,R]$. At horizon $k$, an origin at $t_0$ is a certain positive if $R \leq t_0+k$, and a certain negative if $L \geq t_0+k$ or if a leaf without an event was followed at least to $t_0+k$. If $L < t_0+k < R$, the label is ambiguous. At 3 days, 1,636 origins have a certain label, 372 are ambiguous, and 15 were not followed long enough; the secondary measures use only the certain labels. Except in forward forecasting, the BSS reference is the event rate of the evaluation sample. Results at 5 and 7 days, and bounds for the uncertain labels, are given in the Section S7.
+
+### S23.4 Decision rules of Experiments I to III (full text)
+
+*Experiment I* used a plot-cluster bootstrap (Field and Welsh, 2007) with 20,000 resamples and Holm correction (Holm, 1979) over 13 contrasts. The corrected resampled $t$-test (Nadeau and Bengio, 2003), which allows for overlapping training sets, served as a sensitivity check.
+
+*Experiment II* used a stricter rule, fixed after the results of Experiment I were known and before the nine contrasts of Experiment II were tested. Two of these nine repeat contrasts from Experiment I. A contrast counts as *statistically supported* only if three tests all reject with the same sign after Holm correction: 1) the plot-cluster bootstrap; 2) a two-way bootstrap that resamples plots and imaging dates independently (Owen, 2007); and 3) the corrected resampled $t$-test. If the tests disagree, the contrast is *inconclusive*. The two-way bootstrap accounts for the 45 imaging dates shared across leaves and is mildly conservative.
+
+*Experiment III* treats differences between seasons descriptively. For forecasting to count as established, three results had to hold at two or more cutoffs in each season: skill over the training event rate, improvement over the calendar model, and a calibration slope between 0.5 and 2.
+
+### S23.5 Experiment I: color signal within a season
+
+Of the 13 planned contrasts (Section S20), the central one was clear: color features improved the held-out log-likelihood over the calendar baseline by 0.147 nats per leaf (95% CI 0.074 to 0.217; Holm $p = 0.003$ under the plot bootstrap and 0.12 under the corrected $t$-test), and they also improved on the design covariates. Alone, design and layout covariates added nothing detectable, and the ResNet embedding did worse than the color features. Added singly to the design covariates, only yellowness and change since the previous image gave significant gains under the plot bootstrap, of 0.085 and 0.067 nats per leaf (Section S8). How strong these results look depends on the test: four contrasts were significant under the plot bootstrap, but none was under the corrected $t$-test. The planned selection rule chose the color model, which is best read as a retrospective description within a season.
+
+The gains in discrimination were modest. The 3-day PR-AUC rose from 0.724 to 0.781 and the calibration slope from 0.93 to 1.04, yet the calibration intercepts were positive at 3, 5, and 7 days (0.34, 0.65, and 0.83), so the color model underpredicted risk at every horizon. Among leaves photographed on the same day, the ROC-AUC was only 0.553, against 0.467 for the calendar model, so much of the gain reflects timing rather than ranking on a given day, and net benefit at a risk threshold of 0.4 hardly changed (0.079 for the calendar model, 0.082).
+
+An exploratory model with 76 summaries of station weather over the previous 14 days gained 0.18 nats per leaf within a season (95% CI 0.11 to 0.24) but lost 1.44 and 0.87 nats across seasons; because the 2,023 origins share only 181 distinct weather records, weather can act as a date label, so it was excluded.
+
+### S23.6 Experiment II: what the color signal reflects
+
+Table S23.2 applies the three-test rule. All nine estimates are positive. The plot bootstrap rejected for every estimate and the two-way bootstrap for none, while the corrected $t$-test rejected only for existing damage. *No contrast was statistically supported.* Damage over calendar is a reference contrast, because the damage covariates and the event come from the same detector; that even this, the largest gain in the study, failed the two-way bootstrap (Holm $p = 0.066$) shows how much power the date-aware test gives up, which Experiment VI quantifies.
+
+Three further checks ask whether the signal reflects damage that is already present. Together, the checks lean toward that explanation without settling it. *Damaged pixels removed:* healthy-pixel color performed the same as whole-leaf color, a difference of 0.009 nats inside the equivalence margin, so the signal is not confined to the damaged pixels. *Undamaged origins:* over all origins the gain was 0.034 nats per interval; it was indistinguishable from zero at the 755 origins without lesion or pycnidia pixels ($-$0.000, 95% CI $-$0.022 to 0.022) and was 0.012 ($-$0.015 to 0.044) at the 403 origins without any detected damage, but it stayed positive at the 1,110 origins from leaves whose first image was undamaged (0.028, 0.009 to 0.045). Because 737 of these origins had acquired damage by the time of the image, this subset neither confirms nor rules out the damage explanation, and since all three subsets are smaller than the full cohort, a null result here does not prove absence (Section S14). *Earlier event:* redefining the event as the first image with at least 100 lesion-class pixels cut the gain from 0.151 nats in a fixed-penalty reference fit, which reproduces the selected estimate of 0.147, to 0.008 nats (95% CI $-$0.066 to 0.073), in a cohort changed to 286 leaves (Section S17).
+
+The size of the estimate, by contrast, held steady: it was positive in all 12 sensitivity variants of that reference fit, and its CI excluded zero in 11 of the 12 (Section S6). The exception matters for method: treating the event as if it happened exactly at the detecting image reduced the estimate from 0.151 to 0.067, so interval censoring cannot be ignored even when images are taken almost daily.
+
+**Table S23.2.** Image contrasts of Experiment II under the three-test rule (Table 4 of the earlier version).
+
+| Contrast | Delta (a) | 95% CI (b) | Holm p, plot | Holm p, plot and date | Holm p, corrected t | Result |
+|---|---|---|---|---|---|---|
+| Color over calendar | +0.147 | 0.074, 0.217 | 0.002 | 0.30 | 0.076 | Inconclusive |
+| Color over year | +0.144 | 0.072, 0.214 | 0.002 | 0.29 | 0.099 | Inconclusive |
+| Color over design | +0.108 | 0.039, 0.177 | 0.012 | 0.30 | 0.101 | Inconclusive |
+| Healthy-pixel color over calendar | +0.138 | 0.068, 0.205 | 0.002 | 0.30 | 0.099 | Inconclusive |
+| Healthy-pixel color over year | +0.130 | 0.060, 0.196 | 0.003 | 0.30 | 0.101 | Inconclusive |
+| Healthy-pixel color over design | +0.095 | 0.029, 0.159 | 0.017 | 0.30 | 0.101 | Inconclusive |
+| Color over design and damage | +0.075 | 0.019, 0.134 | 0.022 | 0.30 | 0.101 | Inconclusive |
+| Healthy-pixel color over design and damage | +0.072 | 0.016, 0.130 | 0.022 | 0.30 | 0.101 | Inconclusive |
+| Damage over calendar (c) | +0.228 | 0.149, 0.303 | 0.001 | 0.066 | < 0.001 | Inconclusive |
+
+(a) Difference in held-out log-likelihood per leaf (nats). (b) Unadjusted plot-cluster bootstrap interval; the result requires all three Holm-adjusted tests, so an interval that excludes zero can be inconclusive. Both bootstraps use 20,000 resamples, a post hoc repeat of the planned 2,000, which gave the same results (Sections S12 and S21). (c) A reference contrast: the damage covariates and the event come from the same detector.
+
+### S23.7 Experiment III: transfer and forecasting
+
+Table S23.3 shows that transfer depended on its direction (reliability plots in the Section S20). Trained on 2023 and tested on 2024, the color model kept some skill but was badly miscalibrated: its predicted risks varied far too little, with a calibration slope of 3.27. Trained on 2024 and tested on 2023, both models failed, with negative skill and severe underprediction of risk.
+
+: Transfer Between Seasons
+
+Measuring time from plot heading instead of calendar date improved transfer only when the baseline was very flexible; with heavy smoothing, the improvement almost disappeared (Section S16). This analysis is retrospective, and its result is inconclusive. Forward forecasting within a season was not established either (Section S5a). Models trained on the early part of a season in half of the plots and used to predict later events in the other half met all three criteria at no cutoff. What skill there was over the training event rate came from calendar timing, since the calendar model did almost as well as the color model, and calibration failed at every cutoff; at the 2024 cutoff on day 157, the event rate was 2.9% in training but 84.6% in the test period. The test sets were small as well, with 12 to 21 leaves in 2023.
+
+**Table S23.3.** Transfer between seasons (Table 5 of the earlier version).
+
+| | 2023 to 2024 | 2024 to 2023 |
+|---|---|---|
+| Test leaves | 285 | 175 |
+| Log-likelihood, calendar (a) | -2.703 | -3.975 |
+| Log-likelihood, color (a) | -2.430 | -3.950 |
+| Difference | +0.273 | +0.025 |
+| 95% CI (b) | 0.184, 0.355 | -0.082, 0.134 |
+| BSS, calendar (c) | -0.039 | -0.429 |
+| BSS, color (c) | 0.134 | -0.446 |
+| Calibration slope, color | 3.27 | 0.26 |
+
+(a) Per leaf (nats). (b) Descriptive: only the test plots are resampled. (c) At 3 days, relative to the event rate of the test season.
+
+### S23.8 Circuits across seasons (Experiment IV)
+
+Across seasons the picture was mixed. From 2023 to 2024, no circuit beat its controls in either mode, and two circuit--mode combinations were worse; from 2024 to 2023, three combinations were better and eight were worse. These differences tracked the selected penalty rather than the architecture (rank correlation 0.95 between penalty and test log-likelihood in additive mode), and the best model in that direction was a classical trigonometric head, so penalty selection is the likelier explanation.
+
+### S23.9 What the color features capture (Discussion, full text)
+
+The results are broadly consistent with a model that follows existing damage toward the detector's threshold, but do not prove it. On one side, most origins already carried damage, the event came sooner where damage was present, and the gain vanished where lesion and pycnidia pixels were absent or where the threshold was lowered. On the other, and against a simple version of this account, healthy-pixel color performed equally well, and the gain persisted on leaves that were undamaged at first, although many of these acquired damage later. The information may describe the leaf around the lesions through chlorosis, senescence, rust, or lesion growth, and the data cannot separate these causes. The results are not evidence of pre-symptomatic, early-warning, or pathogen-specific detection.
+

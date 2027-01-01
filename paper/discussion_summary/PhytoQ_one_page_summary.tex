@@ -15,7 +15,7 @@
 {\centering
 {\color{acc}\bfseries\LARGE Benchmarking Simulated Quantum Circuits for Survival Analysis\\[1pt] of Wheat Leaf Image Sequences}\\[3pt]
 {\normalsize Prasannaa Vijayakumar, C.\,S. Deeraj, Muthaiah Uchimuthu\quad$\cdot$\quad Dept.\ of CSE, Amrita Vishwa Vidyapeetham, Chennai}\\[1pt]
-{\small\itshape One-page summary for discussion \,---\, full manuscript (17 pp.) and supplement (44 pp.) available; not yet submitted}\par}
+{\small\itshape One-page summary for discussion \,---\, full manuscript (16 pp.) and supplement (50 pp.) available; not yet submitted}\par}
 \vspace{4pt}
 \includegraphics[width=\textwidth]{../ieee_latex/figures/fig_overview.pdf}\\[-2pt]
 {\footnotesize\textit{Pipeline. Quantum and classical models share everything except the head $g$; only that component is compared.}}
@@ -39,10 +39,10 @@ Time from a lesion-free image to the \textbf{first lesion counted by the automat
 \begin{itemize}
 \item \textbf{Survival model:} hazard $h(u)=\exp\{s(u)+\eta(x)\}$ with a cubic B-spline calendar baseline and covariates fixed within each inter-image interval, exact interval-censored likelihood, penalties tuned by inner plot-grouped CV.
 \item \textbf{Image features:} 29 color features (channel statistics, vegetation indices, yellowness, change since last image); first 4 principal components feed the heads. ResNet-18 embedding as a comparator.
-\item \textbf{Quantum heads:} 10 simulated 4-qubit circuits (baseline: RX angle encoding with re-uploading, RY/RZ trainable layers, CNOT ring) plus ablations: no entanglement, frozen angles, one layer, chain, ZZ readout, 8 inputs, fixed IQP and random maps. Custom PyTorch state-vector and density-matrix simulator, agreeing with PennyLane to $10^{-12}$.
-\item \textbf{Matched classical heads:} linear; trigonometric (same input frequencies); \textbf{full Fourier} (all 624 products, which exactly spans the circuit's function class); a 24-parameter Fourier head (same function class and parameter count); random Fourier features, small neural nets, gradient-boosted trees and random forests.
+\item \textbf{Quantum heads:} 10 simulated 4-qubit circuits (RX re-uploading encoding, RY/RZ trainable layers, CNOT ring) with ablations (no entanglement, frozen angles, one layer, chain, ZZ readout, 8 inputs, fixed maps), plus an IQP quantum-kernel head. Custom PyTorch simulator, agreeing with PennyLane to $10^{-12}$.
+\item \textbf{Matched classical heads:} linear; trigonometric (same input frequencies); \textbf{full Fourier} (all 624 products, exactly the circuit's function class); a 24-parameter Fourier head (same class and parameter count); a Gaussian kernel matching the quantum kernel; random Fourier features, neural nets, boosted trees and forests.
 \item \textbf{Inference:} plot-grouped 5$\times$5 CV; a contrast counts only if three tests agree after Holm correction: plot bootstrap, plot$\times$date two-way bootstrap, corrected resampled $t$-test (20,000 resamples); equivalence margin $\pm$0.03 nats per leaf.
-\item \textbf{Scale:} 1,014 benchmark fits, 2,040 synthetic fits, 400-run Monte Carlo study, Qiskit compilation.
+\item \textbf{Scale:} 1,014 benchmark, 2,040 synthetic and 1,750 semi-synthetic fits; 400-run Monte Carlo; Qiskit compilation.
 \end{itemize}
 
 \columnbreak
@@ -54,8 +54,8 @@ I & Color signal within a season: +0.147 nats/leaf over calendar, not supported 
 II & What the signal reflects: 80\% of ``lesion-free'' images already show damage; signal may track it.\\
 III & Transfer across seasons and forward forecasting: not established.\\
 IV & \textbf{Quantum benchmark:} 10 circuits vs matched classical heads, additive and replacement modes.\\
-V & Robustness (post hoc): gate noise, shots, 2--8 qubits, up to 6 layers, trainable frequencies, full Fourier, trees.\\
-VI & Positive controls: 7 synthetic risk mechanisms; Monte Carlo of the decision rule on the real design.\\
+V & Robustness (post hoc): gate noise, shots, 2--8 qubits, up to 6 layers, trainable frequencies, full Fourier, quantum kernel, trees.\\
+VI & Positive controls: 7 synthetic mechanisms; circuit outcomes on the real leaves (semi-synthetic); Monte Carlo of the decision rule.\\
 VII & Mechanism and cost: Fourier spectra, functional dimension, gradient variance, distillation, compiled gate counts.\\
 \bottomrule
 \end{tabularx}}
@@ -66,7 +66,8 @@ VII & Mechanism and cost: Fourier spectra, functional dimension, gradient varian
 \item Removing entanglement or freezing the circuit angles changed nothing detectable, although entangled circuits did use cross-input products (58--100\% of spectral variance).
 \item A classical head with the circuit's function class and parameter count matched it (difference 0.010, not supported). A classical surrogate reproduced the trained circuit ($R^2=1.00$ from 800 images).
 \item Noise, shots (512 shots within 0.001 nats), more qubits or layers, and trainable frequencies did not change the result.
-\item \textbf{The pipeline can see an advantage:} on data generated by a circuit, the circuit beat the full Fourier head by 0.055 nats/leaf (95\% CI 0.041--0.069, supported).
+\item \textbf{The pipeline can see an advantage, the real design cannot:} on synthetic circuit data the circuit beat the full Fourier head by 0.055 nats/leaf (supported); with circuit outcomes on the real leaves, dates and folds it had no lead (0.001).
+\item A quantum-kernel head matched its Gaussian-kernel control (within $\pm$0.02); none of its contrasts was supported.
 \item \textbf{The decision rule keeps its level} (type I error 3.7\%) where a single plot bootstrap rejects a true null 30\% of the time; it resolves effects of about 0.05--0.08 nats/leaf.
 \item Device cost: 8 CNOTs when the qubit ring is native, 17 on heavy-hex; $\approx5\times10^{9}$ circuit executions per training fit.
 \end{itemize}
@@ -79,6 +80,6 @@ VII & Mechanism and cost: Fourier spectra, functional dimension, gradient varian
 \end{enumerate}
 
 \hd{Scope and limits}
-Simulated circuits only (no hardware); one site, two seasons, no external cohort (a search found none with tagged, repeatedly imaged leaves); event defined by a detector, not pathology; robustness, positive-control and mechanism analyses are post hoc. \textbf{No quantum advantage is claimed.}
+Simulated circuits only (an IBM device run of the trained circuit is prepared); one site, two seasons, no external cohort (a search found none with tagged, repeatedly imaged leaves); event defined by a detector, not pathology; robustness, positive-control and mechanism analyses are post hoc. The null is the absence of a detectable advantage on this design. \textbf{No quantum advantage is claimed.}
 \end{multicols}
 \end{document}
