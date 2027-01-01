@@ -1,0 +1,84 @@
+\documentclass[9pt]{extarticle}
+\usepackage[a4paper,margin=1.2cm,top=1.0cm,bottom=1.0cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{graphicx,multicol,xcolor,enumitem,tabularx,booktabs,array}
+\definecolor{acc}{RGB}{20,70,140}
+\setlength{\columnsep}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=10pt,topsep=1pt}
+\newcommand{\hd}[1]{\vspace{3pt}{\color{acc}\bfseries\large #1}\par\vspace{1pt}}
+\pagestyle{empty}
+\begin{document}
+
+{\centering
+{\color{acc}\bfseries\LARGE Benchmarking Simulated Quantum Circuits for Survival Analysis\\[1pt] of Wheat Leaf Image Sequences}\\[3pt]
+{\normalsize Prasannaa Vijayakumar, C.\,S. Deeraj, Muthaiah Uchimuthu\quad$\cdot$\quad Dept.\ of CSE, Amrita Vishwa Vidyapeetham, Chennai}\\[1pt]
+{\small\itshape One-page summary for discussion \,---\, full manuscript (17 pp.) and supplement (44 pp.) available; not yet submitted}\par}
+\vspace{4pt}
+\includegraphics[width=\textwidth]{../ieee_latex/figures/fig_overview.pdf}\\[-2pt]
+{\footnotesize\textit{Pipeline. Quantum and classical models share everything except the head $g$; only that component is compared.}}
+\vspace{2pt}
+
+\begin{multicols}{2}
+\hd{Topic and question}
+Variational quantum circuits are often proposed for small, hard data sets, but published gains are usually measured against weak classical baselines. We ask: \emph{does a small variational circuit add predictive value to a survival model once classical models receive the same inputs, the same input frequencies and the same validation, and once the tests respect the dependence in the data?} To our knowledge this is the first frequency-matched benchmark of quantum circuits on a survival (time-to-event) objective.
+
+\hd{Dataset}
+\begin{itemize}
+\item Public, CC BY 4.0 field data set (Anderegg \& McDonald, ETH Zurich): high-resolution, geometrically aligned image sequences of \textbf{tagged wheat leaves}, photographed almost daily at one site in \textbf{2023 and 2024}.
+\item Each image has a 7-class segmentation mask (healthy, lesion, insect damage, mildew, pycnidia, rust, background); plot genotype, treatment and block are recorded.
+\item 1,029 leaves imaged; 568 already lesioned at the first image were excluded. \textbf{Cohort: 460 leaves, 81 plots, 14 genotypes, 4 treatments, 2,023 prediction origins, 456 events, 4 censored}; median interval width 1.02 days.
+\end{itemize}
+
+\hd{Task}
+Time from a lesion-free image to the \textbf{first lesion counted by the automated segmenter} ($\geq$1,000\,px, inside the tagged area). The event is only known to lie between two images, so it is modeled as \textbf{interval-censored with delayed entry}. It is a detector threshold crossing, not infection onset.
+
+\hd{What was implemented}
+\begin{itemize}
+\item \textbf{Survival model:} hazard $h(u)=\exp\{s(u)+\eta(x)\}$ with a cubic B-spline calendar baseline and covariates fixed within each inter-image interval, exact interval-censored likelihood, penalties tuned by inner plot-grouped CV.
+\item \textbf{Image features:} 29 color features (channel statistics, vegetation indices, yellowness, change since last image); first 4 principal components feed the heads. ResNet-18 embedding as a comparator.
+\item \textbf{Quantum heads:} 10 simulated 4-qubit circuits (baseline: RX angle encoding with re-uploading, RY/RZ trainable layers, CNOT ring) plus ablations: no entanglement, frozen angles, one layer, chain, ZZ readout, 8 inputs, fixed IQP and random maps. Custom PyTorch state-vector and density-matrix simulator, agreeing with PennyLane to $10^{-12}$.
+\item \textbf{Matched classical heads:} linear; trigonometric (same input frequencies); \textbf{full Fourier} (all 624 products, which exactly spans the circuit's function class); a 24-parameter Fourier head (same function class and parameter count); random Fourier features, small neural nets, gradient-boosted trees and random forests.
+\item \textbf{Inference:} plot-grouped 5$\times$5 CV; a contrast counts only if three tests agree after Holm correction: plot bootstrap, plot$\times$date two-way bootstrap, corrected resampled $t$-test (20,000 resamples); equivalence margin $\pm$0.03 nats per leaf.
+\item \textbf{Scale:} 1,014 benchmark fits, 2,040 synthetic fits, 400-run Monte Carlo study, Qiskit compilation.
+\end{itemize}
+
+\columnbreak
+\hd{Seven experiments}
+{\small
+\begin{tabularx}{\columnwidth}{@{}>{\bfseries}l X@{}}
+\toprule
+I & Color signal within a season: +0.147 nats/leaf over calendar, not supported by all three tests.\\
+II & What the signal reflects: 80\% of ``lesion-free'' images already show damage; signal may track it.\\
+III & Transfer across seasons and forward forecasting: not established.\\
+IV & \textbf{Quantum benchmark:} 10 circuits vs matched classical heads, additive and replacement modes.\\
+V & Robustness (post hoc): gate noise, shots, 2--8 qubits, up to 6 layers, trainable frequencies, full Fourier, trees.\\
+VI & Positive controls: 7 synthetic risk mechanisms; Monte Carlo of the decision rule on the real design.\\
+VII & Mechanism and cost: Fourier spectra, functional dimension, gradient variance, distillation, compiled gate counts.\\
+\bottomrule
+\end{tabularx}}
+
+\hd{Key findings}
+\begin{itemize}
+\item \textbf{No circuit outperformed its matched classical heads.} Circuits matched the trigonometric head; small deficits against the linear head did not survive date-aware tests.
+\item Removing entanglement or freezing the circuit angles changed nothing detectable, although entangled circuits did use cross-input products (58--100\% of spectral variance).
+\item A classical head with the circuit's function class and parameter count matched it (difference 0.010, not supported). A classical surrogate reproduced the trained circuit ($R^2=1.00$ from 800 images).
+\item Noise, shots (512 shots within 0.001 nats), more qubits or layers, and trainable frequencies did not change the result.
+\item \textbf{The pipeline can see an advantage:} on data generated by a circuit, the circuit beat the full Fourier head by 0.055 nats/leaf (95\% CI 0.041--0.069, supported).
+\item \textbf{The decision rule keeps its level} (type I error 3.7\%) where a single plot bootstrap rejects a true null 30\% of the time; it resolves effects of about 0.05--0.08 nats/leaf.
+\item Device cost: 8 CNOTs when the qubit ring is native, 17 on heavy-hex; $\approx5\times10^{9}$ circuit executions per training fit.
+\end{itemize}
+
+\hd{Contributions}
+\begin{enumerate}[leftmargin=12pt]
+\item A frequency- and function-class-matched quantum benchmark on a real survival task, with entanglement and training ablations.
+\item A new formulation: first automated lesion detection on field leaves as an interval-censored event.
+\item A reusable set of checks (matched controls, positive controls, test calibration, distillation, compilation) that separates \emph{no signal}, \emph{classically captured signal}, \emph{blind pipeline} and \emph{underpowered test}.
+\end{enumerate}
+
+\hd{Scope and limits}
+Simulated circuits only (no hardware); one site, two seasons, no external cohort (a search found none with tagged, repeatedly imaged leaves); event defined by a detector, not pathology; robustness, positive-control and mechanism analyses are post hoc. \textbf{No quantum advantage is claimed.}
+\end{multicols}
+\end{document}

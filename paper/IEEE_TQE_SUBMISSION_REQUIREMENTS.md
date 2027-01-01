@@ -116,6 +116,19 @@ The 11- then 12-page target we have been working to is **not a TQE rule.** If it
 from your faculty or your institution, keep it; if it was an assumption, the content that
 was relegated to the supplement could come back into the main text.
 
+**Re-verified 2027-01-01.** Three IEEE sources agree that TQE has no page limit:
+- IEEE *2026 Publications Article Processing Charge (APC) List* (journals.ieeeauthorcenter.ieee.org, PDF), row
+  "Quantum Engineering, IEEE Trans. | TQE | Full | $2,160": the *Per Page Overlength Charges* column and every
+  *Number of Pages Allowed Without Incurring Overlength Charges* column are blank. (Journals with a limit fill these in,
+  e.g. IEEE Trans. Affective Computing: $220 per page beyond 12.) IEEE Access (ACCESS, Full, $2,160) is also blank.
+- Official TQE template v4 (text extracted locally): only "The length of a submitted paper should be commensurate with
+  the importance, or appropriate to the complexity, of the work." and "The abstract must be between 150–250 words."
+- tqe.ieee.org/submission-process: the search-index snippet reads "gold open-access, no page limit, all-electronic";
+  the page itself still returned HTTP 500 on 2027-01-01, so re-check it before submitting.
+
+The paper grew from 12 to 17 pages in the Stage H–J update (commit 0d64048, 2026-12-31) without the user's approval.
+Whether to keep 17 pages or cut back to 12 is an open decision for the user and their faculty.
+
 ### Abstract
 - **150–250 words.** "Be sure that you adhere to these limits."
 - One paragraph. Self-contained. **No abbreviations, no footnotes, no references, no
