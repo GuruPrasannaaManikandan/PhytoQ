@@ -243,7 +243,7 @@ Checked against `paper/ieee_latex/main.tex` at commit `241f86a`.
 | # | Item | Current state |
 |---|---|---|
 | B1 | **AI disclosure** | Acknowledgment is `[To be supplied by the authors.]`. Zero mentions of AI anywhere. Mandatory if AI generated content. **Ethics risk, not cosmetic.** |
-| B2 | **Author names** | **DONE** — Prasannaa Vijayakumar, C. S. Deeraj, U. Muthaiah. Set in `\author{}` in IEEE order and caps. |
+| B2 | **Author names** | **DONE** — Prasannaa Vijayakumar, C. S. Deeraj, Muthaiah Uchimuthu. Set in `\author{}` in IEEE order and caps. |
 | B3 | **Affiliations** | **DONE** — Department of Computer Science and Engineering, Amrita Vishwa Vidyapeetham, Chennai, India. One affiliation, shared by all three authors. |
 | B4 | **Corresponding author** | **PARTIAL** — `\corresp{Corresponding author: Prasannaa Vijayakumar (e-mail: [address]).}` is now in the source; the e-mail itself is still a placeholder. |
 | B5 | **Running head** | **DONE** — `\markboth{Vijayakumar \headeretal: ...}`. |
@@ -268,10 +268,10 @@ Checked against `paper/ieee_latex/main.tex` at commit `241f86a`.
 
 - Prasannaa Vijayakumar — student
 - C. S. Deeraj — student
-- U. Muthaiah — faculty; holds an IEEE membership provided by the university, carried in the byline as `\IEEEmembership{Member, IEEE}`
+- Muthaiah Uchimuthu — faculty; holds an IEEE membership provided by the university, carried in the byline as `\IEEEmembership{Member, IEEE}`
 
 The roles themselves belong in the biography paragraphs, not the byline. Only
-U. Muthaiah holds an IEEE membership; the grade should be confirmed against his
+Muthaiah Uchimuthu holds an IEEE membership; the grade should be confirmed against his
 IEEE member record before submission, since a university-provided membership is
 ordinarily the plain Member grade.
 
@@ -339,7 +339,7 @@ Its value is that it shows where the official template and actual published prac
 | Roadmap paragraph | "The rest of this article is organized as follows…" | **DONE** — added at the end of the Introduction, with `\label` added to all seven top-level sections so the cross-references resolve | Matches |
 | Corresponding author line | present with e-mail | **line present, e-mail placeholder** | Partly done (B4) |
 | ORCID | all five authors, icons on page 1 | **none** | Blocking (B6) |
-| Membership grades | "(Student Member, IEEE)", "(Senior Member, IEEE)" | **`(Member, IEEE)` on U. Muthaiah** | Done for the one author who holds a membership (university-provided, so regular Member grade — not Senior Member, which requires an application and elevation). The two student authors hold none and correctly carry no grade. |
+| Membership grades | "(Student Member, IEEE)", "(Senior Member, IEEE)" | **`(Member, IEEE)` on Muthaiah Uchimuthu** | Done for the one author who holds a membership (university-provided, so regular Member grade — not Senior Member, which requires an application and elevation). The two student authors hold none and correctly carry no grade. |
 | Funding | first-page footnote | **absent** | Blocking (B7) |
 | Code availability | **first-page footnote**, plus nothing at the back | back section only | Add the footnote too |
 | Author biographies | all five, 2–3 paragraphs each | **none** | Needed (S1) |
